@@ -33,4 +33,4 @@ The parametric profiles produce two tessellations. The lower-detail models were 
 - [Unreal Editor 5.6 staging template](ArcPace-UE56.zip) with both models and four editor scripts. This template has not been run in Unreal.
 - For the full page, serve the repository root with `python3 -m http.server 8000` and open [the local page](http://localhost:8000/visualization/).
 
-OpenAI Codex generated the models, materials, lighting, renderer and page. The films and stills use a custom C++ rasterizer. The interactive views use WebGL 2. The shaders were tested offscreen using Mesa OpenGL ES. These are not Unreal captures.
+The films and stills use a custom C++ rasterizer. The interactive views use WebGL 2. The shaders were tested offscreen using Mesa OpenGL ES. These are not Unreal captures.

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect width="1600" height="900" fill="#faf8f1"/>
+<g font-family="DejaVu Sans" fill="#21362f">
+<text x="90" y="152" font-size="19" letter-spacing="4">01   /   FLOOR PLAN</text>
+<text x="84" y="243" font-size="84" font-weight="bold">Sunroom</text>
+<path stroke="#b95d38" stroke-width="5" d="M90 286h440"/>
+<g font-size="24">
+<text x="90" y="350">Clear floor area</text><text x="530" y="350" text-anchor="end">42 m²</text>
+<text x="90" y="402">Ceiling height</text><text x="530" y="402" text-anchor="end">3.20 m</text>
+<text x="90" y="454">Wall thickness</text><text x="530" y="454" text-anchor="end">0.20 m</text>
+<text x="90" y="506">West opening</text><text x="530" y="506" text-anchor="end">4.60 × 2.60 m</text>
+<text x="90" y="558">South entry</text><text x="530" y="558" text-anchor="end">1.00 × 2.20 m</text>
+</g>
+<path d="M90 725h100v15H90zm200 0h100v15H290z"/><path d="M90 725h300v15H90z" fill="none" stroke="#21362f"/>
+<g font-size="18"><text x="90" y="770">0</text><text x="190" y="770">1</text><text x="290" y="770">2</text><text x="390" y="770">3 m</text></g>
+<path d="M700 160V80h640v740h-160v-20h140V100H720v60zm0 460h20v180h360v20H700z"/>
+<g fill="none" stroke="#21362f" stroke-width="2">
+<path d="M706 160v460m8 0V160"/><path stroke-width="8" d="M702 163h16m-16 113.5h16m-16 113.5h16m-16 113.5h16m-16 113.5h16"/>
+<path d="M720 70V34m600 36V34M720 51h600M1360 100h56m-56 700h56m-28 0V100M685 160h-52m52 460h-52m25 0V160M1080 830v38m100-38v38m-100-18h100"/>
+</g>
+<g font-size="21" text-anchor="middle">
+<text x="1020" y="41">6.00 m</text><text transform="translate(1417 450) rotate(-90)">7.00 m</text>
+<text transform="translate(644 390) rotate(-90)">4.60 m</text><text x="1130" y="880">1.00 m</text></g>
+<path fill="#915936" d="M1136 100h184v14h-184zM1072 800v-4h8v4zm108 0v-4h8v4z"/>
+<g stroke="#33352e" stroke-width="2">
+<rect x="798" y="220.5" width="368" height="275" rx="3" stroke="#c3b59e" fill="#ede5d6"/>
+<rect x="812" y="140" width="312" height="110" rx="10" fill="#87917a"/>
+<path d="M838 140v110m260 0V140M838 168h260m-130 0v82" fill="none"/>
+<circle cx="1185" cy="186" r="31.5" fill="#ad734d"/>
+<circle cx="1185" cy="186" r="20" fill="#fffdfa"/>
+<circle cx="979" cy="371" r="71.2" fill="#ddc7a6"/>
+<circle cx="944" cy="365" r="13" fill="#443929"/>
+<rect x="986" y="376" width="32" height="24" fill="#b95d38"/>
+<circle cx="772" cy="229" r="24.6" fill="#87917a"/>
+</g>
+<g fill="#b95d38"><circle cx="1128" cy="774" r="6"/>
+<path d="M1128 774l-87 -100 112 -30z" fill-opacity=".13"/>
+<text x="1170" y="715" font-size="17">Viewpoint</text></g>
+<path d="M1500 118l-13 51 13-7 13 7z"/><text x="1500" y="106" font-size="20" text-anchor="middle">N</text>
+</g></svg>

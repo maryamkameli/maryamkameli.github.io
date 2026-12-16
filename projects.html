@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Projects &middot; Maryam Kameli</title>
-<meta name="description" content="Graphics and visualization projects by Maryam Kameli: photorealistic avatars in Unreal Engine and 3D Gaussian Splatting, motion capture and rigging, a C++ ray tracer with a real-time GPU version, image processing, and a first-person OpenGL game.">
+<meta name="description" content="Graphics and visualization projects by Maryam Kameli, including Unreal Engine product and lighting studies, architectural visualization, photorealistic avatars in Unreal Engine and 3D Gaussian Splatting, motion capture and rigging, a C++ ray tracer with a real-time GPU version, image processing, and a first-person OpenGL game.">
 <meta name="author" content="Maryam Kameli">
 
 <script>
@@ -20,7 +20,7 @@
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Projects: Maryam Kameli">
-<meta property="og:description" content="Digital humans, capture, rendering and real-time graphics.">
+<meta property="og:description" content="Unreal Engine lighting, product and interior studies, digital humans and real-time graphics.">
 <meta property="og:url" content="https://maryamkameli.github.io/projects.html">
 <meta property="og:image" content="https://maryamkameli.github.io/assets/projects/og-projects.jpg">
 <meta property="og:image:width" content="1200">
@@ -37,6 +37,27 @@
 
 <!-- EDIT: bump the ?v= number whenever you change style.css or main.js, so browsers load the new file -->
 <link rel="stylesheet" href="style.css?v=20261216c">
+<style>
+  #unreal, #wheel, #lighting, #tide, #sunroom { scroll-margin-top: 86px }
+  #unreal .eyebrow { font-size: .76rem; margin: 0 0 6px }
+  #unreal > h2 { font-size: clamp(1.7rem, 4vw, 2.15rem); margin-bottom: 10px }
+  #unreal .intro { color: var(--ink-2); margin: 0 0 24px; max-width: 82ch }
+  .study-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; margin-top:36px }
+  .study-pair img, .study-frame img { display:block; width:100%; height:auto; border-radius:var(--radius) }
+  #unreal h3 { font-size:1.36rem; margin: 14px 0 6px }
+  #unreal .study-notes h3:first-child { margin-top:0 }
+  #unreal .study-notes h3 + p + h3 { margin-top:22px }
+  .study-switch { margin:0; border:0; padding:0; min-width:0 }
+  .study-switch input { position:absolute; width:1px; height:1px; opacity:0 }
+  .study-switch label { display:inline-block; padding:7px 14px; margin:0 2px 12px 0; font-size:.87rem; font-weight:500; border-radius:22px; cursor:pointer; border:1px solid var(--line) }
+  .study-switch label:hover { border-color:var(--accent) }
+  .study-switch input:focus-visible + label { outline:2px solid var(--accent); outline-offset:3px }
+  .study-switch input:checked + label { color:var(--paper); background:var(--ink); border-color:var(--ink) }
+  .study-frame { display:none; margin:0 }
+  .study-frame figcaption { color:var(--ink-2); font-size:.87rem; margin-top:9px }
+  #studio:checked ~ .studio, #cloud:checked ~ .cloud, #dusk:checked ~ .dusk { display:block }
+  @media(max-width:700px) { .study-pair { grid-template-columns:1fr; gap:26px } .study-switch label { padding:8px 11px } }
+</style>
 </head>
 
 <body>
@@ -74,9 +95,57 @@
     <a class="back" href="./">&larr; Maryam Kameli</a>
     <p class="eyebrow">Graphics and visualization</p>
     <h1 class="proj-title">Projects</h1>
-    <p class="proj-summary">Avatars I captured and built of myself, a renderer I wrote, and real-time work in OpenGL, WebGL and Unity. Each project links to its code or its own page.</p>
+    <p class="proj-summary">My work in <a href="#unreal">Unreal Engine</a>, <a href="#humans">digital humans</a>, <a href="#viz">product visualization</a>, <a href="#rendering">rendering</a> and <a href="#realtime">real-time graphics</a>.</p>
     <p class="tags" aria-label="Tools"><span>Unreal Engine 5</span><span>MetaHuman</span><span>Unity</span><span>Blender</span><span>Polycam</span><span>C++</span><span>OpenGL and GLSL</span><span>WebGL</span><span>Python</span></p>
   </header>
+
+  <section class="proj-section" id="unreal" aria-labelledby="unreal-h">
+    <p class="eyebrow">Unreal Engine 5.5 &middot; December 2026</p>
+    <h2 id="unreal-h">Four studies in materials and light</h2>
+    <p class="intro">I modeled these scenes in Blender and used Python to set up eight levels and 21 camera sequences in Unreal Engine, including a dolly shot around the wheel and a walkthrough of the lounge. The images here are Blender Cycles previews.</p>
+    <div class="work-card work-lead">
+      <fieldset class="study-switch" aria-label="Compare wheel lighting">
+        <input type="radio" id="studio" name="light" checked>
+        <label for="studio">Studio</label>
+        <input type="radio" id="cloud" name="light">
+        <label for="cloud">Overcast</label>
+        <input type="radio" id="dusk" name="light">
+        <label for="dusk">Dusk</label>
+        <figure class="study-frame studio">
+          <a href="assets/studies/light-studio.png"><img width="800" height="450" src="assets/studies/light-studio.png" alt="Silver split-spoke wheel with a red caliper against a gray studio backdrop."></a>
+          <figcaption>Studio strips trace thin white lines along the spokes.</figcaption>
+        </figure>
+        <figure class="study-frame cloud">
+          <a href="assets/studies/light-overcast.png"><img width="800" height="450" src="assets/studies/light-overcast.png" alt="Cool sky reflections across the wheel, with the red caliper in shadow."></a>
+          <figcaption>A cloudy sky spreads a cool reflection across the rim.</figcaption>
+        </figure>
+        <figure class="study-frame dusk">
+          <a href="assets/studies/light-dusk.png"><img width="800" height="450" src="assets/studies/light-dusk.png" alt="Warm light grazing the tire tread and the far edge of the rim."></a>
+          <figcaption>At 8° above the horizon, the sun picks out the tread and casts a long shadow.</figcaption>
+        </figure>
+      </fieldset>
+      <div class="study-notes">
+        <h3 id="wheel">Split-spoke wheel and caliper</h3>
+        <p>I spaced the spokes to keep the red caliper and ventilated rotor visible. For a lighter version of the 680 mm assembly, I reduced the mesh from 329,524 to 97,652 triangles.</p>
+        <h3 id="lighting">One wheel, three lighting setups</h3>
+        <p>Switch the lights and follow the highlight along the rim. I kept the 85 mm camera focused on the hub at f/11 and raised exposure by half a stop for dusk.</p>
+      </div>
+    </div>
+    <div class="study-pair">
+      <article class="work-card" id="tide">
+        <a href="assets/studies/tide-02.jpg"><img width="640" height="480" loading="lazy" src="assets/studies/tide-02.jpg" alt="Tide 02 wristwatch with a blue-green dial, pale hour markers and steel bracelet."></a>
+        <h3>Tide 02 wristwatch</h3>
+        <p>I paired a brushed 40 mm steel case with a polished bezel. The narrow reflection around the dial frames the ivory markers, while the red seconds hand stands out against the blue-green face.</p>
+        <p class="tags"><span>274 mesh objects</span><span>93,304 triangles</span></p>
+      </article>
+      <article class="work-card" id="sunroom">
+        <a href="assets/studies/sunroom.jpg"><img width="640" height="480" loading="lazy" src="assets/studies/sunroom.jpg" alt="Daylight enters from the left of a lounge with a green sofa and three pendant globes."></a>
+        <h3>Sunroom</h3>
+        <p>I designed a 6 × 7 m lounge around a west-facing window. The round table and pendant lights repeat the circles in the print above the sofa. I set up daylight, night and clay versions in Unreal.</p>
+        <p class="proj-links" style="margin-top:14px"><a href="assets/studies/sunroom-plan.svg">View floor plan</a></p>
+      </article>
+    </div>
+  </section>
 
   <!-- ============================ DIGITAL HUMANS ============================ -->
   <section class="proj-section" id="humans" aria-labelledby="humans-h">

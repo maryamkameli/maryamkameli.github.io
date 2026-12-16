@@ -1,0 +1,375 @@
+{
+  "engine": "5.5.4",
+  "maps": [
+    "Dusk",
+    "Interior",
+    "Night",
+    "Overcast",
+    "RoomClay",
+    "Studio",
+    "Watch",
+    "WheelClay"
+  ],
+  "sequences": [
+    "LS_Dusk_still_dusk",
+    "LS_Interior_hero",
+    "LS_Interior_still_angle",
+    "LS_Interior_still_detail_1",
+    "LS_Interior_still_detail_2",
+    "LS_Interior_still_window",
+    "LS_Interior_walkthrough",
+    "LS_Night_still_night",
+    "LS_Overcast_light_overcast",
+    "LS_RoomClay_still_clay",
+    "LS_Studio_camera_move",
+    "LS_Studio_hero",
+    "LS_Studio_still_caliper",
+    "LS_Studio_still_inboard",
+    "LS_Studio_still_rotor",
+    "LS_Studio_still_tire",
+    "LS_Watch_hero",
+    "LS_Watch_still_case",
+    "LS_Watch_still_crystal",
+    "LS_Watch_still_dial",
+    "LS_WheelClay_still_clay"
+  ],
+  "studio_cameras": 6,
+  "studio_rect_lights": 5,
+  "packages": [
+    {
+      "file": "Content/Studies/Maps/Dusk.umap",
+      "bytes": 27713,
+      "sha256": "c67715a5273bff59501915f5a3318fddc3f91566b44b1b61970770f751fd2b82"
+    },
+    {
+      "file": "Content/Studies/Maps/Interior.umap",
+      "bytes": 37234,
+      "sha256": "d123cdcba16d6f0bab1cf278b34dd22bc49562d0142c154f6fbd749bed40ecc3"
+    },
+    {
+      "file": "Content/Studies/Maps/Night.umap",
+      "bytes": 27307,
+      "sha256": "fbcd390f0bf066b78cd08ca9b0e7184abb1472d59fc1879e33141a4b484c2f3b"
+    },
+    {
+      "file": "Content/Studies/Maps/Overcast.umap",
+      "bytes": 23594,
+      "sha256": "e29e61bdd29c26ecca06673efbd42a38b8b3f3941bedabe9e8ba3c64badd293f"
+    },
+    {
+      "file": "Content/Studies/Maps/RoomClay.umap",
+      "bytes": 27932,
+      "sha256": "0fb092a09f2a8a0cd22dab1aed5a5e52eb62008a76926fe16fd64621a569c0a0"
+    },
+    {
+      "file": "Content/Studies/Maps/Studio.umap",
+      "bytes": 38938,
+      "sha256": "d9a508186e6b0b68853ea924e3fc6fb450eaa792aba7066413a98bf2f35e9c10"
+    },
+    {
+      "file": "Content/Studies/Maps/Watch.umap",
+      "bytes": 33519,
+      "sha256": "b92fbf5f65ad6c4148a44aa410b60628ee107f41f7d76a2854f013b76a354f77"
+    },
+    {
+      "file": "Content/Studies/Maps/WheelClay.umap",
+      "bytes": 29541,
+      "sha256": "eeb5cfb0440e7debba7f523325162d48bc1583a69940363e86c5e79114cc4223"
+    },
+    {
+      "file": "Content/Studies/Models/Clouds.uasset",
+      "bytes": 311272,
+      "sha256": "bffb557783d62bda9d04ac3cf7d0733f2a109507e99828bb394bde9dc7169612"
+    },
+    {
+      "file": "Content/Studies/Models/Interior.uasset",
+      "bytes": 4582244,
+      "sha256": "cc32c3c9783f74ee320d4a738ab48000bdeda27a23ce826fd5ecfb22122a4fe9"
+    },
+    {
+      "file": "Content/Studies/Models/Studio.uasset",
+      "bytes": 7102419,
+      "sha256": "06a8f31e4f54ef8645d174259af347173e6c4e879542a100f5e658e392f85d9b"
+    },
+    {
+      "file": "Content/Studies/Models/Watch.uasset",
+      "bytes": 1797811,
+      "sha256": "c97b1c2fb7ce23a9b762023ad22c535f4db6bd73cc9dbdf0a7689ef7af277b52"
+    },
+    {
+      "file": "Content/Studies/Sequences/LS_Dusk_still_dusk.uasset",
+      "bytes": 7800,
+      "sha256": "061426dec1cc9f3163ea38d96ae84656f07f811fa9ed0008ab41bf85842650c8"
+    },
+    {
+      "file": "Content/Studies/Sequences/LS_Interior_hero.uasset",
+      "bytes": 7786,
+      "sha256": "5b84f7a0c47a6ba806b4e6180ecae69a718d00780c506972b65697df871c2149"
+    },
+    {
+      "file": "Content/Studies/Sequences/LS_Interior_still_angle.uasset",
+      "bytes": 7835,
+      "sha256": "5073a2b5d1736ab5c2c5c1f619228df841cf83e09627f887b246312829a9af51"
+    },
+    {
+      "file": "Content/Studies/Sequences/LS_Interior_still_detail_1.uasset",
+      "bytes": 7852,
+      "sha256": "72cc4cb85c5db3025a0335c15f78aba1524116df8b955b54b1a0fce840ef24eb"
+    },
+    {
+      "file": "Content/Studies/Sequences/LS_Interior_still_detail_2.uasset",
+      "bytes": 7852,
+      "sha256": "31b48049260003134f0a3c91dd1d9ec95c4e82b27e6577ec1e1f448a630ff38f"
+    },
+    {
+      "file": "Content/Studies/Sequences/LS_Interior_still_window.uasset",
+      "bytes": 7842,
+      "sha256": "26b8f757724175decb07e3f0b2ab88fcec982e63c1984aac992e32487796073c"
+    },
+    {
+      "file": "Content/Studies/Sequences/LS_Interior_walkthrough.uasset",
+      "bytes": 9869,
+      "sha256": "f94466ff7061032309334a732c42138a29619b70004b7fb4c530bd50a00adf11"
+    },
+    {
+      "file": "Content/Studies/Sequences/LS_Night_still_night.uasset",
+      "bytes": 7814,
+      "sha256": "f473090e10c09aa3fcf0d54e6f6c520e451abe6e02e3971f49e6a6001c604f7e"
+    },
+    {
+      "file": "Content/Studies/Sequences/LS_Overcast_light_overcast.uasset",
+      "bytes": 7856,
+      "sha256": "6ddc278cd7603be5d228214a625624688a7a78cad490a3bad4cb7e6d2e45f6da"
+    },
+    {
+      "file": "Content/Studies/Sequences/LS_RoomClay_still_clay.uasset",
+      "bytes": 7828,
+      "sha256": "30b42b377c78b498ed1a3f52196a57dd0ff6db3e63da10b14c1b1cbbbbe504ee"
+    },
+    {
+      "file": "Content/Studies/Sequences/LS_Studio_camera_move.uasset",
+      "bytes": 9855,
+      "sha256": "a8b0af9b173c949bbce893e810e79c24baa807d3b18706d3e01cd318f330a1c0"
+    },
+    {
+      "file": "Content/Studies/Sequences/LS_Studio_hero.uasset",
+      "bytes": 7772,
+      "sha256": "42a2b6b51dd88a5465fcb5a0ea7a31ce4f1ac2ed7d74740de1bd9bc23096f9db"
+    },
+    {
+      "file": "Content/Studies/Sequences/LS_Studio_still_caliper.uasset",
+      "bytes": 7835,
+      "sha256": "c04b4da127a8ce540704aef692f829c2b43e1c96012cc51286444f06576cf59a"
+    },
+    {
+      "file": "Content/Studies/Sequences/LS_Studio_still_inboard.uasset",
+      "bytes": 7835,
+      "sha256": "3472f5e81078bf9ff9401b2a083f28e20f3a89866d9e4eb76a5212824f2854aa"
+    },
+    {
+      "file": "Content/Studies/Sequences/LS_Studio_still_rotor.uasset",
+      "bytes": 7821,
+      "sha256": "7654d9d34ab62a6efbbec6ea32301ef239c04dd54c8a28d924a15f551590ff29"
+    },
+    {
+      "file": "Content/Studies/Sequences/LS_Studio_still_tire.uasset",
+      "bytes": 7814,
+      "sha256": "6acfb84a5543e486e41e3cec5f98353059b185e64e9140d4d38f9216a2bbc37c"
+    },
+    {
+      "file": "Content/Studies/Sequences/LS_Watch_hero.uasset",
+      "bytes": 7765,
+      "sha256": "9d8f3f5d57b19d7d436ee36fc1b47dc6e7f54eca0ea2fe19b6845bc879779bd0"
+    },
+    {
+      "file": "Content/Studies/Sequences/LS_Watch_still_case.uasset",
+      "bytes": 7807,
+      "sha256": "e173e4576d60a8a0d1bf1300416464d3ba961cd51ae4ae01c6d3560ebf730a3b"
+    },
+    {
+      "file": "Content/Studies/Sequences/LS_Watch_still_crystal.uasset",
+      "bytes": 7828,
+      "sha256": "3c785c9373882d409fa160614b44aba22310b8aa4f59f3612534cc9483f4edbc"
+    },
+    {
+      "file": "Content/Studies/Sequences/LS_Watch_still_dial.uasset",
+      "bytes": 7807,
+      "sha256": "62a800de44e0e235193ed8a3ef064988597b2302a1e1db3ccb637fede4c3c947"
+    },
+    {
+      "file": "Content/Studies/Sequences/LS_WheelClay_still_clay.uasset",
+      "bytes": 7835,
+      "sha256": "1216a5eea3bf6833bacd472a4246619ef17208b0bf47c6c746b5426a4f0b34d6"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Clay.uasset",
+      "bytes": 10027,
+      "sha256": "f43623f7fb32cbc36c7a2ac7926b45a69d38e906391b3ce64976b48ba6dafe17"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Interior_Slot000.uasset",
+      "bytes": 10105,
+      "sha256": "7377c3eab9b72da6e673340fec9906c14583151d927fc57c24aa9f5e94ff647c"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Interior_Slot001.uasset",
+      "bytes": 10092,
+      "sha256": "517b54aad851d78525d82e6068c6c5a8e20fe38a2fcf519aca388513f7142259"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Interior_Slot002.uasset",
+      "bytes": 9610,
+      "sha256": "8c193a7188e29e9882a48b9349781026e128571cf438188feaab7f7f8a83d930"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Interior_Slot003.uasset",
+      "bytes": 8798,
+      "sha256": "7a8510077da9d1c1b66ccf468d7668526d1cf313278861065584eeab6941423b"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Interior_Slot004.uasset",
+      "bytes": 10160,
+      "sha256": "4f8cfe2f9420b07aa6083ace0249f199d998041f443296a0e9d7484fd9ef0627"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Interior_Slot005.uasset",
+      "bytes": 10179,
+      "sha256": "dd3d64265acb5aca1037aac868307fd503844888cc384b027ac7085482d03c8a"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Interior_Slot006.uasset",
+      "bytes": 10182,
+      "sha256": "c0da3d3189a164469e2064771e0d9ef95de682a973f2ff425f3e3962be01b98c"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Interior_Slot007.uasset",
+      "bytes": 10187,
+      "sha256": "cc73dc87418087574cb07d033674bcda1a1f6410fa8c455f92f4a6398197a1de"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Interior_Slot008.uasset",
+      "bytes": 8851,
+      "sha256": "7f4a9bdea8cfa190225f08a806e2601189c60e41bfeccd5cbb8bdb5b53469bb1"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Interior_Slot009.uasset",
+      "bytes": 10316,
+      "sha256": "cfc454713d815852359404de9d6be3106a2f4bbb2de39ba028e3881c63d7f31e"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Interior_Slot010.uasset",
+      "bytes": 9887,
+      "sha256": "a9c9323f31e0323a87577bef70c4c864add2d2602dcac7c7ff3c052487e320a6"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Interior_Slot011.uasset",
+      "bytes": 10066,
+      "sha256": "49f6feec98d4b67a702babfdba3bea6a1dbc02cc99881fcc6cbb7d7946a93865"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Interior_Slot012.uasset",
+      "bytes": 9534,
+      "sha256": "dfdbe9ada4dc109558334e266eb237d0bc79928d3045c869df8079444aef392d"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Interior_Slot013.uasset",
+      "bytes": 10094,
+      "sha256": "8a99a25811a4aa974c36f28b6f0d2f5a8c16f58c8a5c31809ae3845cdcdb69c4"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Interior_Slot014.uasset",
+      "bytes": 9374,
+      "sha256": "73cf431fa315537107286e9eef81c54cf7c31f87d171004dd19ee29cd1bf0047"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Interior_Slot015.uasset",
+      "bytes": 10069,
+      "sha256": "a7a21ed8cc31fb754068c259d631fbb3bfc9e21c47cb6592ad3586fafa5fa726"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Studio_Slot000.uasset",
+      "bytes": 8892,
+      "sha256": "6112d2d5c8ccf3be04da91c772e4996bba233500e378641ee571915e6c6915f5"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Studio_Slot001.uasset",
+      "bytes": 9158,
+      "sha256": "90c582a3ec4f1b761a34967af478ef7f2cdb68bbba0ce3ac2357def9ea01e31c"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Studio_Slot002.uasset",
+      "bytes": 10564,
+      "sha256": "0791903f8f3ab18666fb71bb0606328f9ee1d3543264c2b250125c7363424e83"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Studio_Slot003.uasset",
+      "bytes": 10494,
+      "sha256": "89f21d50ca5eecd668df865f1ccead123db2c7ad554278fa0a255824babc778c"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Studio_Slot004.uasset",
+      "bytes": 9101,
+      "sha256": "98d4d4345426d462b9764f31d8333a27f778d99e06f176c847d002f0b69d34bd"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Studio_Slot005.uasset",
+      "bytes": 9714,
+      "sha256": "ce62c28c35a0b7ceacc15d873ae46d46d739009cd1c2ece16387625971055353"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Studio_Slot006.uasset",
+      "bytes": 10981,
+      "sha256": "e2c40f661716fe4b436692f13a1b405124cbab96369871a9ec1c6403486e39b2"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Studio_Slot007.uasset",
+      "bytes": 9691,
+      "sha256": "7948370cad4ab379de4c6cde8da87eec5a16ac13084088fc96904a9e100e2340"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Watch_Slot000.uasset",
+      "bytes": 10759,
+      "sha256": "d3042c2c63ea056b3716ce77aca364c9b2f7bd5c060fe462dee6524a12a66f37"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Watch_Slot001.uasset",
+      "bytes": 10047,
+      "sha256": "b03f46a7cdd4199eacb6199db346390cd324eee7d8e4ac2aa3afff820f2a9764"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Watch_Slot002.uasset",
+      "bytes": 9348,
+      "sha256": "9e41a40934ade5b7b2d4d242ac300b0c949b569f464cf8dd2f81fc3114398c80"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Watch_Slot003.uasset",
+      "bytes": 9095,
+      "sha256": "eb468d70c86efb1eab1acf8907003a3e38a1e0bb970e09eb683e442d9dfdbb1e"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Watch_Slot004.uasset",
+      "bytes": 10311,
+      "sha256": "a7bd71407ac69b8f3c08f7d23b4569ae7c905bd916f9a0822be12287d55b2ae8"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Watch_Slot005.uasset",
+      "bytes": 9717,
+      "sha256": "d22ff35f83aa52cce6f663480786b5b93b683489d6e3a6023d4a7c638a7a4b1e"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Watch_Slot006.uasset",
+      "bytes": 10396,
+      "sha256": "fa97191626d6a1f3bcfc1d9cdbc1fcd8e715f66e9f89d17336d6b8a482ad3a96"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Watch_Slot007.uasset",
+      "bytes": 10114,
+      "sha256": "8427bca499151c1d495aee661c2888f995b3340d755cba4988f705d74aea82b8"
+    },
+    {
+      "file": "Content/Studies/Surfaces/M_Watch_Slot008.uasset",
+      "bytes": 10302,
+      "sha256": "7830b272359ef30b859da0a18fbc098e4e131aa868ee59e87301d17a69617fac"
+    }
+  ]
+}

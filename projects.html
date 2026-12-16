@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Projects &middot; Maryam Kameli</title>
-<meta name="description" content="Graphics and visualization projects by Maryam Kameli, including independent Unreal Engine product and lighting projects, architectural visualization, photorealistic avatars in Unreal Engine and 3D Gaussian Splatting, motion capture and rigging, a C++ ray tracer with a real-time GPU version, image processing, and a first-person OpenGL game.">
+<title>Automotive visualization &middot; Maryam Kameli</title>
+<meta name="description" content="Maryam Kameli’s automotive visualization portfolio. Explore a split-spoke wheel in Unreal Engine, a two-part STEP brake rotor and a vehicle studio setup.">
 <meta name="author" content="Maryam Kameli">
 
 <script>
@@ -19,13 +19,9 @@
 <meta name="theme-color" content="#0f1116" media="(prefers-color-scheme: dark)">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Projects: Maryam Kameli">
-<meta property="og:description" content="Independent Unreal Engine projects in lighting, product design and interiors, digital humans and real-time graphics.">
+<meta property="og:title" content="Automotive visualization by Maryam Kameli">
+<meta property="og:description" content="A split-spoke wheel in Unreal Engine and a two-part STEP rotor.">
 <meta property="og:url" content="https://maryamkameli.github.io/projects.html">
-<meta property="og:image" content="https://maryamkameli.github.io/assets/projects/og-projects.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A row of glossy spheres on a checkered floor, photographed through a simulated 85 mm lens.">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://maryamkameli.github.io/projects.html">
@@ -38,25 +34,22 @@
 <!-- EDIT: bump the ?v= number whenever you change style.css or main.js, so browsers load the new file -->
 <link rel="stylesheet" href="style.css?v=20261216c">
 <style>
-  #unreal, #wheel, #lighting, #tide, #sunroom { scroll-margin-top: 86px }
-  #unreal .eyebrow { font-size: .76rem; margin: 0 0 6px }
-  #unreal > h2 { font-size: clamp(1.7rem, 4vw, 2.15rem); margin-bottom: 10px }
-  #unreal .intro { color: var(--ink-2); margin: 0 0 24px; max-width: 82ch }
-  .study-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; margin-top:36px }
-  .study-pair img, .study-frame img { display:block; width:100%; height:auto; border-radius:var(--radius) }
-  #unreal h3 { font-size:1.36rem; margin: 14px 0 6px }
-  #unreal .study-notes h3:first-child { margin-top:0 }
-  #unreal .study-notes h3 + p + h3 { margin-top:22px }
-  .study-switch { margin:0; border:0; padding:0; min-width:0 }
-  .study-switch input { position:absolute; width:1px; height:1px; opacity:0 }
-  .study-switch label { display:inline-block; padding:7px 14px; margin:0 2px 12px 0; font-size:.87rem; font-weight:500; border-radius:22px; cursor:pointer; border:1px solid var(--line) }
-  .study-switch label:hover { border-color:var(--accent) }
-  .study-switch input:focus-visible + label { outline:2px solid var(--accent); outline-offset:3px }
-  .study-switch input:checked + label { color:var(--paper); background:var(--ink); border-color:var(--ink) }
-  .study-frame { display:none; margin:0 }
-  .study-frame figcaption { color:var(--ink-2); font-size:.87rem; margin-top:9px }
-  #studio:checked ~ .studio, #cloud:checked ~ .cloud, #dusk:checked ~ .dusk { display:block }
-  @media(max-width:700px) { .study-pair { grid-template-columns:1fr; gap:26px } .study-switch label { padding:8px 11px } }
+  #unreal,#wheel,#viz,#tide,#sunroom,#more {scroll-margin-top:90px}
+  .automotive {padding:clamp(24px,4vw,48px) 0 30px}
+  .automotive h1 {font:500 clamp(2rem,5.3vw,3.65rem)/1.08 var(--font-display);letter-spacing:-.035em;margin:10px 0 20px}
+  .assembly {margin:0;position:relative}
+  .assembly img {width:100%;height:auto;display:block;border-radius:12px}
+  .assembly figcaption {margin:12px 0 0;font-size:.86rem;color:var(--ink-2)}
+  .assembly button {position:absolute;top:14px;left:18px;border:1px solid #9daebd;background:#132233;color:#fff;border-radius:30px;padding:9px 15px;font:500 .85rem var(--font-body);cursor:pointer}
+  .assembly button:hover {background:#344e65}
+  .duo {display:grid;grid-template-columns:1fr 1fr;gap:36px}
+  .duo h2,.duo h3,.more h2 {font:500 1.58rem/1.22 var(--font-display);margin:8px 0}
+  .duo p:not(.eyebrow) {font-size:.96rem;line-height:1.67;color:var(--ink-2)}
+  .duo img {width:100%;height:auto;border-radius:10px}
+  .duo p.proj-links {margin-top:16px}
+  .duo .eyebrow {margin:0}
+  .more p {margin:10px 0;font-size:.95rem}
+  @media(max-width:1000px){.duo{grid-template-columns:1fr;gap:28px}.assembly button{position:static;margin:10px 0 0}.assembly figcaption{margin:6px 0}}
 </style>
 </head>
 
@@ -68,13 +61,11 @@
     <a class="nav-name" href="./">Maryam Kameli</a>
 
     <nav class="nav-links" id="navLinks" aria-label="Site">
-      <a href="#unreal">Unreal</a>
-      <a href="#humans">Digital humans</a>
-      <a href="#viz">Visualization</a>
-      <a href="#rendering">Rendering</a>
-      <a href="#realtime">Real time</a>
-      <a href="./#research">Research</a>
-      <a href="assets/cv.pdf?v=20261216u">CV</a>
+      <a href="#unreal">Automotive</a>
+      <a href="#wheel">Unreal project</a>
+      <a href="#viz">Product &amp; interiors</a>
+      <a href="#more">More work</a>
+      <a href="assets/cv.pdf?v=20261216auto">CV</a>
     </nav>
 
     <div class="nav-actions">
@@ -92,260 +83,79 @@
 <main id="main">
 <div class="wrap">
 
-  <header class="proj-head">
-    <a class="back" href="./">&larr; Maryam Kameli</a>
-    <p class="eyebrow">Graphics and visualization</p>
-    <h1 class="proj-title">Projects</h1>
-    <p class="proj-summary">My work in <a href="#unreal">Unreal Engine</a>, <a href="#humans">digital humans</a>, <a href="#viz">product visualization</a>, <a href="#rendering">rendering</a> and <a href="#realtime">real-time graphics</a>.</p>
-    <p class="tags" aria-label="Tools"><span>Unreal Engine 5</span><span>MetaHuman</span><span>Unity</span><span>Blender</span><span>Polycam</span><span>C++</span><span>OpenGL and GLSL</span><span>WebGL</span><span>Python</span></p>
-  </header>
-
-  <section class="proj-section" id="unreal" aria-labelledby="unreal-h">
-    <p class="eyebrow">Materials and lighting &middot; December 2026</p>
-    <h2 id="unreal-h">Independent Unreal Engine projects</h2>
-    <p class="intro">I created these four projects to show how I model objects, build materials, light scenes and direct the camera. I modeled the scenes in Blender and scripted eight levels and 21 camera sequences in Unreal Engine 5.5, including a wheel dolly shot and a lounge walkthrough. The previews below are from Blender Cycles.</p>
-    <div class="work-card work-lead">
-      <fieldset class="study-switch" aria-label="Compare wheel lighting">
-        <input type="radio" id="studio" name="light" checked>
-        <label for="studio">Studio</label>
-        <input type="radio" id="cloud" name="light">
-        <label for="cloud">Overcast</label>
-        <input type="radio" id="dusk" name="light">
-        <label for="dusk">Dusk</label>
-        <figure class="study-frame studio">
-          <a href="assets/studies/light-studio.png"><img width="800" height="450" src="assets/studies/light-studio.png" alt="Silver split-spoke wheel with a red caliper against a gray studio backdrop."></a>
-          <figcaption>Studio strips trace thin white lines along the spokes.</figcaption>
-        </figure>
-        <figure class="study-frame cloud">
-          <a href="assets/studies/light-overcast.png"><img width="800" height="450" src="assets/studies/light-overcast.png" alt="Cool sky reflections across the wheel, with the red caliper in shadow."></a>
-          <figcaption>A cloudy sky spreads a cool reflection across the rim.</figcaption>
-        </figure>
-        <figure class="study-frame dusk">
-          <a href="assets/studies/light-dusk.png"><img width="800" height="450" src="assets/studies/light-dusk.png" alt="Warm light grazing the tire tread and the far edge of the rim."></a>
-          <figcaption>At 8° above the horizon, the sun picks out the tread and casts a long shadow.</figcaption>
-        </figure>
-      </fieldset>
-      <div class="study-notes">
-        <h3 id="wheel">Split-spoke wheel and caliper</h3>
-        <p>I spaced the spokes to keep the red caliper and ventilated rotor visible. For a lighter version of the 680 mm assembly, I reduced the mesh from 329,524 to 97,652 triangles.</p>
-        <h3 id="lighting">One wheel, three lighting setups</h3>
-        <p>Switch the lights and follow the highlight along the rim. I kept the 85 mm camera focused on the hub at f/11 and raised exposure by half a stop for dusk.</p>
-      </div>
-    </div>
-    <div class="study-pair">
-      <article class="work-card" id="tide">
-        <a href="assets/studies/tide-02.jpg"><img width="640" height="480" loading="lazy" src="assets/studies/tide-02.jpg" alt="Tide 02 wristwatch with a blue-green dial, pale hour markers and steel bracelet."></a>
-        <h3>Tide 02 wristwatch</h3>
-        <p>I paired a brushed 40 mm steel case with a polished bezel. The narrow reflection around the dial frames the ivory markers, while the red seconds hand stands out against the blue-green face.</p>
-        <p class="tags"><span>274 mesh objects</span><span>93,304 triangles</span></p>
-      </article>
-      <article class="work-card" id="sunroom">
-        <a href="assets/studies/sunroom.jpg"><img width="640" height="480" loading="lazy" src="assets/studies/sunroom.jpg" alt="Daylight enters from the left of a lounge with a green sofa and three pendant globes."></a>
-        <h3>Sunroom</h3>
-        <p>I designed a 6 × 7 m lounge around a west-facing window. The round table and pendant lights repeat the circles in the print above the sofa. I set up daylight, night and clay versions in Unreal.</p>
-        <p class="proj-links" style="margin-top:14px"><a href="assets/studies/sunroom-plan.svg">View floor plan</a></p>
-      </article>
-    </div>
+  <section class="automotive" id="unreal">
+    <p class="eyebrow">Automotive visualization &nbsp; / &nbsp; Independent project</p>
+    <h1>Split-spoke wheel &amp; brake assembly</h1>
+    <figure class="assembly">
+      <img id="rotor" src="automotive/exploded.svg" alt="Exploded drawing of a brake rotor showing the carrier and perforated friction ring." width="1320" height="720">
+      <button id="parts" type="button" aria-controls="rotor" hidden>Assemble rotor</button>
+      <figcaption>CAD drawing &nbsp; / &nbsp; The mounting holes line up across the carrier and friction ring.</figcaption>
+    </figure>
   </section>
-
-  <!-- ============================ DIGITAL HUMANS ============================ -->
-  <section class="proj-section" id="humans" aria-labelledby="humans-h">
-    <h2 id="humans-h">Digital humans and capture</h2>
-
-    <article class="work-card work-lead">
-      <a class="work-media" href="avatars.html" tabindex="-1" aria-hidden="true">
-        <img src="assets/og-avatars.jpg" width="1200" height="630" decoding="async" alt="">
-      </a>
-      <div>
-        <p class="eyebrow">Research &middot; 2026 &middot; Unreal Engine 5.7</p>
-        <h3><a href="avatars.html">Avatars of myself, from captured to crafted to stylized</a></h3>
-        <p>For a study on whether photorealism changes how present an avatar feels, I made three avatars of myself. The captured one is a 3D Gaussian Splatting head trained on footage from 25 cameras. The crafted one is a MetaHuman in Unreal Engine 5.7 that I built from an iPhone capture, with body scan assets from Polycam. The third is a cartoon. I also put a cartoon motion model on my face-tracking data, so one recorded performance plays back realistic, damped or exaggerated on both the Gaussian avatar and the MetaHuman.</p>
-        <p class="tags"><span>MetaHuman</span><span>3D Gaussian Splatting</span><span>Multi-camera capture</span><span>Polycam</span><span>Facial animation</span></p>
-        <p class="proj-links" style="margin-top: 14px;"><a href="avatars.html">Project page</a><a href="assets/papers/kameli2026avatar-photorealism.pdf">Paper (Hype-XR, ISMAR 2026)</a></p>
-      </div>
+  <section class="duo proj-section" id="wheel" aria-label="Wheel project and CAD work">
+    <article>
+      <p class="eyebrow">01 &nbsp; / &nbsp; Unreal Engine 5.5.4</p>
+      <h2>Framing the red caliper</h2>
+      <p>I spaced the spokes to leave the brake visible and aimed narrow studio lights along the silver edges. I kept the 85 mm camera fixed for the overcast and dusk setups so I could compare the reflections across the rim.</p>
+      <p>The project download includes the wheel levels, material graphs and Sequencer cameras. Open Studio and pilot the hero camera to inspect the scene.</p>
+      <p class="proj-links"><a href="automotive/Studio-UE55.zip" download>Download Unreal project</a><a href="automotive/build.txt">Build record</a></p>
     </article>
-
-    <article class="work-card work-lead" style="margin-top: 44px;">
-      <div class="work-media">
-        <video muted loop playsinline preload="metadata" data-autoplay poster="assets/video/mocap-smoothing-poster.jpg" aria-label="One dancer's pose track run through six smoothing variants">
-          <source src="assets/video/mocap-smoothing.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div>
-        <p class="eyebrow">Computer Graphics (CSCI 5607) &middot; Fall 2025 &middot; with Aaron Glick</p>
-        <h3>Markerless motion capture onto a rigged character</h3>
-        <p>A semi-automatic pipeline from video to animation. ViTPose gives a 17-keypoint pose for every frame, and our OpenGL viewer draws it as a color-coded skeleton. Pose tracks jitter, so we compared Butterworth and Savitzky-Golay filtering with spline interpolation and approximation. We then mapped top-view keypoints of a crawling baby onto a rigged 3D model and animated it in Unity.</p>
-        <p class="tags"><span>Rigging</span><span>Animation</span><span>ViTPose</span><span>OpenGL</span><span>Unity</span><span>Blender</span></p>
-      </div>
+    <article>
+      <p class="eyebrow">02 &nbsp; / &nbsp; CAD preparation</p>
+      <h2>Keeping the curves intact</h2>
+      <p>I built a separate STEP rotor with circular cutouts in the friction ring. After tessellation, I grouped the faces by part so the carrier and ring could still be selected and finished independently.</p>
+      <p>The optimized GLB preserves the triangle positions and normals of the Open CASCADE export.</p>
+      <p class="proj-links"><a href="automotive/cad/Rotor.step" download>STEP assembly</a><a href="automotive/cad/Rotor.glb" download>Optimized GLB</a></p>
     </article>
   </section>
-
-  <!-- ============================ VISUALIZATION ============================ -->
-  <section class="proj-section" id="viz" aria-labelledby="viz-h">
-    <h2 id="viz-h">Product visualization</h2>
-
-    <article class="work-card work-lead">
-      <a class="work-media" href="https://maryamkameli.github.io/arc-pace-visualization/" tabindex="-1" aria-hidden="true">
-        <img src="assets/projects/arc-bronze.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="">
-      </a>
-      <div>
-        <p class="eyebrow">Concept study &middot; December 2026</p>
-        <h3><a href="https://maryamkameli.github.io/arc-pace-visualization/">Arc and Pace: a wheel and a pocket timer</a></h3>
-        <p>A split-spoke wheel with its brake caliper, and a pocket timer behind a domed crystal. Both are built from parametric profiles, reduced for real time (the wheel goes from 211,024 to 83,088 triangles), and given PBR texture maps. The page has stills under two lighting setups, a revision in bronze, camera moves and interactive WebGL 2 views. The stills and films come from a custom C++ rasterizer, not Unreal.</p>
-        <p class="tags"><span>Automotive</span><span>Product</span><span>PBR materials</span><span>Mesh reduction</span><span>WebGL 2</span></p>
-        <p class="proj-links" style="margin-top: 14px;"><a href="https://maryamkameli.github.io/arc-pace-visualization/">Project page</a><a href="https://github.com/maryamkameli/arc-pace-visualization">Files</a></p>
-      </div>
+  <section class="duo proj-section" id="studio" aria-label="Vehicle studio development">
+    <article>
+      <p class="eyebrow">03 &nbsp; / &nbsp; Vehicle studio · In development</p>
+      <h2>Paint and camera setup</h2>
+      <p>My Unreal Python setup uses Epic’s template sports car. It defines a Substrate clear coat with a flake mask, three paint options in Variant Manager, and a turntable sequence for Movie Render Queue. The scene is awaiting an editor render.</p>
+      <p class="proj-links"><a href="https://github.com/maryamkameli/maryamkameli.github.io/tree/main/automotive">Project files on GitHub</a></p>
+    </article>
+    <article>
+      <p class="eyebrow">04 &nbsp; / &nbsp; Art direction</p>
+      <h2>Revising the light</h2>
+      <p>The brief called for more separation around the tire and a clearer view of the brake. I scripted a narrow light behind the tire and a small fill aimed through the spokes. For the alternate moods, I paired a warm edge with cool evening fill, then replaced both with a broad daylight source and bounce.</p>
+      <p class="proj-links"><a href="https://github.com/maryamkameli/maryamkameli.github.io/blob/main/automotive/Scripts/stage_plan.py">Lighting and camera settings</a></p>
     </article>
   </section>
-
-  <!-- ============================ RENDERING ============================ -->
-  <section class="proj-section" id="rendering" aria-labelledby="rendering-h">
-    <h2 id="rendering-h">Rendering</h2>
-
-    <article class="work-card work-lead">
-      <a class="work-media" href="https://github.com/maryamkameli/FullRayTracer" tabindex="-1" aria-hidden="true">
-        <img src="assets/projects/rt-lens85.jpg" width="960" height="540" loading="lazy" decoding="async" alt="">
-      </a>
-      <div>
-        <p class="eyebrow">C++17 &middot; Computer Graphics (CSCI 5607)</p>
-        <h3><a href="https://github.com/maryamkameli/FullRayTracer">Ray tracer</a></h3>
-        <p>My ray tracer from CSCI 5607, now with every feature on the course list: CSG, procedural terrain, sphere-traced fractals, area lights and soft shadows, HDR with bloom, ambient occlusion, image-based lighting, motion blur, depth of field, and a real double Gauss lens traced element by element (the render shown is through the 85 mm version). Its BVH renders the dragon scene 411 times faster, and it gets 4.1 times faster on four cores.</p>
-        <p class="tags"><span>C++</span><span>BVH</span><span>Image-based lighting</span><span>Camera lenses</span><span>Multithreading</span></p>
-        <p class="proj-links" style="margin-top: 14px;"><a href="https://github.com/maryamkameli/FullRayTracer">Code and all renders</a><a href="demos/raytracer/">Live GPU version</a></p>
-      </div>
+  <section class="proj-section duo" id="viz" aria-label="Product and interior work">
+    <article id="tide">
+      <img width="640" height="480" loading="lazy" src="assets/studies/tide-02.jpg" alt="Blue-green wristwatch with a polished bezel and a brushed bracelet.">
+      <p class="eyebrow" style="margin-top:16px">Product &nbsp; / &nbsp; Blender Cycles preview</p>
+      <h2>Tide 02 wristwatch</h2>
+      <p>I paired brushed steel with a polished bezel to frame the dial and used a red seconds hand to draw the eye across the blue-green face.</p>
     </article>
-
-    <div class="render-grid">
-      <figure><img src="assets/projects/rt-terrain.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A rocky island with snow on its peaks in a calm sea"><figcaption>Procedural island, traced cell by cell through its height field and lit only by the sky</figcaption></figure>
-      <figure><img src="assets/projects/rt-implicit.jpg" width="800" height="450" loading="lazy" decoding="async" alt="A gold Mandelbulb fractal between a glass torus and a white blob"><figcaption>Mandelbulb, glass torus and blended blobs, sphere traced</figcaption></figure>
-      <figure><img src="assets/projects/rt-ibl.jpg" width="800" height="450" loading="lazy" decoding="async" alt="A gold dragon with mirror, glass and red spheres"><figcaption>Image-based lighting from an HDR sky</figcaption></figure>
-      <figure><img src="assets/projects/rt-hdr.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Glass and metal spheres under bright colored lights at night"><figcaption>High dynamic range with filmic tone mapping and bloom</figcaption></figure>
-      <figure><img src="assets/projects/rt-textures.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Textured spheres in front of a brick wall"><figcaption>Textures, normal maps, noise bumps and procedural patterns</figcaption></figure>
-      <figure><img src="assets/projects/rt-dof.jpg" width="800" height="450" loading="lazy" decoding="async" alt="A row of spheres with only the green one in focus"><figcaption>Depth of field with a thin lens</figcaption></figure>
-      <figure><img src="assets/projects/rt-csg.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Solids cut and combined on a checkered floor"><figcaption>CSG: unions, intersections and differences</figcaption></figure>
-      <figure><img src="assets/projects/rt-motion.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Billiard balls blurred by motion on green felt"><figcaption>Motion blur</figcaption></figure>
-    </div>
-
-    <div class="work-grid">
-      <article class="work-card">
-        <a class="work-media" href="demos/raytracer/" tabindex="-1" aria-hidden="true">
-          <img src="assets/projects/gpu-raytracer.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="">
-        </a>
-        <h3><a href="demos/raytracer/">Real-time GPU ray tracer</a></h3>
-        <p>The core of the ray tracer as one WebGL 2 fragment shader: reflection, refraction, soft shadows and depth of field, with one new sample per pixel every frame. It runs in your browser; drag to orbit and click to focus.</p>
-        <p class="tags"><span>GLSL</span><span>WebGL 2</span><span>Progressive rendering</span></p>
-      </article>
-
-      <article class="work-card">
-        <a class="work-media" href="https://github.com/maryamkameli/graphics2" tabindex="-1" aria-hidden="true">
-          <img src="assets/projects/img-painterly.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="">
-        </a>
-        <h3><a href="https://github.com/maryamkameli/graphics2">Image processing</a></h3>
-        <p>Filters, three kinds of dithering and resampling with point, bilinear and Gaussian sampling in C++, plus a painterly filter (above) and my own lossy image format, which takes 3 to 30 percent fewer bits than baseline JPEG at the same quality setting.</p>
-        <p class="tags"><span>C++</span><span>Dithering</span><span>Resampling</span><span>Compression</span></p>
-      </article>
-
-      <article class="work-card">
-        <a class="work-media" href="https://github.com/maryamkameli/graphics2" tabindex="-1" aria-hidden="true">
-          <img src="assets/projects/img-sampling.jpg" width="1280" height="420" loading="lazy" decoding="async" alt="" style="object-fit: contain; background: #fff;">
-        </a>
-        <h3><a href="https://github.com/maryamkameli/graphics2#resampling-point-bilinear-gaussian">Point, bilinear and Gaussian sampling</a></h3>
-        <p>An eagle's eye enlarged eight times with each sampling method, from blocky to smooth to soft.</p>
-        <p class="tags"><span>Sampling</span><span>Filtering</span></p>
-      </article>
-    </div>
-  </section>
-
-  <!-- ============================ REAL TIME ============================ -->
-  <section class="proj-section" id="realtime" aria-labelledby="realtime-h">
-    <h2 id="realtime-h">Real time</h2>
-
-    <article class="work-card work-lead">
-      <div class="work-media">
-        <video muted loop playsinline preload="metadata" data-autoplay poster="assets/video/maze-poster.jpg" aria-label="The maze game playing itself: corridors lit by lamps and a flashlight, keys, doors and the golden goal">
-          <source src="assets/video/maze.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div>
-        <p class="eyebrow">C++ &middot; OpenGL &middot; SDL2 &middot; Computer Graphics (CSCI 5607)</p>
-        <h3><a href="https://github.com/maryamkameli/MazeGame">First-person maze game</a></h3>
-        <p>Find the keys, open the doors and reach the goal while ghosts wander the corridors and chase you on sight. Stone, tile and wood are textured and normal mapped, lamps come from the map file, and you carry a flashlight. You can jump, freeze ghosts with frost bolts that walls stop, and pick up power-ups. Doors slide into the ceiling, the key, ghost and lamp models come from a modeling script in the repo, and new mazes are generated so they can always be finished. In the video the game plays itself.</p>
-        <p class="tags"><span>OpenGL</span><span>GLSL</span><span>Normal mapping</span><span>OBJ models</span><span>Procedural levels</span><span>Enemy behavior</span></p>
-        <p class="proj-links" style="margin-top: 14px;"><a href="https://github.com/maryamkameli/MazeGame">Code</a></p>
-      </div>
-    </article>
-
-    <article class="work-card work-lead" style="margin-top: 44px;">
-      <div class="work-media">
-        <video muted loop playsinline preload="metadata" data-autoplay poster="assets/video/neon-memory-poster.jpg" aria-label="Moving through aisles of neon shelves full of colored memory balls: teleporting, a field-of-view limiter, and pulling a ball down with the controller ray">
-          <source src="assets/video/neon-memory.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div>
-        <p class="eyebrow">Blender &middot; Unity &middot; Virtual Reality and 3D Interaction (CSCI 5619) &middot; Fall 2024</p>
-        <h3>Neon Memory Trails: a VR space of memory balls</h3>
-        <p>A VR experience inspired by the memory balls in Inside Out. I modeled the neon shelves and memory balls in Blender and built the experience in Unity. You pull balls off the shelves with the controller ray, throw them, and hear joyful or calming music when you pick one up. For comfort, you choose between joystick movement and teleporting and can turn on a field-of-view limiter. In a small test with four people, including me, three preferred teleporting, and all three first-time VR users said the limiter eased their cybersickness.</p>
-        <p class="tags"><span>Blender</span><span>Unity</span><span>VR interaction</span><span>Teleportation</span><span>Cybersickness</span></p>
-      </div>
-    </article>
-
-    <article class="work-card work-lead" style="margin-top: 44px;">
-      <!-- Interactive comparison, same as on the NPR page: the video holds both
-           renderings stacked (full color on top, sketch below); main.js draws the
-           sketch half to the right of the handle. -->
-      <figure class="wipe" data-wipe>
-        <div class="wipe-stage" style="--pos:50%">
-          <video muted loop playsinline preload="metadata" data-autoplay
-                 poster="assets/video/npr-compare-poster.jpg" aria-hidden="true">
-            <source src="assets/video/npr-compare.mp4" type="video/mp4">
-          </video>
-          <canvas aria-hidden="true"></canvas>
-          <span class="wipe-label wipe-label-l" aria-hidden="true">Full color</span>
-          <span class="wipe-label wipe-label-r" aria-hidden="true">Sketch transition</span>
-          <div class="wipe-line" aria-hidden="true"></div>
-          <div class="wipe-knob" role="slider" tabindex="0"
-               aria-label="Comparison handle: full color on the left, sketch transition on the right"
-               aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 percent">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M15 7l5 5-5 5"/></svg>
-          </div>
-          <button class="vid-toggle" type="button" aria-label="Pause video">
-            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
-            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-          </button>
-        </div>
-      </figure>
-      <div>
-        <p class="eyebrow">Research &middot; IEEE TVCG 2026</p>
-        <h3><a href="npr.html">Sketch-like transitions for moving through VR</a></h3>
-        <p>While you travel through the scene it turns into a black-and-white line drawing, and it fills back in with color when you stop. In a study with 36 people, pointing accuracy matched full-color motion and beat teleporting, and cybersickness was lower than with full-color motion. Drag the handle on the video to compare the two.</p>
-        <p class="tags"><span>VR</span><span>Non-photorealistic rendering</span><span>User study</span></p>
-        <p class="proj-links" style="margin-top: 14px;"><a href="npr.html">Project page</a></p>
-      </div>
+    <article id="sunroom">
+      <img width="640" height="480" loading="lazy" src="assets/studies/sunroom.jpg" alt="Sunlit lounge with wood paneling, green sofa and a round table.">
+      <p class="eyebrow" style="margin-top:16px">Architecture &nbsp; / &nbsp; Blender Cycles preview</p>
+      <h2>Sunroom</h2>
+      <p>I framed the lounge around a west-facing window and repeated the circular shapes in the print, pendant lights and table. <a href="assets/studies/sunroom-plan.svg">Floor plan</a></p>
     </article>
   </section>
-
-  <!-- ============================ COURSE WORK ============================ -->
-  <section class="proj-section" id="coursework" aria-labelledby="coursework-h">
-    <h2 id="coursework-h">More from Computer Graphics (CSCI 5607)</h2>
-    <p class="proj-summary">The rest of my work from the course. The image processing, the full ray tracer and the maze game above come from the same class.</p>
-    <ul class="minis">
-      <li>
-        <h4><a href="https://github.com/maryamkameli/graphics1">Interactive 2D geometry</a></h4>
-        <p class="row-meta">Project 1 &middot; C++, SDL3, OpenGL</p>
-        <p>Textured squares you drag to move, rotate and resize, built on 2D projective geometric algebra. Shapes can turn into triangles, move together as a group, animate on their own, and stay square in any window shape, with a sign that shows which motion you're doing.</p>
-      </li>
-      <li>
-        <h4><a href="https://github.com/maryamkameli/RayTracer">Ray tracing with spheres</a></h4>
-        <p class="row-meta">Project 3A &middot; C++</p>
-        <p>Spheres and sphere CSG with reflection, refraction and Fresnel, point, spot and directional lights, motion blur, depth of field, and a live OpenGL window. Adaptive sampling costs 4.2 rays per pixel and beats 2 x 2 supersampling.</p>
-      </li>
-      <li>
-        <h4><a href="https://github.com/maryamkameli/OpenGL">OpenGL model viewer</a></h4>
-        <p class="row-meta">Homework 4 &middot; C++, OpenGL, GLSL, Python</p>
-        <p>All eight exercises from the course's OpenGL guide in one viewer: a keyboard camera, Blinn-Phong, a light that orbits the model as a direction or a point light, Gouraud versus per-pixel shading with timings, and an OBJ converter.</p>
-      </li>
-    </ul>
+  <section class="proj-section more" id="more">
+    <h2>Other work</h2>
+    <p id="coursework"><a href="graphics-archive.html">Graphics archive</a> · Capture, animation, real-time graphics and course projects.</p>
+    <p id="humans"><a href="avatars.html">Digital humans</a> · A MetaHuman from an iPhone scan and a captured Gaussian avatar.</p>
+    <p id="rendering"><a href="demos/raytracer/">Ray tracer</a> · Lens simulation, depth of field and material response.</p>
+    <p id="realtime"><a href="assets/video/maze-full.mp4">OpenGL maze</a> · Moving lights and normal-mapped interiors.</p>
+    <p><a href="https://github.com/maryamkameli/arc-pace">Arc and Pace</a> · Earlier modeling and rasterization work in C++.</p>
+    <p><a href="./#research">Research and publications</a> · Perception and locomotion in virtual reality.</p>
   </section>
+  <script>
+    const partsButton=document.getElementById('parts'), drawing=document.getElementById('rotor');
+    partsButton.hidden=false;
+    let separated=true;
+    partsButton.addEventListener('click',()=>{
+      separated=!separated;
+      drawing.src='automotive/'+(separated?'exploded':'assembled')+'.svg';
+      drawing.alt=(separated?'Exploded':'Assembled')+' brake rotor drawing with carrier and friction ring.';
+      partsButton.textContent=separated?'Assemble rotor':'Separate parts';
+    });
+  </script>
 
 </div>
 </main>

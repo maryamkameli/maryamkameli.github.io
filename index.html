@@ -63,6 +63,11 @@
   ]
 }
 </script>
+<style>
+.section:has(.archive) {padding-block:28px}
+.archive summary{color:var(--accent);cursor:pointer;padding:12px 0;font-weight:500}
+.archive[open] summary{margin-bottom:20px}
+</style>
 </head>
 
 <body>
@@ -74,7 +79,7 @@
     <a class="nav-name" href="#top">Maryam Kameli</a>
 
     <nav class="nav-links" id="navLinks" aria-label="Sections">
-      <a href="projects.html?v=20261216u">Projects</a>
+      <a href="projects.html?v=20261216auto">Portfolio</a>
       <a href="#research">Research</a>
       <a href="#publications">Publications</a>
       <a href="#engineering">Engineering</a>
@@ -121,7 +126,7 @@
         <li><a href="mailto:kamel026@umn.edu">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="5" width="18.4" height="14" rx="2.2"/><path d="m3.4 6.5 8.6 6.2 8.6-6.2"/></svg>Email</a></li>
         <!-- EDIT: put your CV pdf at assets/cv.pdf -->
-        <li><a href="assets/cv.pdf?v=20261216u">
+        <li><a href="assets/cv.pdf?v=20261216auto">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.2H7.2A2 2 0 0 0 5.2 5.2v13.6a2 2 0 0 0 2 2h9.6a2 2 0 0 0 2-2V8.2z"/><path d="M14 3.2v5h4.8"/></svg>CV</a></li>
         <li><a href="https://scholar.google.com/citations?user=oxiSefEAAAAJ">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 1.8 8.8 12 14.4l10.2-5.6z"/><path d="M5.6 11v5.1c0 1.9 2.9 3.4 6.4 3.4s6.4-1.5 6.4-3.4V11"/></svg>Google Scholar</a></li>
@@ -133,13 +138,8 @@
 
       <!-- EDIT: this is your bio. Keep it short: what you work on, then what you have done. -->
       <div class="prose" id="about">
-        <p class="lead">I study how rendering choices in VR change what people perceive: whether they keep track of where they are, whether they get sick, and whether an avatar feels like a person in the room with them.</p>
-
-        <p>In my TVCG paper, the scene turns into a black-and-white line drawing while you travel through it and fills back in with color when you stop. In a study with 36 people, pointing accuracy matched full-color motion and beat teleporting, and cybersickness was lower than with full-color motion. Now I'm building avatars of myself at several levels of realism, from a 3D Gaussian Splatting capture to a MetaHuman to a cartoon, for a study on whether photorealism changes co-presence and trust.</p>
-
-        <p>My bachelor's degree is in electrical engineering, and I still like building whole systems, hardware included. I added a LiDAR and a Jetson Nano to a Pepper robot that went into nine Minnesota nursing homes, and in summer 2026 I designed an HD-EMG recording setup and the trial database for a spinal cord stimulation study at the Hennepin Healthcare Research Institute.</p>
-
-        <!-- EDIT: update or delete once you have accepted an offer. -->
+        <p class="lead">I work in real-time visualization and computer graphics. My <a href="projects.html?v=20261216auto">automotive portfolio</a> brings together material design, studio lighting and camera work in Unreal Engine.</p>
+        <p>At Minnesota, I study how rendering choices affect spatial awareness and comfort in virtual reality. My research also explores how people respond to digital doubles.</p>
         <p class="status">I graduate in December 2027 and I'm looking for internships, co-ops, and student researcher roles for 2027.</p>
       </div>
     </div>
@@ -151,62 +151,16 @@
 =================================================================== -->
 <section class="section" id="graphics" aria-labelledby="graphics-h">
   <div class="wrap">
-    <h2 class="h-section" id="graphics-h">Graphics and Visualization</h2>
-    <p class="section-lead">Renders, avatars and real-time work. The <a href="projects.html?v=20261216u">Projects page</a> has everything, with code, videos and process.</p>
-
-    <article class="work-card work-lead" style="margin-bottom: 36px">
-      <a class="work-media" href="projects.html?v=20261216u#unreal" tabindex="-1" aria-hidden="true">
-        <img src="assets/studies/light-dusk.png" width="800" height="450" loading="lazy" decoding="async" alt="">
-      </a>
+    <h2 class="h-section" id="graphics-h">Automotive visualization</h2>
+    <article class="work-card work-lead" style="margin-top:24px">
+      <a class="work-media" style="aspect-ratio:11/6" href="projects.html?v=20261216auto"><img src="automotive/exploded.svg" width="1320" height="720" alt="Exploded CAD drawing showing a carrier and perforated brake ring."></a>
       <div>
-        <p class="eyebrow">Unreal Engine 5.5 &middot; Blender Cycles preview</p>
-        <h3><a href="projects.html?v=20261216u#unreal">Independent Unreal Engine projects</a></h3>
-        <p>I modeled a split-spoke wheel and brake assembly, then kept the camera fixed to see how the metal reads under studio lights, cloud cover and a low sun. I also designed a wristwatch and a lounge to explore polished steel, glass and daylight.</p>
-        <p class="proj-links" style="margin-top: 14px"><a href="projects.html?v=20261216u#unreal">Compare the lighting</a><a href="projects.html?v=20261216u#tide">Tide 02</a><a href="projects.html?v=20261216u#sunroom">Sunroom</a></p>
+        <p class="eyebrow">Unreal Engine 5.5.4 &middot; STEP assembly</p>
+        <h3><a href="projects.html?v=20261216auto">Split-spoke wheel &amp; brake assembly</a></h3>
+        <p>I built a wheel and caliper scene in Unreal Engine and designed a separate CAD rotor. Explore the assembly drawing, download the levels or inspect the lighting scripts.</p>
+        <p class="proj-links" style="margin-top:14px"><a href="projects.html?v=20261216auto">View portfolio</a><a href="automotive/Studio-UE55.zip">Unreal project</a></p>
       </div>
     </article>
-
-    <article class="work-card work-lead">
-      <a class="work-media" href="https://github.com/maryamkameli/FullRayTracer" tabindex="-1" aria-hidden="true">
-        <img src="assets/projects/rt-lens85.jpg" width="960" height="540" loading="lazy" decoding="async" alt="">
-      </a>
-      <div>
-        <p class="eyebrow">C++17 &middot; Computer Graphics (CSCI 5607)</p>
-        <h3><a href="https://github.com/maryamkameli/FullRayTracer">Ray tracer with a real camera lens</a></h3>
-        <p>Image-based lighting, area lights and soft shadows, HDR with filmic tone mapping and bloom, depth of field, motion blur, and a real double Gauss lens traced element by element. This render is through the 85&nbsp;mm version. A BVH makes the dragon scene 411 times faster, and a WebGL 2 version runs live in the browser.</p>
-        <p class="tags"><span>C++</span><span>Image-based lighting</span><span>Camera lenses</span><span>WebGL 2</span></p>
-        <p class="proj-links" style="margin-top: 14px;"><a href="https://github.com/maryamkameli/FullRayTracer">Code and all renders</a><a href="demos/raytracer/">Live GPU version</a></p>
-      </div>
-    </article>
-
-    <div class="work-grid">
-      <article class="work-card">
-        <a class="work-media" href="avatars.html" tabindex="-1" aria-hidden="true">
-          <img src="assets/og-avatars.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="">
-        </a>
-        <h3><a href="avatars.html">Avatars of myself</a></h3>
-        <p>A MetaHuman in Unreal Engine 5.7 built from an iPhone scan, and a 3D Gaussian Splatting head trained on footage from 25 cameras.</p>
-        <p class="tags"><span>Unreal Engine 5</span><span>MetaHuman</span><span>3D Gaussian Splatting</span></p>
-      </article>
-
-      <article class="work-card">
-        <a class="work-media" href="projects.html#realtime" tabindex="-1" aria-hidden="true">
-          <img src="assets/video/neon-memory-poster.jpg" width="960" height="540" loading="lazy" decoding="async" alt="">
-        </a>
-        <h3><a href="projects.html#realtime">Neon Memory Trails</a></h3>
-        <p>A VR space of memory balls. I modeled the shelves and balls in Blender and built the experience in Unity.</p>
-        <p class="tags"><span>Blender</span><span>Unity</span><span>VR</span></p>
-      </article>
-
-      <article class="work-card">
-        <a class="work-media" href="https://github.com/maryamkameli/MazeGame" tabindex="-1" aria-hidden="true">
-          <img src="assets/video/maze-poster.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="">
-        </a>
-        <h3><a href="https://github.com/maryamkameli/MazeGame">First-person maze game</a></h3>
-        <p>C++ and OpenGL, with normal-mapped textures, lamps and a flashlight, and mazes generated so they can always be finished.</p>
-        <p class="tags"><span>OpenGL</span><span>GLSL</span><span>C++</span></p>
-      </article>
-    </div>
   </div>
 </section>
 
@@ -217,6 +171,7 @@
 <section class="section alt" id="research" aria-labelledby="research-h">
   <div class="wrap">
     <h2 class="h-section" id="research-h">Research</h2>
+    <details class="archive"><summary>View research projects</summary>
 
     <!-- ---------- featured: NPR locomotion ---------- -->
     <article class="feature" id="npr" aria-labelledby="npr-h">
@@ -356,6 +311,7 @@
       </article>
 
     </div>
+    </details>
   </div>
 </section>
 
@@ -366,6 +322,7 @@
 <section class="section" id="publications" aria-labelledby="publications-h">
   <div class="wrap">
     <h2 class="h-section" id="publications-h">Publications</h2>
+    <details class="archive"><summary>View publications</summary>
 
     <ol class="pubs">
 
@@ -475,6 +432,7 @@
 
     <!-- IEEE requires this notice wherever authors post their own copies. -->
     <p class="pub-note">&copy; 2026 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works.</p>
+    </details>
   </div>
 </section>
 
@@ -482,6 +440,7 @@
 <section class="section alt" id="engineering" aria-labelledby="engineering-h">
   <div class="wrap">
     <h2 class="h-section" id="engineering-h">Engineering and Health Projects</h2>
+    <details class="archive"><summary>View engineering projects</summary>
 
     <div class="rows">
 
@@ -598,7 +557,7 @@
             <img src="assets/projects/rt-implicit.jpg" width="800" height="450" loading="lazy" decoding="async" alt="A gold Mandelbulb fractal between a glass torus and a white blob on a reflective floor.">
             <img src="assets/projects/rt-ibl.jpg" width="800" height="450" loading="lazy" decoding="async" alt="A gold dragon beside mirror, glass and red spheres, lit only by an HDR sky.">
           </div>
-          <p class="row-links"><a href="projects.html#rendering">More renders</a><a href="demos/raytracer/">Live GPU version</a><a href="https://github.com/maryamkameli/FullRayTracer">Code</a></p>
+          <p class="row-links"><a href="projects.html?v=20261216auto#rendering">Portfolio</a><a href="demos/raytracer/">Live GPU version</a><a href="https://github.com/maryamkameli/FullRayTracer">Code</a></p>
         </div>
       </article>
 
@@ -621,7 +580,7 @@
             </div>
             <figcaption>The game playing itself through two levels.</figcaption>
           </figure>
-          <p class="row-links"><a href="projects.html#realtime">More</a><a href="https://github.com/maryamkameli/MazeGame">Code</a></p>
+          <p class="row-links"><a href="projects.html?v=20261216auto#realtime">Project</a><a href="https://github.com/maryamkameli/MazeGame">Code</a></p>
         </div>
       </article>
 
@@ -668,6 +627,7 @@
         <p>A transformer NMT system in PyTorch with transfer learning for low-resource languages, plus BERT and GPT-2 fine-tuned on SuperGLUE.</p>
       </li>
     </ul>
+    </details>
   </div>
 </section>
 
@@ -684,7 +644,7 @@
 
       <li class="news-item">
         <div class="news-date">Dec 2026</div>
-        <div class="news-body">My graphics work now has its own <a href="projects.html?v=20261216u">Projects page</a>: avatars of myself in Unreal Engine and 3D Gaussian Splatting, a ray tracer with a real camera lens, and real-time work in OpenGL, WebGL and Unity.</div>
+        <div class="news-body">My <a href="projects.html?v=20261216auto">visualization portfolio</a> now includes the Unreal wheel levels and a two-part STEP brake rotor.</div>
       </li>
 
       <li class="news-item">
@@ -747,6 +707,7 @@
 <section class="section alt" id="teaching" aria-labelledby="teaching-h">
   <div class="wrap">
     <h2 class="h-section" id="teaching-h">Teaching &amp; Mentoring</h2>
+    <details class="archive"><summary>View teaching and mentoring</summary>
 
     <div class="rows">
 
@@ -811,6 +772,7 @@
       </div>
 
     </div>
+    </details>
   </div>
 </section>
 
@@ -818,6 +780,7 @@
 <section class="section" id="service" aria-labelledby="service-h">
   <div class="wrap">
     <h2 class="h-section" id="service-h">Service &amp; Outreach</h2>
+    <details class="archive"><summary>View service and outreach</summary>
 
     <ul class="service">
       <li>
@@ -881,6 +844,7 @@
         <div class="svc-when">Spring 2022</div>
       </li>
     </ul>
+    </details>
   </div>
 </section>
 
@@ -902,5 +866,16 @@
 
 <p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
 <script src="main.js?v=20261216c"></script>
+<script>
+function revealLinkedWork(){
+  if(!location.hash) return;
+  const el=document.getElementById(location.hash.substring(1));
+  if(!el) return;
+  const block=el.closest('.archive')||el.querySelector('.archive');
+  if(block){block.open=true;requestAnimationFrame(()=>el.scrollIntoView());}
+}
+window.addEventListener('hashchange',revealLinkedWork);
+revealLinkedWork();
+</script>
 </body>
 </html>

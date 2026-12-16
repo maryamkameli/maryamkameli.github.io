@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Graphics archive &middot; Maryam Kameli</title>
+<meta name="description" content="Maryam Kameli’s work on digital humans, rendering and real-time graphics.">
+<meta name="author" content="Maryam Kameli">
+
+<script>
+  try {
+    var t = localStorage.getItem("theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1116" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Projects: Maryam Kameli">
+<meta property="og:description" content="Digital humans, rendering and real-time graphics.">
+<meta property="og:url" content="https://maryamkameli.github.io/graphics-archive.html">
+<meta property="og:image" content="https://maryamkameli.github.io/assets/projects/og-projects.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A row of glossy spheres on a checkered floor, photographed through a simulated 85 mm lens.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="canonical" href="https://maryamkameli.github.io/graphics-archive.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>M</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+
+<!-- EDIT: bump the ?v= number whenever you change style.css or main.js, so browsers load the new file -->
+<link rel="stylesheet" href="style.css?v=20261216c">
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-name" href="./">Maryam Kameli</a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Site">
+      <a href="projects.html?v=20261216auto">Portfolio</a>
+      <a href="#humans">Digital humans</a>
+
+      <a href="#rendering">Rendering</a>
+      <a href="#realtime">Real time</a>
+      <a href="./#research">Research</a>
+      <a href="assets/cv.pdf?v=20261216auto">CV</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M4.4 12H2M22 12h-2.4M6.0 6.0 4.3 4.3M19.7 19.7 18 18M18 6.0l1.7-1.7M4.3 19.7 6.0 18"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.2A8.2 8.2 0 0 1 9.8 3.8a8.4 8.4 0 1 0 10.4 10.4z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+  <header class="proj-head"><a class="back" href="projects.html?v=20261216auto">&larr; Automotive portfolio</a><h1 class="proj-title">Graphics archive</h1></header>
+  <!-- ============================ DIGITAL HUMANS ============================ -->
+  <section class="proj-section" id="humans" aria-labelledby="humans-h">
+    <h2 id="humans-h">Digital humans and capture</h2>
+
+    <article class="work-card work-lead">
+      <a class="work-media" href="avatars.html" tabindex="-1" aria-hidden="true">
+        <img src="assets/og-avatars.jpg" width="1200" height="630" decoding="async" alt="">
+      </a>
+      <div>
+        <p class="eyebrow">Research &middot; 2026 &middot; Unreal Engine 5</p>
+        <h3><a href="avatars.html">Avatars of myself, from captured to crafted to stylized</a></h3>
+        <p>For a study on whether photorealism changes how present an avatar feels, I made three avatars of myself. The captured one is a 3D Gaussian Splatting head trained on footage from 25 cameras. The crafted one is a MetaHuman in Unreal Engine 5 that I built from an iPhone capture, with body scan assets from Polycam. The third is a cartoon. I also put a cartoon motion model on my face-tracking data, so one recorded performance plays back realistic, damped or exaggerated on both the Gaussian avatar and the MetaHuman.</p>
+        <p class="tags"><span>MetaHuman</span><span>3D Gaussian Splatting</span><span>Multi-camera capture</span><span>Polycam</span><span>Facial animation</span></p>
+        <p class="proj-links" style="margin-top: 14px;"><a href="avatars.html">Project page</a><a href="assets/papers/kameli2026avatar-photorealism.pdf">Paper (Hype-XR, ISMAR 2026)</a></p>
+      </div>
+    </article>
+
+    <article class="work-card work-lead" style="margin-top: 44px;">
+      <div class="work-media">
+        <video muted loop playsinline preload="metadata" data-autoplay poster="assets/video/mocap-smoothing-poster.jpg" aria-label="One dancer's pose track run through six smoothing variants">
+          <source src="assets/video/mocap-smoothing.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div>
+        <p class="eyebrow">Computer Graphics (CSCI 5607) &middot; Fall 2025 &middot; with Aaron Glick</p>
+        <h3>Markerless motion capture onto a rigged character</h3>
+        <p>A semi-automatic pipeline from video to animation. ViTPose gives a 17-keypoint pose for every frame, and our OpenGL viewer draws it as a color-coded skeleton. Pose tracks jitter, so we compared Butterworth and Savitzky-Golay filtering with spline interpolation and approximation. We then mapped top-view keypoints of a crawling baby onto a rigged 3D model and animated it in Unity.</p>
+        <p class="tags"><span>Rigging</span><span>Animation</span><span>ViTPose</span><span>OpenGL</span><span>Unity</span><span>Blender</span></p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============================ RENDERING ============================ -->
+  <section class="proj-section" id="rendering" aria-labelledby="rendering-h">
+    <h2 id="rendering-h">Rendering</h2>
+
+    <article class="work-card work-lead">
+      <a class="work-media" href="https://github.com/maryamkameli/FullRayTracer" tabindex="-1" aria-hidden="true">
+        <img src="assets/projects/rt-lens85.jpg" width="960" height="540" loading="lazy" decoding="async" alt="">
+      </a>
+      <div>
+        <p class="eyebrow">C++17 &middot; Computer Graphics (CSCI 5607)</p>
+        <h3><a href="https://github.com/maryamkameli/FullRayTracer">Ray tracer</a></h3>
+        <p>My ray tracer from CSCI 5607, now with every feature on the course list: CSG, procedural terrain, sphere-traced fractals, area lights and soft shadows, HDR with bloom, ambient occlusion, image-based lighting, motion blur, depth of field, and a real double Gauss lens traced element by element (the render shown is through the 85 mm version). Its BVH renders the dragon scene 411 times faster, and it gets 4.1 times faster on four cores.</p>
+        <p class="tags"><span>C++</span><span>BVH</span><span>Image-based lighting</span><span>Camera lenses</span><span>Multithreading</span></p>
+        <p class="proj-links" style="margin-top: 14px;"><a href="https://github.com/maryamkameli/FullRayTracer">Code and all renders</a><a href="demos/raytracer/">Live GPU version</a></p>
+      </div>
+    </article>
+
+    <div class="render-grid">
+      <figure><img src="assets/projects/rt-terrain.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A rocky island with snow on its peaks in a calm sea"><figcaption>Procedural island, traced cell by cell through its height field and lit only by the sky</figcaption></figure>
+      <figure><img src="assets/projects/rt-implicit.jpg" width="800" height="450" loading="lazy" decoding="async" alt="A gold Mandelbulb fractal between a glass torus and a white blob"><figcaption>Mandelbulb, glass torus and blended blobs, sphere traced</figcaption></figure>
+      <figure><img src="assets/projects/rt-ibl.jpg" width="800" height="450" loading="lazy" decoding="async" alt="A gold dragon with mirror, glass and red spheres"><figcaption>Image-based lighting from an HDR sky</figcaption></figure>
+      <figure><img src="assets/projects/rt-hdr.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Glass and metal spheres under bright colored lights at night"><figcaption>High dynamic range with filmic tone mapping and bloom</figcaption></figure>
+      <figure><img src="assets/projects/rt-textures.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Textured spheres in front of a brick wall"><figcaption>Textures, normal maps, noise bumps and procedural patterns</figcaption></figure>
+      <figure><img src="assets/projects/rt-dof.jpg" width="800" height="450" loading="lazy" decoding="async" alt="A row of spheres with only the green one in focus"><figcaption>Depth of field with a thin lens</figcaption></figure>
+      <figure><img src="assets/projects/rt-csg.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Solids cut and combined on a checkered floor"><figcaption>CSG: unions, intersections and differences</figcaption></figure>
+      <figure><img src="assets/projects/rt-motion.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Billiard balls blurred by motion on green felt"><figcaption>Motion blur</figcaption></figure>
+    </div>
+
+    <div class="work-grid">
+      <article class="work-card">
+        <a class="work-media" href="demos/raytracer/" tabindex="-1" aria-hidden="true">
+          <img src="assets/projects/gpu-raytracer.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="">
+        </a>
+        <h3><a href="demos/raytracer/">Real-time GPU ray tracer</a></h3>
+        <p>The core of the ray tracer as one WebGL 2 fragment shader: reflection, refraction, soft shadows and depth of field, with one new sample per pixel every frame. It runs in your browser; drag to orbit and click to focus.</p>
+        <p class="tags"><span>GLSL</span><span>WebGL 2</span><span>Progressive rendering</span></p>
+      </article>
+
+      <article class="work-card">
+        <a class="work-media" href="https://github.com/maryamkameli/graphics2" tabindex="-1" aria-hidden="true">
+          <img src="assets/projects/img-painterly.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="">
+        </a>
+        <h3><a href="https://github.com/maryamkameli/graphics2">Image processing</a></h3>
+        <p>Filters, three kinds of dithering and resampling with point, bilinear and Gaussian sampling in C++, plus a painterly filter (above) and my own lossy image format, which takes 3 to 30 percent fewer bits than baseline JPEG at the same quality setting.</p>
+        <p class="tags"><span>C++</span><span>Dithering</span><span>Resampling</span><span>Compression</span></p>
+      </article>
+
+      <article class="work-card">
+        <a class="work-media" href="https://github.com/maryamkameli/graphics2" tabindex="-1" aria-hidden="true">
+          <img src="assets/projects/img-sampling.jpg" width="1280" height="420" loading="lazy" decoding="async" alt="" style="object-fit: contain; background: #fff;">
+        </a>
+        <h3><a href="https://github.com/maryamkameli/graphics2#resampling-point-bilinear-gaussian">Point, bilinear and Gaussian sampling</a></h3>
+        <p>An eagle's eye enlarged eight times with each sampling method, from blocky to smooth to soft.</p>
+        <p class="tags"><span>Sampling</span><span>Filtering</span></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================ REAL TIME ============================ -->
+  <section class="proj-section" id="realtime" aria-labelledby="realtime-h">
+    <h2 id="realtime-h">Real time</h2>
+
+    <article class="work-card work-lead">
+      <div class="work-media">
+        <video muted loop playsinline preload="metadata" data-autoplay poster="assets/video/maze-poster.jpg" aria-label="The maze game playing itself: corridors lit by lamps and a flashlight, keys, doors and the golden goal">
+          <source src="assets/video/maze.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div>
+        <p class="eyebrow">C++ &middot; OpenGL &middot; SDL2 &middot; Computer Graphics (CSCI 5607)</p>
+        <h3><a href="https://github.com/maryamkameli/MazeGame">First-person maze game</a></h3>
+        <p>Find the keys, open the doors and reach the goal while ghosts wander the corridors and chase you on sight. Stone, tile and wood are textured and normal mapped, lamps come from the map file, and you carry a flashlight. You can jump, freeze ghosts with frost bolts that walls stop, and pick up power-ups. Doors slide into the ceiling, the key, ghost and lamp models come from a modeling script in the repo, and new mazes are generated so they can always be finished. In the video the game plays itself.</p>
+        <p class="tags"><span>OpenGL</span><span>GLSL</span><span>Normal mapping</span><span>OBJ models</span><span>Procedural levels</span><span>Enemy behavior</span></p>
+        <p class="proj-links" style="margin-top: 14px;"><a href="https://github.com/maryamkameli/MazeGame">Code</a></p>
+      </div>
+    </article>
+
+    <article class="work-card work-lead" style="margin-top: 44px;">
+      <div class="work-media">
+        <video muted loop playsinline preload="metadata" data-autoplay poster="assets/video/neon-memory-poster.jpg" aria-label="Moving through aisles of neon shelves full of colored memory balls: teleporting, a field-of-view limiter, and pulling a ball down with the controller ray">
+          <source src="assets/video/neon-memory.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div>
+        <p class="eyebrow">Blender &middot; Unity &middot; Virtual Reality and 3D Interaction (CSCI 5619) &middot; Fall 2024</p>
+        <h3>Neon Memory Trails: a VR space of memory balls</h3>
+        <p>A VR experience inspired by the memory balls in Inside Out. I modeled the neon shelves and memory balls in Blender and built the experience in Unity. You pull balls off the shelves with the controller ray, throw them, and hear joyful or calming music when you pick one up. For comfort, you choose between joystick movement and teleporting and can turn on a field-of-view limiter. In a small test with four people, including me, three preferred teleporting, and all three first-time VR users said the limiter eased their cybersickness.</p>
+        <p class="tags"><span>Blender</span><span>Unity</span><span>VR interaction</span><span>Teleportation</span><span>Cybersickness</span></p>
+      </div>
+    </article>
+
+    <article class="work-card work-lead" style="margin-top: 44px;">
+      <!-- Interactive comparison, same as on the NPR page: the video holds both
+           renderings stacked (full color on top, sketch below); main.js draws the
+           sketch half to the right of the handle. -->
+      <figure class="wipe" data-wipe>
+        <div class="wipe-stage" style="--pos:50%">
+          <video muted loop playsinline preload="metadata" data-autoplay
+                 poster="assets/video/npr-compare-poster.jpg" aria-hidden="true">
+            <source src="assets/video/npr-compare.mp4" type="video/mp4">
+          </video>
+          <canvas aria-hidden="true"></canvas>
+          <span class="wipe-label wipe-label-l" aria-hidden="true">Full color</span>
+          <span class="wipe-label wipe-label-r" aria-hidden="true">Sketch transition</span>
+          <div class="wipe-line" aria-hidden="true"></div>
+          <div class="wipe-knob" role="slider" tabindex="0"
+               aria-label="Comparison handle: full color on the left, sketch transition on the right"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 percent">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M15 7l5 5-5 5"/></svg>
+          </div>
+          <button class="vid-toggle" type="button" aria-label="Pause video">
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+          </button>
+        </div>
+      </figure>
+      <div>
+        <p class="eyebrow">Research &middot; IEEE TVCG 2026</p>
+        <h3><a href="npr.html">Sketch-like transitions for moving through VR</a></h3>
+        <p>While you travel through the scene it turns into a black-and-white line drawing, and it fills back in with color when you stop. In a study with 36 people, pointing accuracy matched full-color motion and beat teleporting, and cybersickness was lower than with full-color motion. Drag the handle on the video to compare the two.</p>
+        <p class="tags"><span>VR</span><span>Non-photorealistic rendering</span><span>User study</span></p>
+        <p class="proj-links" style="margin-top: 14px;"><a href="npr.html">Project page</a></p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============================ COURSE WORK ============================ -->
+  <section class="proj-section" id="coursework" aria-labelledby="coursework-h">
+    <h2 id="coursework-h">More from Computer Graphics (CSCI 5607)</h2>
+    <p class="proj-summary">The rest of my work from the course. The image processing, the full ray tracer and the maze game above come from the same class.</p>
+    <ul class="minis">
+      <li>
+        <h4><a href="https://github.com/maryamkameli/graphics1">Interactive 2D geometry</a></h4>
+        <p class="row-meta">Project 1 &middot; C++, SDL3, OpenGL</p>
+        <p>Textured squares you drag to move, rotate and resize, built on 2D projective geometric algebra. Shapes can turn into triangles, move together as a group, animate on their own, and stay square in any window shape, with a sign that shows which motion you're doing.</p>
+      </li>
+      <li>
+        <h4><a href="https://github.com/maryamkameli/RayTracer">Ray tracing with spheres</a></h4>
+        <p class="row-meta">Project 3A &middot; C++</p>
+        <p>Spheres and sphere CSG with reflection, refraction and Fresnel, point, spot and directional lights, motion blur, depth of field, and a live OpenGL window. Adaptive sampling costs 4.2 rays per pixel and beats 2 x 2 supersampling.</p>
+      </li>
+      <li>
+        <h4><a href="https://github.com/maryamkameli/OpenGL">OpenGL model viewer</a></h4>
+        <p class="row-meta">Homework 4 &middot; C++, OpenGL, GLSL, Python</p>
+        <p>All eight exercises from the course's OpenGL guide in one viewer: a keyboard camera, Blinn-Phong, a light that orbits the model as a direction or a point light, Gouraud versus per-pixel shading with timings, and an OBJ converter.</p>
+      </li>
+    </ul>
+  </section>
+
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p><a href="mailto:kamel026@umn.edu">kamel026@umn.edu</a></p>
+    <p class="footer-links">
+      <a href="./">Home</a>
+      <a href="https://scholar.google.com/citations?user=oxiSefEAAAAJ">Scholar</a>
+      <a href="https://github.com/maryamkameli">GitHub</a>
+    </p>
+    <p class="footer-note">Last updated December 2026</p>
+  </div>
+</footer>
+
+<script src="main.js?v=20261216c"></script>
+</body>
+</html>

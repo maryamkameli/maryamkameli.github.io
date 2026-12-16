@@ -1,0 +1,7 @@
+Content/
+Saved/
+Intermediate/
+DerivedDataCache/
+Renders/
+__pycache__/
+*.pyc

@@ -1,1 +1,17 @@
 .DS_Store
+
+# Never online: raw renders out of Unreal and the CAD tool, and the helper script
+masters/
+tools/
+
+# 3D project pages that are still drafts, with their images. Publishing a project
+# ("python3 tools/portfolio.py publish <project>") takes its two lines off this list,
+# so "git add -A" can only ever push finished projects.
+wheel-caliper.html
+assets/wheel-caliper/
+lighting-study.html
+assets/lighting-study/
+watch-study.html
+assets/watch-study/
+archviz-interior.html
+assets/archviz-interior/

@@ -39,7 +39,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
 
 <!-- EDIT: bump the ?v= number whenever you change style.css or main.js, so browsers load the new file -->
-<link rel="stylesheet" href="style.css?v=20261216a">
+<link rel="stylesheet" href="style.css?v=20261216c">
 
 <!-- Lets search engines connect this page to your Scholar, LinkedIn and GitHub profiles. -->
 <script type="application/ld+json">
@@ -74,8 +74,8 @@
     <a class="nav-name" href="#top">Maryam Kameli</a>
 
     <nav class="nav-links" id="navLinks" aria-label="Sections">
+      <a href="projects.html">Projects</a>
       <a href="#research">Research</a>
-      <a href="#work" data-publish-section hidden>3D Work</a>
       <a href="#publications">Publications</a>
       <a href="#engineering">Engineering</a>
       <a href="#news">News</a>
@@ -289,68 +289,6 @@
           <p>Tools for a study of how workers with chronic illness talk about algorithmic management on Reddit. The collector sweeps whole subreddits by date from 2018 on instead of searching keywords, so recall isn't capped by a keyword list. Posts then go through sentence embeddings, zero-shot NLI, and LLM coding (Ollama locally, plus a vLLM batch job for MSI's A100 nodes). The plan is to check the LLM's codes against human coding with Cohen's kappa, ablations, and McNemar's test before relying on them.</p>
           <p class="tags"><span>LLMs</span><span>Ollama</span><span>vLLM</span><span>Sentence embeddings</span><span>Python</span></p>
         </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- ============================ 3D WORK ============================
-     Unreal Engine projects. Each one lives in its own repository and is
-     served at maryamkameli.github.io/<repo>/, so the image paths below
-     start with "/<repo>/".
-     A card stays hidden until its project is finished. In that project's
-     folder, run "python3 tools/site.py publish": it removes "hidden" from
-     the card, and from this section and its nav link the first time.
-===================================================================== -->
-<section class="section showcase" id="work" aria-labelledby="work-h" data-publish-section hidden>
-  <div class="wrap">
-    <h2 class="h-section" id="work-h">3D and Real-Time Rendering</h2>
-    <!-- EDIT: one sentence on what ties these projects together, in your words -->
-    <p class="section-lead">[fill: one sentence, e.g. what you model and render, and that each page shows the process behind it]</p>
-
-    <!-- ---------- lead project: wheel and brake caliper ---------- -->
-    <article class="work-card work-lead" data-publish="unreal-wheel-caliper" hidden>
-      <a class="work-media" href="/unreal-wheel-caliper/" tabindex="-1" aria-hidden="true">
-        <img src="/unreal-wheel-caliper/assets/hero.jpg" width="2400" height="1350" loading="lazy" decoding="async" alt="">
-      </a>
-      <div>
-        <p class="eyebrow">CAD to real time &middot; Unreal Engine</p>
-        <h3><a href="/unreal-wheel-caliper/">Wheel and brake caliper</a></h3>
-        <p>[fill: two sentences: what you modeled and in which tool, the triangle reduction, and what the page shows]</p>
-        <p class="tags"><span>Unreal Engine</span><span>[fill: CAD tool]</span><span>PBR materials</span><span>[fill: renderer, e.g. Lumen]</span></p>
-      </div>
-    </article>
-
-    <div class="work-grid">
-
-      <!-- EDIT: the card image can be any of the three setups; dusk is usually the most striking -->
-      <article class="work-card" data-publish="unreal-lighting-study" hidden>
-        <a class="work-media" href="/unreal-lighting-study/" tabindex="-1" aria-hidden="true">
-          <img src="/unreal-lighting-study/assets/light-dusk.jpg" width="2400" height="1350" loading="lazy" decoding="async" alt="">
-        </a>
-        <h3><a href="/unreal-lighting-study/">One wheel, three lighting setups</a></h3>
-        <p>[fill: one sentence on what the comparison shows]</p>
-        <p class="tags"><span>Lighting</span><span>Art direction</span><span>HDRI</span></p>
-      </article>
-
-      <article class="work-card" data-publish="unreal-watch-study" hidden>
-        <a class="work-media" href="/unreal-watch-study/" tabindex="-1" aria-hidden="true">
-          <img src="/unreal-watch-study/assets/hero.jpg" width="2400" height="1350" loading="lazy" decoding="async" alt="">
-        </a>
-        <h3><a href="/unreal-watch-study/">Wristwatch material study</a></h3>
-        <p>[fill: one sentence on the hard materials and how the page breaks them down]</p>
-        <p class="tags"><span>Glass</span><span>Brushed metal</span><span>Material breakdown</span></p>
-      </article>
-
-      <!-- EDIT: rename the title once the space has a name -->
-      <article class="work-card" data-publish="unreal-archviz-interior" hidden>
-        <a class="work-media" href="/unreal-archviz-interior/" tabindex="-1" aria-hidden="true">
-          <img src="/unreal-archviz-interior/assets/hero.jpg" width="2400" height="1350" loading="lazy" decoding="async" alt="">
-        </a>
-        <h3><a href="/unreal-archviz-interior/">Architectural interior</a></h3>
-        <p>[fill: one sentence on the space, the light, and how it runs in real time]</p>
-        <p class="tags"><span>Archviz</span><span>Daylight</span><span>Real time</span></p>
       </article>
 
     </div>
@@ -586,30 +524,30 @@
       <article class="row">
         <div class="row-title">
           <h4>Ray tracer in C++</h4>
-          <p class="row-meta">Computer Graphics &middot; Fall 2025</p>
+          <p class="row-meta">Computer Graphics &middot; Fall 2025, extended since</p>
         </div>
         <div class="row-body">
-          <p>Written from scratch: spheres and triangle meshes with smooth normals, Phong shading with point, directional, and spot lights, shadow rays, and recursive reflections. The scenes came with the course.</p>
+          <p>Written from scratch, and now it has every feature on the course list: CSG, procedural terrain, sphere-traced fractals, area lights, HDR with bloom, ambient occlusion, image-based lighting, motion blur, depth of field and a real camera lens traced element by element. A BVH makes the dragon scene 411 times faster, and it gets 4.1 times faster on four cores. A WebGL version of the core runs in real time in the browser.</p>
           <div class="gallery">
-            <img src="assets/img/rt-spheres.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Ray-traced render of many glossy colored spheres reflecting each other above a gray floor.">
-            <img src="assets/img/rt-plant.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Ray-traced render of a leafy plant beside a pink sphere and a mirrored sphere, with reflections on the ground.">
-            <img src="assets/img/rt-hand.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Ray-traced render of a smooth-shaded hand mesh reaching forward against a dark blue background.">
-            <img src="assets/img/rt-watch.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Ray-traced render of a wristwatch with a blue and gold face and a brown strap.">
+            <img src="assets/projects/rt-lens85.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Glossy spheres in a row on a checkered floor, seen through a simulated 85 mm lens with the far ones out of focus.">
+            <img src="assets/projects/rt-terrain.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A procedural rocky island with snow on its peaks in a calm sea under a low sun.">
+            <img src="assets/projects/rt-implicit.jpg" width="800" height="450" loading="lazy" decoding="async" alt="A gold Mandelbulb fractal between a glass torus and a white blob on a reflective floor.">
+            <img src="assets/projects/rt-ibl.jpg" width="800" height="450" loading="lazy" decoding="async" alt="A gold dragon beside mirror, glass and red spheres, lit only by an HDR sky.">
           </div>
-          <p class="row-links"><a href="https://github.com/maryamkameli/FullRayTracer">Code</a></p>
+          <p class="row-links"><a href="projects.html#rendering">More renders</a><a href="demos/raytracer/">Live GPU version</a><a href="https://github.com/maryamkameli/FullRayTracer">Code</a></p>
         </div>
       </article>
 
       <article class="row">
         <div class="row-title">
           <h4>3D maze game in OpenGL</h4>
-          <p class="row-meta">Computer Graphics &middot; Fall 2025</p>
+          <p class="row-meta">Computer Graphics &middot; Fall 2025, extended since</p>
         </div>
         <div class="row-body">
-          <p>A first-person maze in C++ with OpenGL and SDL2. Walls are textured from BMP files, you collect keys to open doors, and collisions are checked at four points around the player instead of a single point, so you can't clip through corners. Maps load from text files.</p>
+          <p>A first-person maze in C++ with OpenGL and SDL2. You collect keys to open doors while ghosts wander the corridors and chase you when they see you. Walls, floors and doors are textured and normal mapped, lamps come from the map file, you carry a flashlight, and you can jump and freeze ghosts with frost bolts that walls stop. New mazes are generated so they can always be finished.</p>
           <figure class="clip row-clip">
-            <div class="clip-media" style="aspect-ratio: 4 / 3">
-              <video muted loop playsinline preload="metadata" data-autoplay poster="assets/video/maze-poster.jpg" aria-label="First-person walk through textured maze corridors, carrying a red key past a red door and toward a green door">
+            <div class="clip-media" style="aspect-ratio: 16 / 9">
+              <video muted loop playsinline preload="metadata" data-autoplay poster="assets/video/maze-poster.jpg" aria-label="The maze game playing itself: lamp-lit corridors, a carried key, a door sliding open and the golden goal">
                 <source src="assets/video/maze.mp4" type="video/mp4">
               </video>
               <button class="vid-toggle" type="button" aria-label="Pause video">
@@ -617,9 +555,9 @@
                 <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
               </button>
             </div>
-            <figcaption>Gameplay, sped up 2&times;.</figcaption>
+            <figcaption>The game playing itself through two levels.</figcaption>
           </figure>
-          <p class="row-links"><a href="https://github.com/maryamkameli/MazeGame">Code</a></p>
+          <p class="row-links"><a href="projects.html#realtime">More</a><a href="https://github.com/maryamkameli/MazeGame">Code</a></p>
         </div>
       </article>
 
@@ -869,6 +807,6 @@
 </footer>
 
 <p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
-<script src="main.js?v=20261216a"></script>
+<script src="main.js?v=20261216c"></script>
 </body>
 </html>

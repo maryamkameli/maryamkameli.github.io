@@ -74,7 +74,7 @@
     <a class="back" href="./">&larr; Maryam Kameli</a>
     <p class="eyebrow">Graphics and visualization</p>
     <h1 class="proj-title">Projects</h1>
-    <p class="proj-summary">Avatars I captured and built of myself, a renderer I wrote and kept extending, and real-time work in OpenGL, WebGL and Unity. Each project links to its code or its own page.</p>
+    <p class="proj-summary">Avatars I captured and built of myself, a renderer I wrote, and real-time work in OpenGL, WebGL and Unity. Each project links to its code or its own page.</p>
     <p class="tags" aria-label="Tools"><span>Unreal Engine 5</span><span>MetaHuman</span><span>Unity</span><span>Blender</span><span>Maya</span><span>Photoshop</span><span>Polycam</span><span>C++</span><span>OpenGL and GLSL</span><span>WebGL</span><span>Python</span></p>
   </header>
 
@@ -137,7 +137,7 @@
         <img src="assets/projects/rt-lens85.jpg" width="960" height="540" loading="lazy" decoding="async" alt="">
       </a>
       <div>
-        <p class="eyebrow">C++17 &middot; Computer Graphics (CSCI 5607), extended since</p>
+        <p class="eyebrow">C++17 &middot; Computer Graphics (CSCI 5607)</p>
         <h3><a href="https://github.com/maryamkameli/FullRayTracer">Ray tracer</a></h3>
         <p>My ray tracer from CSCI 5607, now with every feature on the course list: CSG, procedural terrain, sphere-traced fractals, area lights and soft shadows, HDR with bloom, ambient occlusion, image-based lighting, motion blur, depth of field, and a real double Gauss lens traced element by element (the render shown is through the 85 mm version). Its BVH renders the dragon scene 411 times faster, and it gets 4.1 times faster on four cores.</p>
         <p class="tags"><span>C++</span><span>BVH</span><span>Image-based lighting</span><span>Camera lenses</span><span>Multithreading</span></p>
@@ -252,6 +252,29 @@
         <p class="proj-links" style="margin-top: 14px;"><a href="npr.html">Project page</a></p>
       </div>
     </article>
+  </section>
+
+  <!-- ============================ COURSE WORK ============================ -->
+  <section class="proj-section" id="coursework" aria-labelledby="coursework-h">
+    <h2 id="coursework-h">More from Computer Graphics (CSCI 5607)</h2>
+    <p class="proj-summary">The rest of my work from the course. The image processing, the full ray tracer and the maze game above come from the same class.</p>
+    <ul class="minis">
+      <li>
+        <h4><a href="https://github.com/maryamkameli/graphics1">Interactive 2D geometry</a></h4>
+        <p class="row-meta">Project 1 &middot; C++, SDL3, OpenGL</p>
+        <p>Textured squares you drag to move, rotate and resize, built on 2D projective geometric algebra. Shapes can turn into triangles, move together as a group, animate on their own, and stay square in any window shape, with a sign that shows which motion you're doing.</p>
+      </li>
+      <li>
+        <h4><a href="https://github.com/maryamkameli/RayTracer">Ray tracing with spheres</a></h4>
+        <p class="row-meta">Project 3A &middot; C++</p>
+        <p>Spheres and sphere CSG with reflection, refraction and Fresnel, point, spot and directional lights, motion blur, depth of field, and a live OpenGL window. Adaptive sampling costs 4.2 rays per pixel and beats 2 x 2 supersampling.</p>
+      </li>
+      <li>
+        <h4><a href="https://github.com/maryamkameli/OpenGL">OpenGL model viewer</a></h4>
+        <p class="row-meta">Homework 4 &middot; C++, OpenGL, GLSL, Python</p>
+        <p>All eight exercises from the course's OpenGL guide in one viewer: a keyboard camera, Blinn-Phong, a light that orbits the model as a direction or a point light, Gouraud versus per-pixel shading with timings, and an OBJ converter.</p>
+      </li>
+    </ul>
   </section>
 
 </div>

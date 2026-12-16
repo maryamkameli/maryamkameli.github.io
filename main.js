@@ -117,7 +117,8 @@
 
     var current = -1;
     targets.forEach(function (el, i) {
-      if (el && el.getBoundingClientRect().top <= 100) current = i;
+      /* a hidden section has no box, so it can't be the current one */
+      if (el && el.getClientRects().length && el.getBoundingClientRect().top <= 100) current = i;
     });
     /* at the very bottom, the last short section counts as current */
     var doc = document.documentElement;
@@ -410,4 +411,202 @@
   }
 
   document.querySelectorAll("[data-wipe]").forEach(initWipe);
+
+  /* -------------------------------------------------------
+     8. project pages: renders that are not there yet
+     While a page is a draft (<body data-draft>), an image or
+     video with data-slot that fails to load becomes a labeled
+     box, so the layout can be checked before the renders
+     exist. On a published page, a figure marked data-optional
+     whose file is missing is hidden instead.
+     ------------------------------------------------------- */
+  var isDraft = document.body.hasAttribute("data-draft");
+
+  function fileOf(el) {
+    var src = el.getAttribute("src");
+    if (!src) {
+      var s = el.querySelector("source");
+      src = s ? s.getAttribute("src") : "";
+    }
+    return src || "";
+  }
+
+  function markMissing(el) {
+    if (el.getAttribute("data-missing")) return;
+    el.setAttribute("data-missing", "1");
+
+    if (!isDraft) {
+      var opt = el.closest("[data-optional]");
+      if (opt) opt.hidden = true;
+      return;
+    }
+
+    var box = el.closest(".shot-media, .still-media, .switch-media, .clip-media, .compare-stage, .fig-link, .work-media") || el.parentNode;
+    box.classList.add("is-missing");
+
+    var label = box.querySelector(".slot-label");
+    if (!label) {
+      label = document.createElement("span");
+      label.className = "slot-label";
+      box.appendChild(label);
+    } else {
+      label.appendChild(document.createElement("br"));
+    }
+    var name = document.createElement("b");
+    name.textContent = el.getAttribute("data-slot") || "Missing file";
+    var path = document.createElement("code");
+    path.textContent = fileOf(el);
+    label.appendChild(name);
+    label.appendChild(path);
+  }
+
+  document.querySelectorAll("img[data-slot]").forEach(function (img) {
+    if (img.complete && img.getAttribute("src") && img.naturalWidth === 0) {
+      markMissing(img);
+    } else {
+      img.addEventListener("error", function () { markMissing(img); });
+    }
+  });
+
+  document.querySelectorAll("video[data-slot]").forEach(function (v) {
+    var sources = v.querySelectorAll("source");
+    var last = sources[sources.length - 1];
+    var fail = function () { markMissing(v); };
+    (last || v).addEventListener("error", fail);
+    if (v.networkState === 3) fail(); /* NETWORK_NO_SOURCE: nothing playable */
+  });
+
+  /* -------------------------------------------------------
+     9. clay vs final: two renders from the same camera, one
+     clipped to the left of the handle. Drag anywhere on the
+     image, or focus the handle and use the arrow keys.
+     ------------------------------------------------------- */
+  function initCompare(fig) {
+    var stage = fig.querySelector(".compare-stage");
+    var knob = stage && stage.querySelector(".wipe-knob");
+    if (!stage || !knob) return;
+
+    var pos = 0.5;
+    var touched = false;
+    var dragging = false;
+
+    function setPos(p) {
+      pos = Math.max(0, Math.min(1, p));
+      var pct = Math.round(pos * 100);
+      stage.style.setProperty("--pos", (pos * 100).toFixed(2) + "%");
+      knob.setAttribute("aria-valuenow", String(pct));
+      knob.setAttribute("aria-valuetext", pct + " percent from the left");
+    }
+
+    function posFromEvent(e) {
+      var r = stage.getBoundingClientRect();
+      return (e.clientX - r.left) / r.width;
+    }
+    stage.addEventListener("pointerdown", function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      dragging = true;
+      touched = true;
+      try { stage.setPointerCapture(e.pointerId); } catch (err) { /* old browsers */ }
+      setPos(posFromEvent(e));
+    });
+    stage.addEventListener("pointermove", function (e) {
+      if (dragging) setPos(posFromEvent(e));
+    });
+    function endDrag() { dragging = false; }
+    stage.addEventListener("pointerup", endDrag);
+    stage.addEventListener("pointercancel", endDrag);
+    stage.addEventListener("lostpointercapture", endDrag);
+
+    knob.addEventListener("keydown", function (e) {
+      var step = e.shiftKey ? 0.1 : 0.04;
+      var next = null;
+      if (e.key === "ArrowLeft" || e.key === "ArrowDown") next = pos - step;
+      else if (e.key === "ArrowRight" || e.key === "ArrowUp") next = pos + step;
+      else if (e.key === "PageDown") next = pos - 0.2;
+      else if (e.key === "PageUp") next = pos + 0.2;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = 1;
+      if (next !== null) {
+        e.preventDefault();
+        touched = true;
+        setPos(next);
+      }
+    });
+
+    /* one short sweep the first time it scrolls into view */
+    function hint() {
+      if (reduceMotion || touched) return;
+      var start = null, dur = 1700;
+      function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+      function step(ts) {
+        if (touched) return;
+        if (start === null) start = ts;
+        var t = Math.min(1, (ts - start) / dur);
+        var p;
+        if (t < 0.3) p = 0.5 - 0.2 * ease(t / 0.3);
+        else if (t < 0.75) p = 0.3 + 0.4 * ease((t - 0.3) / 0.45);
+        else p = 0.7 - 0.2 * ease((t - 0.75) / 0.25);
+        setPos(p);
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    if ("IntersectionObserver" in window) {
+      var seen = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          seen.disconnect();
+          setTimeout(hint, 700);
+        }
+      }, { threshold: 0.6 });
+      seen.observe(stage);
+    }
+
+    setPos(0.5);
+  }
+
+  document.querySelectorAll("[data-compare]").forEach(initCompare);
+
+  /* -------------------------------------------------------
+     10. tabs that swap renders from the same camera
+     (lighting setups, material channels, day and night).
+     Without this script every panel simply shows, one under
+     the other.
+     ------------------------------------------------------- */
+  function initSwitcher(box) {
+    var tabs = Array.prototype.slice.call(box.querySelectorAll('[role="tab"]'));
+    if (!tabs.length) return;
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
+
+    function select(i, focus) {
+      tabs.forEach(function (t, j) {
+        var on = i === j;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (panels[j]) panels[j].hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+    }
+
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(i, false); });
+      t.addEventListener("keydown", function (e) {
+        var n = tabs.length, next = null;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (i + 1) % n;
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (i - 1 + n) % n;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = n - 1;
+        if (next !== null) {
+          e.preventDefault();
+          select(next, true);
+        }
+      });
+    });
+
+    var first = 0;
+    tabs.forEach(function (t, i) { if (t.getAttribute("aria-selected") === "true") first = i; });
+    select(first, false);
+    box.classList.add("is-ready");
+  }
+
+  document.querySelectorAll("[data-switcher]").forEach(initSwitcher);
 })();

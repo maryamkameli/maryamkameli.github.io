@@ -23,7 +23,8 @@ in vec3 N,P;
 in vec2 uv;
 uniform sampler2D baseMap,ormMap,normalMap;
 uniform float coat, alpha;
-uniform int mode;
+uniform int mode, finish;
+uniform float lightAngle;
 out vec4 color;
 float card(vec3 r,vec3 c,vec2 extent,float rough) {
   c=normalize(c);
@@ -35,6 +36,15 @@ float card(vec3 r,vec3 c,vec2 extent,float rough) {
   return f.x*f.y*(1.-.48*min(1.,d.y/extent.y));
 }
 vec3 env(vec3 r,float rough) {
+  if(mode==3) {
+    return vec3(.008+.057*max(r.y,0.))+
+        vec3(1.,.92,.8)*7.4*card(r,vec3(-.49,.83,.37),vec2(1.5,.14),rough)
+        +vec3(.76,.88,1.)*10.*card(r,vec3(.77,.34,-.55),vec2(.12,1.42),rough)
+        +vec3(1.,.8,.59)*4.5*card(r,vec3(-.72,.025,-.85),vec2(.075,1.8),rough)
+        +vec3(.55,.76,1.)*2.35*card(r,vec3(-.94,.1,.66),vec2(.13,1.4),rough)
+        +vec3(1.,.89,.76)*.99*card(r,vec3(-.1,-.44,.94),vec2(1.55,.044),rough)
+        +vec3(2.2)*card(r,vec3(.35,.65,.83),vec2(.055,1.2),rough);
+  }
   vec3 key=mode==1?vec3(1.,.51,.22):vec3(1.,.95,.87);
   vec3 fill=mode==1?vec3(.25,.48,1.):vec3(.68,.82,1.);
   return vec3(.045+.19*max(0.,r.y)+.18*exp(-45.*(r.y+.47)*(r.y+.47)))
@@ -46,6 +56,7 @@ vec3 env(vec3 r,float rough) {
     +fill*2.*card(r,vec3(0.,1.,-.16),vec2(1.5,.6),rough);
 }
 void main(){
+  if(mode==2 && alpha<1.)discard;
   vec3 n=normalize(N), v=normalize(vec3(0,0,4.7)-P);
   if(dot(n,v)<0.)n=-n;
   vec3 dp1=dFdx(P),dp2=dFdy(P);
@@ -58,9 +69,21 @@ void main(){
   vec3 base=pow(texture(baseMap,uv).rgb,vec3(2.2));
   vec2 rm=texture(ormMap,uv).gb;
   if(mode==2){base=vec3(.36);rm=vec2(.78,0);}
+  if(mode==3){
+    if(finish==1){base=vec3(.052,.026,.014);rm.x=.29;}
+    if(finish==2){base=vec3(.59,.38,.22);rm.x=.25;}
+    if(finish==3){base=vec3(.44,.018,.009);rm.x=.19;}
+    if(finish==4)base*=.49;
+  }
+  float cs=cos(lightAngle),sn=sin(lightAngle);
+  mat3 spin=mat3(cs,0,sn,0,1,0,-sn,0,cs);
+  n=spin*n;
+  v=spin*v;
   vec3 key=mode==1?vec3(1.,.55,.28):vec3(1.,.95,.9);
   vec3 irr=vec3(.13+.085*n.y)+key*max(0.,dot(n,normalize(vec3(-.66,.72,.62))))
     +vec3(.42,.56,.78)*max(0.,dot(n,normalize(vec3(.8,.36,-.6))));
+  if(mode==3)irr=vec3(.059+.045*n.y)+vec3(1.,.94,.82)*(.8*max(0.,dot(n,vec3(-.49,.83,.37))))
+    +vec3(.56,.73,1.)*(1.2*max(0.,dot(n,vec3(.78,.33,-.53))));
   vec3 r=reflect(-v,n);
   float edge=pow(1.-clamp(dot(n,v),0.,1.),5.);
   vec3 F=mix(mix(vec3(.04),base,rm.y),vec3(1.),edge*(1.-rm.x));
@@ -73,7 +96,9 @@ void main(){
 async function openModel(canvas,name){
   const gl=canvas.getContext('webgl2',{antialias:true,alpha:true});
   if(!gl)throw Error('WebGL 2 is unavailable.');
-  const response=await fetch(name+'.glb');
+  const response=window.localStudy?.[name]
+    ? new Response(Uint8Array.from(atob(window.localStudy[name]),c=>c.charCodeAt(0)))
+    : await fetch(name+'.glb');
   if(!response.ok)throw Error('Could not load model');
   const bytes=await response.arrayBuffer(), head=new DataView(bytes);
   const length=head.getUint32(12,true);
@@ -115,22 +140,23 @@ async function openModel(canvas,name){
     });
     const count=upload(prim.indices,gl.ELEMENT_ARRAY_BUFFER);
     const m=doc.materials[prim.material],p=m.pbrMetallicRoughness;
-    return {vao,count,coat:m.extensions?1:0,alpha:p.baseColorFactor?.[3]??1,
+    const finish=name==='wheel'?['','Graphite','Diamond cut','Oxide red','Rotor'].indexOf(m.name):0;
+    return {vao,count,finish:Math.max(0,finish),coat:m.extensions?1:0,alpha:p.baseColorFactor?.[3]??1,
       maps:[p.baseColorTexture,p.metallicRoughnessTexture,m.normalTexture].map(t=>textures[doc.textures[t.index].source])};
   }).sort((a,b)=>b.alpha-a.alpha);
   gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
   ['baseMap','ormMap','normalMap'].forEach((k,i)=>gl.uniform1i(loc(k),i));
   gl.uniform1f(loc('size'),name==='timer'?.036:.326);
-  return (a,b,zoom,mode)=>{
+  return (a,b,zoom,mode,angle=0)=>{
     const dpr=Math.min(2,window.devicePixelRatio||1);
     const w=Math.round(canvas.clientWidth*dpr),h=Math.round(canvas.clientHeight*dpr);
     if(!w||!h)return;
     if(w!==canvas.width||h!==canvas.height){canvas.width=w;canvas.height=h;}
     gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    gl.uniform2f(loc('orbit'),a,b);gl.uniform1f(loc('aspect'),w/h);
+    gl.uniform1f(loc('lightAngle'),angle);gl.uniform2f(loc('orbit'),a,b);gl.uniform1f(loc('aspect'),w/h);
     gl.uniform1f(loc('zoom'),zoom*Math.min(1,w/h));gl.uniform1i(loc('mode'),mode);
     for(const g of groups){
-      gl.uniform1f(loc('coat'),g.coat);gl.uniform1f(loc('alpha'),g.alpha);
+      gl.uniform1i(loc('finish'),g.finish);gl.uniform1f(loc('coat'),g.coat);gl.uniform1f(loc('alpha'),g.alpha);
       g.maps.forEach((tex,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tex);});
       gl.bindVertexArray(g.vao);
       gl.drawElements(gl.TRIANGLES,g.count,gl.UNSIGNED_INT,0);
@@ -140,7 +166,8 @@ async function openModel(canvas,name){
 
 for(const panel of document.querySelectorAll('[data-model]')){
   const canvas=panel.querySelector('canvas'),start=panel.querySelector('.load'),tools=panel.querySelector('.tools');
-  const zoom=panel.querySelector('input'),light=panel.querySelector('select'),spin=panel.querySelector('.spin');
+  const angle=panel.querySelector('.angle');
+  const zoom=panel.querySelector('.zoom'),light=panel.querySelector('select'),spin=panel.querySelector('.spin');
   start.onclick=async()=>{
     start.textContent='Loading model…';start.disabled=true;
     let draw;
@@ -153,17 +180,20 @@ for(const panel of document.querySelectorAll('[data-model]')){
     }
     panel.classList.add('ready');tools.hidden=false;start.hidden=true;canvas.hidden=false;
     panel.querySelector('.fallback').hidden=true;
-    let a,b,last,playing=false,pointer;
-    const refresh=()=>draw(a,b,+zoom.value,+light.value);
-    function stop(){playing=false;spin.textContent='Orbit';}
-    function home(){stop();a=panel.dataset.model==='timer'?-.46:.61;b=.2;zoom.value=1;light.value='0';refresh();}
+    let a,b,last,playing=false,pointer,frame;
+    const refresh=()=>{
+      panel.dataset.mode=light.value;
+      draw(a,b,+zoom.value,+light.value,+angle.value*Math.PI/180);
+    };
+    function stop(){cancelAnimationFrame(frame);playing=false;spin.textContent='Orbit';}
+    function home(){stop();a=panel.dataset.model==='timer'?-.46:.61;b=.2;zoom.value=1;angle.value=0;light.value='0';refresh();}
     function tick(now){
       if(!playing)return;
-      a+=Math.min(80,now-last)*Math.PI/6000;last=now;refresh();requestAnimationFrame(tick);
+      a+=Math.min(80,now-last)*Math.PI/6000;last=now;refresh();frame=requestAnimationFrame(tick);
     }
     spin.onclick=()=>{
       if(playing)return stop();
-      playing=true;last=performance.now();spin.textContent='Pause';requestAnimationFrame(tick);
+      playing=true;last=performance.now();spin.textContent='Pause';frame=requestAnimationFrame(tick);
     };
     canvas.onpointerdown=e=>{stop();pointer=e;canvas.setPointerCapture(e.pointerId);};
     canvas.onpointermove=e=>{
@@ -178,9 +208,14 @@ for(const panel of document.querySelectorAll('[data-model]')){
       a+=(e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0)*.13;
       b=Math.max(-1.5,Math.min(1.5,b+(e.key==='ArrowUp'?.1:e.key==='ArrowDown'?-.1:0)));refresh();
     };
-    panel.querySelector('.reset').onclick=home;zoom.oninput=refresh;light.onchange=refresh;
+    panel.querySelector('.reset').onclick=home;zoom.oninput=refresh;angle.oninput=refresh;light.onchange=refresh;
     new ResizeObserver(refresh).observe(canvas);
     new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)stop();}).observe(canvas);
     home();canvas.focus({preventScroll:true});
   };
+}
+
+for(const compare of document.querySelectorAll('.compare')){
+  const slider=compare.querySelector('input');
+  slider.oninput=()=>compare.style.setProperty('--split',slider.value+'%');
 }

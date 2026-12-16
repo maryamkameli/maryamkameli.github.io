@@ -73,3 +73,29 @@ footer{padding-block:42px}
 }
 @media(max-width:480px){nav{width:100%}.stage{aspect-ratio:1.3}.stage img{object-fit:cover}h2{font-size:46px}}
 @media(prefers-reduced-motion:reduce){figure>a:hover img{transform:none}figure>a img{transition:none}}
+.headline,.reelhead,.numbers{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.headline{padding:17px var(--pad)}
+.headline h1{padding:0}
+.headline a,.reelhead a,.numbers small{font:13px/1.5 ui-monospace,monospace;white-space:nowrap}
+.headline a,.reelhead a,.meta a{color:var(--hot)}
+.reel{padding:48px var(--pad) 60px;border-bottom:1px solid var(--line)}
+.reel h2{font-size:clamp(32px,4vw,72px)}
+.reelhead{margin-bottom:24px}
+.reel video{max-height:82svh;background:#090a0c}
+.compare{position:relative;isolation:isolate;margin-top:28px;--split:50%}
+.compare .before,.compare input{position:absolute;inset:0}
+.compare .before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.compare:after{content:"";position:absolute;top:0;bottom:0;width:2px;left:var(--split);background:var(--text);pointer-events:none}
+.compare span{position:absolute;top:50%;left:clamp(21px,var(--split),calc(100% - 21px));border-radius:50%;padding:6px;background:var(--text);color:#191919;font-size:21px;line-height:30px;width:42px;height:42px;transform:translate(-50%,-50%);text-align:center;z-index:1}
+.compare input{height:100%;width:100%;max-width:none;opacity:0;cursor:ew-resize;margin:0;z-index:2}
+.compare:focus-within{outline:3px solid var(--hot);outline-offset:5px}
+.viewer[data-mode="3"] .stage{background:radial-gradient(ellipse at 75% 31%,#38485b,#090a0c 73%)}
+.viewer[data-mode="1"] .stage{background:radial-gradient(ellipse at 30% 31%,#ac6232,#1a100d 79%)}
+#pace .note{padding:0;max-width:72ch;margin-top:40px}
+.numbers{border-block:1px solid var(--line);padding:24px 0;margin:30px 0 5px}
+.numbers div{display:grid;gap:5px;flex:1}
+.numbers span{font-size:clamp(25px,3.8vw,64px);letter-spacing:-.045em;line-height:1.25}
+.numbers b{color:var(--hot);font-weight:500}
+.numbers small{color:var(--muted)}
+.hero img{max-height:none}
+@media(max-width:680px){.headline{align-items:flex-start;gap:10px}.headline a,.reelhead a,.numbers small{font-size:11px}.numbers{display:grid;gap:26px}.numbers span{font-size:32px}.reel{padding-block:32px}.line{flex-wrap:wrap;gap:6px}.reelhead{gap:10px}nav{gap:13px}header{flex-wrap:wrap}.tools label{min-height:36px}}

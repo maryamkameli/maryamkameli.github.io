@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Automotive visualization &middot; Maryam Kameli</title>
-<meta name="description" content="Maryam Kameli’s automotive visualization portfolio. Watch Arc and Pace, explore both models in 3D, and see how I set up a wheel and a vehicle studio in Unreal Engine.">
+<title>Automotive &amp; product visualization &middot; Maryam Kameli</title>
+<meta name="description" content="Maryam Kameli’s automotive visualization portfolio. Play the car turntable, compare finishes and lighting, and explore a wristwatch and sunroom in Unreal Engine.">
 <meta name="author" content="Maryam Kameli">
 
 <script>
@@ -20,9 +20,9 @@
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Automotive visualization by Maryam Kameli">
-<meta property="og:description" content="Arc and Pace, a 24-second film and two interactive 3D studies.">
-<meta property="og:image" content="https://maryamkameli.github.io/arc-pace/bronze-web.jpg">
+<meta property="og:description" content="A studio turntable, three paint finishes, a split-spoke wheel and a two-piece rotor.">
 <meta property="og:url" content="https://maryamkameli.github.io/projects.html">
+<meta property="og:image" content="https://maryamkameli.github.io/automotive/frames/front.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://maryamkameli.github.io/projects.html">
@@ -34,50 +34,9 @@
 
 <!-- EDIT: bump the ?v= number whenever you change style.css or main.js, so browsers load the new file -->
 <link rel="stylesheet" href="style.css?v=20261216c">
-<style>
-  #unreal,#wheel,#viz,#tide,#sunroom,#more {scroll-margin-top:90px}
-  .automotive {padding:clamp(24px,4vw,48px) 0 30px}
-  .automotive h1 {font:500 clamp(2rem,5.3vw,3.65rem)/1.08 var(--font-display);letter-spacing:-.035em;margin:10px 0 20px}
-  .assembly {margin:0;position:relative}
-  .assembly img {width:100%;height:auto;display:block;border-radius:12px}
-  .assembly figcaption {margin:12px 0 0;font-size:.86rem;color:var(--ink-2)}
-  .assembly button {position:absolute;top:14px;left:18px;border:1px solid #9daebd;background:#132233;color:#fff;border-radius:30px;padding:9px 15px;font:500 .85rem var(--font-body);cursor:pointer}
-  .assembly button:hover {background:#344e65}
-  .duo {display:grid;grid-template-columns:1fr 1fr;gap:36px}
-  .duo h2,.duo h3,.more h2 {font:500 1.58rem/1.22 var(--font-display);margin:8px 0}
-  .duo p:not(.eyebrow) {font-size:.96rem;line-height:1.67;color:var(--ink-2)}
-  .duo img {width:100%;height:auto;border-radius:10px}
-  .duo p.proj-links {margin-top:16px}
-  .duo .eyebrow {margin:0}
-  .more p {margin:10px 0;font-size:.95rem}
-  @media(max-width:1000px){.duo{grid-template-columns:1fr;gap:28px}.assembly button{position:static;margin:10px 0 0}.assembly figcaption{margin:6px 0}}
-  #reel,#studio,#cad {scroll-margin-top:90px}
-  #reel {margin:0}
-  #reel video,.plan {display:block;width:100%;height:auto;border-radius:12px;background:#0b121a}
-  #reel figcaption,.lightlabels {display:flex;gap:8px 18px;justify-content:space-between;flex-wrap:wrap;font-size:.86rem;color:var(--ink-2);margin:12px 0}
-  .study-pair {margin:36px 0 12px}
-  .study-pair img {display:block;margin:0 0 18px}
-  #wheel h2 {margin-bottom:22px}
-  #cad {padding-bottom:38px}
-  #studio article {min-width:0}
-  #studio h2 {margin-bottom:18px}
-  .plan {background:#101922}
-  .view-ray {color:#a4b5c5}
-  .selected {color:#ffac77}
-  .choices:not([hidden]) {display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-  .choices button {cursor:pointer;font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:25px;padding:8px 17px}
-  .choices button[aria-pressed="true"] {color:var(--paper);background:var(--ink)}
-  .lightpair {position:relative;--cut:50%;overflow:hidden;border-radius:10px;background:#131821}
-  .lightpair img {display:block}
-  .cool,.lightpair input {position:absolute;inset:0}
-  .cool {clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
-  .lightpair:after,.lightpair span {content:"";position:absolute;left:var(--cut);background:white;pointer-events:none}
-  .lightpair:after {inset-block:0;width:2px}
-  .lightpair span {top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;width:36px;height:36px;color:#17191b;z-index:1}
-  .lightpair input {width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-  .lightpair:focus-within {outline:3px solid var(--accent);outline-offset:4px}
-  @media(min-width:740px) and (max-width:1000px){.study-pair,#studio{grid-template-columns:1fr 1fr}}
-</style>
+<link rel="stylesheet" href="automotive/gallery.css">
+<script defer src="automotive/gallery.js"></script>
+<script defer src="automotive/rotor-view.js"></script>
 </head>
 
 <body>
@@ -88,10 +47,10 @@
     <a class="nav-name" href="./">Maryam Kameli</a>
 
     <nav class="nav-links" id="navLinks" aria-label="Site">
-      <a href="#reel">Reel</a>
-      <a href="#wheel">Unreal &amp; CAD</a>
-      <a href="#studio">Studio</a>
-      <a href="#viz">Studies</a>
+      <a href="#reel">Showroom</a>
+      <a href="#finishes">Paint finishes</a>
+      <a href="#unreal">Studies</a>
+      <a href="#arc">Arc &amp; Pace</a>
       <a href="#more">More work</a>
       <a href="assets/cv.pdf?v=20261216auto">CV</a>
     </nav>
@@ -108,135 +67,138 @@
   </div>
 </header>
 
-<main id="main">
-<div class="wrap">
-
-  <section class="automotive" id="unreal">
-    <p class="eyebrow">Automotive &amp; product visualization</p>
-    <h1>Arc &amp; Pace</h1>
-    <figure id="reel">
-      <video controls playsinline preload="none" width="1920" height="1080" poster="arc-pace/bronze-web.jpg" aria-label="Arc and Pace, a silent film of a wheel and a pocket timer">
-        <source src="arc-pace/reel.mp4" type="video/mp4">
-        <a href="arc-pace/reel.mp4">Watch the film</a>
-      </video>
-      <figcaption><span>24 s &nbsp; / &nbsp; Silent film &nbsp; · &nbsp; C++ rasterizer</span><a href="arc-pace/">Full project &amp; process ↗</a></figcaption>
-    </figure>
-    <div class="duo study-pair">
-      <article><a href="arc-pace/#wheel"><img src="arc-pace/hub-web.jpg" width="1600" height="900" alt="Low view of the split spokes and hub"></a>
-        <h2>Arc</h2><p>I wanted to see how much of the caliper I could reveal between each pair of spokes. Turn the wheel and follow the red through the gaps.</p>
-        <p class="proj-links"><a href="arc-pace/#wheel">Rotate the wheel</a><a href="arc-pace/#finish">Compare finishes</a></p></article>
-      <article><a href="arc-pace/#timer"><img src="arc-pace/pace-web.jpg" width="1600" height="900" alt="Teal pocket timer with an orange sweep hand"></a>
-        <h2>Pace</h2><p>The timer carries the same three-bar mark as the wheel. Move the light over the curved glass to see how the reflection crosses the dial.</p>
-        <p class="proj-links"><a href="arc-pace/#timer">Rotate the timer</a><a href="arc-pace/#pace">See the details</a></p></article>
-    </div>
-  </section>
-  <section class="proj-section" id="wheel">
-    <h2>Wheel &amp; brake assembly</h2>
-    <figure class="assembly">
-      <img id="rotor" src="automotive/exploded.svg" alt="Exploded drawing of a brake rotor showing the carrier and perforated friction ring." width="1320" height="720">
-      <button id="parts" type="button" aria-controls="rotor" hidden>Assemble rotor</button>
-      <figcaption>CAD drawing &nbsp; / &nbsp; The mounting holes line up across the carrier and friction ring.</figcaption>
-    </figure>
-  </section>
-  <section class="duo" id="cad" aria-label="Wheel project and CAD work">
-    <article>
-      <p class="eyebrow">01 &nbsp; / &nbsp; Unreal Engine 5.5.4</p>
-      <h2>Framing the red caliper</h2>
-      <p>I spaced the spokes to leave the brake visible and aimed narrow studio lights along the silver edges. I kept the 85 mm camera fixed for the overcast and dusk setups so I could compare the reflections across the rim.</p>
-      <p>The project download includes the wheel levels, material graphs and Sequencer cameras. Open Studio and pilot the hero camera to inspect the scene.</p>
-      <p class="proj-links"><a href="automotive/Studio-UE55.zip" download>Download Unreal project</a><a href="automotive/build.txt">Build record</a></p>
-    </article>
-    <article>
-      <p class="eyebrow">02 &nbsp; / &nbsp; CAD preparation</p>
-      <h2>Keeping the curves intact</h2>
-      <p>I built a separate STEP rotor with circular cutouts in the friction ring. After tessellation, I grouped the faces by part so the carrier and ring could still be selected and finished independently.</p>
-      <p>The optimized GLB preserves the triangle positions and normals of the Open CASCADE export.</p>
-      <p class="proj-links"><a href="automotive/cad/Rotor.step" download>STEP assembly</a><a href="automotive/cad/Rotor.glb" download>Optimized GLB</a></p>
-    </article>
-  </section>
-  <section class="duo proj-section" id="studio" aria-label="Studio studies">
-    <article>
-      <p class="eyebrow">03 &nbsp; / &nbsp; Unreal Engine · Camera plan</p>
-      <h2>Three angles on the car</h2>
-      <svg class="plan" viewBox="0 0 520 400" role="img" aria-label="Overhead diagram showing the front, side and rear camera positions around the car">
-        <defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 26V0H26" stroke="#91a7bc" stroke-opacity=".17" fill="none"/></pattern></defs>
-        <rect width="520" height="400" fill="url(#grid)"/>
-        <g class="view-ray selected"><path d="M443.15 240.96 L208 90 L312 90 Z" fill="currentColor" opacity=".12"/><path d="M443.15 240.96 L260 90" stroke="currentColor" stroke-width="1.8" stroke-dasharray="6 5"/><circle cx="443.15" cy="240.96" r="7" fill="currentColor"/><text x="443.15" y="269.96000000000004" text-anchor="middle" fill="currentColor" font-size="18">Front · 55 mm</text></g>
-<g class="view-ray"><path d="M260 340.86 L208 90 L312 90 Z" fill="currentColor" opacity=".12"/><path d="M260 340.86 L260 90" stroke="currentColor" stroke-width="1.8" stroke-dasharray="6 5"/><circle cx="260" cy="340.86" r="7" fill="currentColor"/><text x="260" y="369.86" text-anchor="middle" fill="currentColor" font-size="18">Side · 68 mm</text></g>
-<g class="view-ray"><path d="M79.07 235.41 L208 90 L312 90 Z" fill="currentColor" opacity=".12"/><path d="M79.07 235.41 L260 90" stroke="currentColor" stroke-width="1.8" stroke-dasharray="6 5"/><circle cx="79.07" cy="235.41" r="7" fill="currentColor"/><text x="79.07" y="264.40999999999997" text-anchor="middle" fill="currentColor" font-size="18">Rear · 56 mm</text></g>
-        <g stroke="#c3d2df" stroke-width="1.5" fill="#253849"><rect x="207" y="67" width="106" height="46" rx="12"/><path d="M224 72 L276 72 Q300 90 276 108 H224 Q213 90 224 72Z" fill="#0c1722"/><rect x="235" y="73" width="34" height="34" rx="5"/><path d="M305 73V82M305 98V107" stroke-width="4"/></g>
-      </svg>
-      <div class="choices" role="group" aria-label="Highlight a camera" hidden><button data-view="0" aria-pressed="true" type="button" data-caption="Front · 55 mm lens · 172 cm above the floor">Front</button><button data-view="1" aria-pressed="false" type="button" data-caption="Side · 68 mm lens · 104 cm above the floor">Side</button><button data-view="2" aria-pressed="false" type="button" data-caption="Rear · 56 mm lens · 201 cm above the floor">Rear</button></div>
-      <p class="readout" aria-live="polite">Front · 55 mm lens · 172 cm above the floor</p>
-      <p>I set the side camera close to the door line and raised the rear camera to see more of the roof. The diagram uses the positions from my Unreal Python setup for Epic’s template sports car.</p>
-    </article>
-    <article>
-      <p class="eyebrow">04 &nbsp; / &nbsp; Arc · C++ renders</p>
-      <h2>One wheel, two lights</h2>
-      <div class="lightpair" id="lighting">
-        <img src="arc-pace/amber-web.jpg" width="1600" height="900" alt="Amber key light with a blue edge on the tire" loading="lazy">
-        <img class="cool" src="arc-pace/arc-web.jpg" width="1600" height="900" alt="Neutral studio light on the silver spokes" loading="lazy">
-        <span aria-hidden="true">↔</span>
-        <input type="range" min="0" max="100" value="50" aria-label="Percentage of neutral light visible">
-      </div>
-      <div class="lightlabels"><span>Neutral</span><span>Amber</span></div>
-      <p>I kept the camera and wheel fixed, then brought the key light closer to the lens and warmed it. Drag the divider to see the reflection move along the spokes.</p>
-      <p class="proj-links"><a href="arc-pace/#wheel">Move the light in 3D</a></p>
-    </article>
-  </section>
-  <section class="proj-section duo" id="viz" aria-label="Product and interior work">
-    <article id="tide">
-      <img width="640" height="480" loading="lazy" src="assets/studies/tide-02.jpg" alt="Blue-green wristwatch with a polished bezel and a brushed bracelet.">
-      <p class="eyebrow" style="margin-top:16px">Product &nbsp; / &nbsp; Blender Cycles preview</p>
-      <h2>Tide 02 wristwatch</h2>
-      <p>I paired brushed steel with a polished bezel to frame the dial and used a red seconds hand to draw the eye across the blue-green face.</p>
-    </article>
-    <article id="sunroom">
-      <img width="640" height="480" loading="lazy" src="assets/studies/sunroom.jpg" alt="Sunlit lounge with wood paneling, green sofa and a round table.">
-      <p class="eyebrow" style="margin-top:16px">Architecture &nbsp; / &nbsp; Blender Cycles preview</p>
-      <h2>Sunroom</h2>
-      <p>I framed the lounge around a west-facing window and repeated the circular shapes in the print, pendant lights and table. <a href="assets/studies/sunroom-plan.svg">Floor plan</a></p>
-    </article>
-  </section>
-  <section class="proj-section more" id="more">
-    <h2>Other work</h2>
-    <p id="coursework"><a href="graphics-archive.html">Graphics archive</a> · Capture, animation, real-time graphics and course projects.</p>
-    <p id="humans"><a href="avatars.html">Digital humans</a> · A MetaHuman from an iPhone scan and a captured Gaussian avatar.</p>
-    <p id="rendering"><a href="demos/raytracer/">Ray tracer</a> · Lens simulation, depth of field and material response.</p>
-    <p id="realtime"><a href="assets/video/maze-full.mp4">OpenGL maze</a> · Moving lights and normal-mapped interiors.</p>
-    <p><a href="https://github.com/maryamkameli/arc-pace">Arc and Pace on GitHub</a> · Models, texture maps and rendering code.</p>
-    <p><a href="./#research">Research and publications</a> · Perception and locomotion in virtual reality.</p>
-  </section>
-  <script>
-    const controls=document.querySelector('.choices');
-    controls.hidden=false;
-    const views=controls.querySelectorAll('button');
-    const rays=document.querySelectorAll('.view-ray');
-    views.forEach((button,index)=>button.addEventListener('click',()=>{
-      views.forEach((view,i)=>{
-        view.setAttribute('aria-pressed',String(i===index));
-        rays[i].classList.toggle('selected',i===index);
-      });
-      document.querySelector('.readout').textContent=button.dataset.caption;
-    }));
-    const comparison=document.querySelector('.lightpair');
-    comparison.querySelector('input').addEventListener('input',event=>{
-      comparison.style.setProperty('--cut',event.target.value+'%');
-    });
-    const partsButton=document.getElementById('parts'), drawing=document.getElementById('rotor');
-    partsButton.hidden=false;
-    let separated=true;
-    partsButton.addEventListener('click',()=>{
-      separated=!separated;
-      drawing.src='automotive/'+(separated?'exploded':'assembled')+'.svg';
-      drawing.alt=(separated?'Exploded':'Assembled')+' brake rotor drawing with carrier and friction ring.';
-      partsButton.textContent=separated?'Assemble rotor':'Separate parts';
-    });
-  </script>
-
+<main id="main"><div class="wrap">
+<section class="gallery" id="reel">
+  <p class="kicker" id="studio">Unreal Engine 5.5.4 &nbsp; · &nbsp; 2026</p>
+  <div class="lead">
+    <h1>Automotive visualization</h1>
+    <p class="intro">I built a virtual studio in Unreal Engine to see how a highlight travels across a car. The lights stay fixed as the coupe turns through 360°.</p>
+  </div>
+  <video controls loop playsinline preload="none" width="1920" height="1080" poster="automotive/frames/front.jpg" aria-label="Silent 24-second turntable of a car in carmine paint">
+    <source src="automotive/frames/turntable.mp4" type="video/mp4">
+  </video>
+  <div class="strip"><span>360° turntable &nbsp; · &nbsp; 24 seconds &nbsp; · &nbsp; <a href="automotive/frames/turntable.mp4" download>Download 1080p film</a></span><a href="#finishes">Compare the finishes ↓</a></div>
+  <div class="compare" id="finishes">
+    <div class="lead"><h2>Three finishes, one body</h2>
+    <p class="caption">I used a flake mask under a clear coat and set up three colors in Variant Manager. I built the material, lighting, cameras and animation around Epic’s SportsCar model.</p></div>
+    <figure data-gallery aria-label="coupe finishes and camera angles">
+  <a class="expand" href="automotive/frames/fjord.jpg" aria-label="Enlarge coupe finishes and camera angles"><img class="still" loading="lazy" src="automotive/frames/fjord.jpg" width="1920" height="1080" alt="A strip of cool light follows the shoulder of the blue coupe from the front wheel to the rear intake."></a>
+  <div class="rail long" style="--count:5">
+    <a href="automotive/frames/fjord.jpg" aria-current="true" data-frame="A strip of cool light follows the shoulder of the blue coupe from the front wheel to the rear intake."><img loading="lazy" src="automotive/frames/fjord-sm.jpg" width="384" height="216" alt="">Fjord</a>
+    <a href="automotive/frames/front.jpg" aria-current="false" data-frame="Carmine paint under the same lights. The warm key catches the hood and the front splitter stays dark."><img loading="lazy" src="automotive/frames/front-sm.jpg" width="384" height="216" alt="">Carmine</a>
+    <a href="automotive/frames/pearl.jpg" aria-current="false" data-frame="The pearl finish picks up the blue fill along the door and the lower sill."><img loading="lazy" src="automotive/frames/pearl-sm.jpg" width="384" height="216" alt="">Pearl</a>
+    <a href="automotive/frames/side.jpg" aria-current="false" data-frame="A low side view shows the roofline, the rear wing and the curve above the rocker panel."><img loading="lazy" src="automotive/frames/side-sm.jpg" width="384" height="216" alt="">Profile</a>
+    <a href="automotive/frames/rear.jpg" aria-current="false" data-frame="A rear three-quarter view separates the wing from the reflections on the engine cover."><img loading="lazy" src="automotive/frames/rear-sm.jpg" width="384" height="216" alt="">Rear</a>
+  </div>
+  <figcaption aria-live="polite">A strip of cool light follows the shoulder of the blue coupe from the front wheel to the rear intake.</figcaption>
+</figure>
+  </div>
+</section>
+<section class="gallery" id="unreal">
+  <p class="kicker">Unreal Engine &nbsp; / &nbsp; Four studies</p>
+  <p class="caption">I modeled the wheel, watch and room in Blender, then scripted eight levels and 21 camera sequences in Unreal.</p>
+  <nav class="map" aria-label="Unreal Engine studies"><a href="#wheel">01 &nbsp; Wheel</a><a href="#lighting">02 &nbsp; Lighting</a><a href="#tide">03 &nbsp; Tide 02</a><a href="#sunroom">04 &nbsp; Sunroom</a></nav>
+  <div id="wheel" class="study">
+    <div class="row-title"><h2>01 &nbsp; The split-spoke wheel</h2><span class="credit">Modeling · Materials</span></div>
+    <div class="film-pair">
+  <figure class="short-film">
+    <video controls playsinline preload="none" width="1920" height="1080" poster="automotive/frames/dolly.jpg" aria-label="A slow push from the whole wheel to the hub, silent">
+      <source src="automotive/frames/dolly.mp4" type="video/mp4">
+    </video>
+    <figcaption>The camera moves from the full wheel toward the hub. &nbsp; · &nbsp; 12 s</figcaption>
+  </figure>
+  <figure data-gallery aria-label="brake detail">
+  <a class="expand" href="automotive/frames/brake.jpg" aria-label="Enlarge brake detail"><img class="still" loading="lazy" src="automotive/frames/brake.jpg" width="1920" height="1080" alt="A red caliper framed by the split spokes, with the drilled disc just behind it."></a>
+  <figcaption aria-live="polite">A red caliper framed by the split spokes, with the drilled disc just behind it.</figcaption>
+</figure>
 </div>
-</main>
-
+    <div class="story compare" id="cad">
+      <div><h3>Inside the assembly</h3>
+        <p class="caption">I spaced the spokes to keep the brake visible. For a lighter version of the wheel, I simplified bevels and removed hidden inserts. The two meshes share the same outer dimensions.</p>
+        <p class="credit">329,524 → 97,652 triangles</p>
+        <p class="caption">I modeled a separate two-piece rotor in STEP. Assemble the rotor to see where the mounting holes meet, then separate the carrier and ring.</p>
+        <p class="credit">CAD viewer &nbsp; / &nbsp; 19,324 triangles</p>
+      </div>
+      <div class="viewer" id="rotor" data-rotor-view><img src="automotive/exploded.svg" width="1320" height="720" alt="Exploded drawing of the rotor carrier and perforated friction ring."></div>
+    </div>
+  </div>
+</section>
+<section class="gallery" id="lighting">
+  <p class="kicker">02 &nbsp; / &nbsp; Lighting study</p>
+  <div class="lead"><h2>Reading the rim</h2><p class="caption">I kept the 85 mm camera fixed. Switch between the six setups to follow the reflection across a spoke and the shadow beneath the tire.</p></div>
+  <figure data-gallery aria-label="wheel lighting">
+  <a class="expand" href="automotive/frames/evening.jpg" aria-label="Enlarge wheel lighting"><img class="still" loading="lazy" src="automotive/frames/evening.jpg" width="1920" height="1080" alt="A thin amber edge outlines the tire. Blue fill separates the spokes from the brake disc."></a>
+  <div class="rail long" style="--count:6">
+    <a href="automotive/frames/evening.jpg" aria-current="true" data-frame="A thin amber edge outlines the tire. Blue fill separates the spokes from the brake disc."><img loading="lazy" src="automotive/frames/evening-sm.jpg" width="384" height="216" alt="">Evening</a>
+    <a href="automotive/frames/original.jpg" aria-current="false" data-frame="The broad studio key brings out the brushed edges and the tread on the upper right."><img loading="lazy" src="automotive/frames/original-sm.jpg" width="384" height="216" alt="">Studio</a>
+    <a href="automotive/frames/overcast.jpg" aria-current="false" data-frame="Diffuse light softens the contact shadow and reveals the shape of the sidewall."><img loading="lazy" src="automotive/frames/overcast-sm.jpg" width="384" height="216" alt="">Overcast</a>
+    <a href="automotive/frames/dusk.jpg" aria-current="false" data-frame="Warm light grazes the tread and leaves the hub in shadow."><img loading="lazy" src="automotive/frames/dusk-sm.jpg" width="384" height="216" alt="">Dusk</a>
+    <a href="automotive/frames/caliper.jpg" aria-current="false" data-frame="A narrow light through the spokes draws attention to the red caliper."><img loading="lazy" src="automotive/frames/caliper-sm.jpg" width="384" height="216" alt="">Brake fill</a>
+    <a href="automotive/frames/daylight.jpg" aria-current="false" data-frame="Thin highlights trace the spoke edges while the tread and sidewall fall into shadow."><img loading="lazy" src="automotive/frames/daylight-sm.jpg" width="384" height="216" alt="">Low key</a>
+  </div>
+  <figcaption aria-live="polite">A thin amber edge outlines the tire. Blue fill separates the spokes from the brake disc.</figcaption>
+</figure>
+</section>
+<div id="viz">
+<section class="gallery" id="tide">
+  <p class="kicker">03 &nbsp; / &nbsp; Product visualization</p>
+  <div class="lead"><h2>Tide 02</h2><p class="caption">I paired a brushed 40 mm case with a polished bezel. The narrow band of reflected light around the crystal keeps the hands legible against the dark dial.</p></div>
+  <div class="film-pair">
+  <figure data-gallery aria-label="Tide 02 wristwatch">
+  <a class="expand" href="automotive/frames/tide.jpg" aria-label="Enlarge Tide 02 wristwatch"><img class="still" loading="lazy" src="automotive/frames/tide.jpg" width="1920" height="1080" alt="Alternating cool and warm reflections separate the links of the steel bracelet."></a>
+  <div class="rail two" style="--count:2">
+    <a href="automotive/frames/tide.jpg" aria-current="true" data-frame="Alternating cool and warm reflections separate the links of the steel bracelet."><img loading="lazy" src="automotive/frames/tide-sm.jpg" width="384" height="216" alt="">Case &amp; bracelet</a>
+    <a href="automotive/frames/dial.jpg" aria-current="false" data-frame="A top view of the teal dial shows the red seconds hand and the raised hour markers."><img loading="lazy" src="automotive/frames/dial-sm.jpg" width="384" height="216" alt="">Dial detail</a>
+  </div>
+  <figcaption aria-live="polite">Alternating cool and warm reflections separate the links of the steel bracelet.</figcaption>
+</figure>
+  <figure class="short-film">
+    <video controls playsinline preload="none" width="1920" height="1080" poster="automotive/frames/orbit.jpg" aria-label="An arc around the watch follows reflections across the crystal, silent">
+      <source src="automotive/frames/orbit.mp4" type="video/mp4">
+    </video>
+    <figcaption>The camera follows a reflection across the crystal. &nbsp; · &nbsp; 8 s</figcaption>
+  </figure>
+</div>
+</section>
+<section class="gallery" id="sunroom">
+  <p class="kicker">04 &nbsp; / &nbsp; Architectural visualization</p>
+  <div class="lead"><h2>Sunroom</h2><p class="caption">I arranged this 42 m² lounge around a west-facing window. The circle in the print repeats in the pendants, table and reading lamp.</p></div>
+  <div class="film-pair">
+  <figure data-gallery aria-label="Sunroom interior">
+  <a class="expand" href="automotive/frames/angle.jpg" aria-label="Enlarge Sunroom interior"><img class="still" loading="lazy" src="automotive/frames/angle.jpg" width="1920" height="1080" alt="Light from the west picks out the linen cushions, green sofa and round coffee table."></a>
+  <div class="rail room" style="--count:4">
+    <a href="automotive/frames/angle.jpg" aria-current="true" data-frame="Light from the west picks out the linen cushions, green sofa and round coffee table."><img loading="lazy" src="automotive/frames/angle-sm.jpg" width="384" height="216" alt="">Seating area</a>
+    <a href="automotive/frames/west.jpg" aria-current="false" data-frame="A diffusing screen softens the west window while sunlight reaches across the coffee table."><img loading="lazy" src="automotive/frames/west-sm.jpg" width="384" height="216" alt="">Window</a>
+    <a href="automotive/frames/detail.jpg" aria-current="false" data-frame="A spherical lamp casts a narrow shadow across the timber slats."><img loading="lazy" src="automotive/frames/detail-sm.jpg" width="384" height="216" alt="">Lamp detail</a>
+    <a href="automotive/frames/sunroom-plan.svg" aria-current="false" data-frame="The 6 × 7 m room has a 4.6 m opening on the west wall and an entrance to the south."><img loading="lazy" src="automotive/frames/sunroom-plan.svg" width="384" height="216" alt="">Floor plan</a>
+  </div>
+  <figcaption aria-live="polite">Light from the west picks out the linen cushions, green sofa and round coffee table.</figcaption>
+</figure>
+  <figure class="short-film">
+    <video controls playsinline preload="none" width="1920" height="1080" poster="automotive/frames/walkthrough.jpg" aria-label="A walk from the entrance toward the seating area, silent">
+      <source src="automotive/frames/walkthrough.mp4" type="video/mp4">
+    </video>
+    <figcaption>The camera moves from the entrance toward the seating area. &nbsp; · &nbsp; 20 s</figcaption>
+  </figure>
+</div>
+</section>
+</div>
+<section class="gallery" id="arc">
+  <p class="kicker">C++17 &nbsp; / &nbsp; WebGL 2</p>
+  <div class="lead"><h2>Arc &amp; Pace</h2><p class="caption">I built a wheel and pocket timer from parametric profiles in Python and wrote a multithreaded software rasterizer to render this film. Each interactive model uses nine draw calls.</p></div>
+  <video controls playsinline preload="none" width="1920" height="1080" poster="arc-pace/bronze-detail-web.jpg" aria-label="Silent reel of a silver and bronze wheel followed by a pocket timer"><source src="arc-pace/reel.mp4" type="video/mp4"></video>
+  <div class="strip"><span>C++ rasterizer &nbsp; · &nbsp; 24 seconds</span><div class="actions"><a href="arc-pace/index.html#wheel">Rotate the wheel ↗</a><a href="arc-pace/index.html#timer">Inspect the timer ↗</a></div></div>
+</section>
+<section class="gallery" id="more">
+  <div class="row-title"><h2>More work</h2><a href="automotive/files.html">Technical notes &amp; source files ↗</a></div>
+  <div class="list">
+    <a id="humans" href="avatars.html">Digital humans</a><a id="rendering" href="demos/raytracer/index.html">Interactive ray tracer</a>
+    <a id="realtime" href="assets/video/maze-full.mp4">OpenGL maze film</a><a href="index.html#quest-room">Quest Pro environment</a>
+    <a id="coursework" href="graphics-archive.html">Graphics archive</a><a href="index.html#research">Research and publications</a>
+  </div>
+</section>
+</div></main>
+<dialog id="enlarge" aria-label="Expanded image"><img alt=""><div><p aria-live="polite"></p><button type="button" data-step="-1" aria-label="Previous view">←</button><button type="button" data-step="1" aria-label="Next view">→</button><button type="button" data-close>Close</button></div></dialog>
 <footer class="footer">
   <div class="wrap footer-inner">
     <p><a href="mailto:kamel026@umn.edu">kamel026@umn.edu</a></p>

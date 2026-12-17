@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <!-- ============ EDIT: page title and description ============ -->
-<title>Maryam Kameli</title>
-<meta name="description" content="Maryam Kameli is a PhD candidate in Computer Science at the University of Minnesota. She studies how rendering choices in VR change perception, from sketch-like transitions for VR travel (IEEE TVCG 2026) to 3D Gaussian Splatting avatars.">
+<title>Maryam Kameli · Visualization and computer graphics</title>
+<meta name="description" content="Maryam Kameli’s Unreal Engine automotive and product visualizations, C++ rendering projects and research on perception in VR at the University of Minnesota.">
 <meta name="author" content="Maryam Kameli">
 
 <!-- Apply a saved light/dark choice before the page paints, so there is no flash. -->
@@ -20,15 +20,15 @@
 <meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1116" media="(prefers-color-scheme: dark)">
 
-<!-- Social preview: a frame from the NPR comparison video -->
+<!-- Social preview from the Unreal studio -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Maryam Kameli">
-<meta property="og:description" content="PhD candidate at the University of Minnesota. Rendering and perception in VR: sketch-like transitions for VR travel and 3D Gaussian Splatting avatars.">
+<meta property="og:title" content="Maryam Kameli · Visualization and computer graphics">
+<meta property="og:description" content="Explore automotive and product studies in Unreal Engine, rendering software in C++ and research on perception in virtual reality.">
 <meta property="og:url" content="https://maryamkameli.github.io/">
-<meta property="og:image" content="https://maryamkameli.github.io/assets/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A virtual museum room split down the middle: full color on the left, the same view as a black-and-white line drawing on the right.">
+<meta property="og:image" content="https://maryamkameli.github.io/automotive/frames/front.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="A carmine coupe under warm and cool studio lights in Unreal Engine.">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://maryamkameli.github.io/">
@@ -67,6 +67,21 @@
 .section:has(.archive) {padding-block:28px}
 .archive summary{color:var(--accent);cursor:pointer;padding:12px 0;font-weight:500}
 .archive[open] summary{margin-bottom:20px}
+#graphics {padding-top:0}
+.study-strip {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(14px,2vw,24px);margin-top:32px
+}
+.study-strip a {color:var(--ink);font-size:.91rem;font-weight:500}
+.study-strip a:hover {color:var(--accent)}
+.study-strip .work-media {margin-bottom:9px}
+.study-strip small {
+  color:var(--muted);font-variant-numeric:tabular-nums;
+  margin-right:.55em;font-size:.78rem
+}
+@media(max-width:740px) {
+  .study-strip {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}
+}
 </style>
 </head>
 
@@ -79,7 +94,7 @@
     <a class="nav-name" href="#top">Maryam Kameli</a>
 
     <nav class="nav-links" id="navLinks" aria-label="Sections">
-      <a href="projects.html?v=20261216gallery">Portfolio</a>
+      <a href="projects.html?v=20261217studio">Portfolio</a>
       <a href="#research">Research</a>
       <a href="#publications">Publications</a>
       <a href="#engineering">Engineering</a>
@@ -138,8 +153,8 @@
 
       <!-- EDIT: this is your bio. Keep it short: what you work on, then what you have done. -->
       <div class="prose" id="about">
-        <p class="lead">I work in real-time visualization and computer graphics. My <a href="projects.html?v=20261216gallery">automotive portfolio</a> includes my C++ rendering studies, interactive 3D models and Unreal Engine scenes.</p>
-        <p>At Minnesota, I study how rendering choices affect spatial awareness and comfort in virtual reality. My research also explores how people respond to digital doubles.</p>
+        <p class="lead">I build scenes in Unreal Engine and write <a href="projects.html#arc">rendering software in C++</a>. In my <a href="projects.html?v=20261217studio#reel">automotive demo</a>, you can watch light move across a coupe and compare three paint finishes.</p>
+        <p>At Minnesota, I study how rendering affects spatial awareness and comfort in virtual reality. My projects include a <a href="#quest-room">room for Meta Quest Pro</a> and research on how people respond to digital doubles.</p>
         <p class="status">I graduate in December 2027 and I'm looking for internships, co-ops, and student researcher roles for 2027.</p>
       </div>
     </div>
@@ -151,16 +166,34 @@
 =================================================================== -->
 <section class="section" id="graphics" aria-labelledby="graphics-h">
   <div class="wrap">
-    <h2 class="h-section" id="graphics-h">Automotive visualization</h2>
+    <h2 class="h-section" id="graphics-h">Unreal Engine portfolio</h2>
     <article class="work-card work-lead" style="margin-top:24px">
-      <a class="work-media" style="aspect-ratio:16/9" href="projects.html#reel"><img src="arc-pace/bronze-web.jpg" width="1600" height="900" alt="Bronze wheel and red brake caliper. Watch the Arc and Pace reel."></a>
+      <div class="work-media" style="aspect-ratio:16/9"><video controls loop playsinline preload="none" poster="automotive/frames/front.jpg" width="1920" height="1080" aria-label="Silent Unreal Engine turntable of a red sports car"><source src="automotive/frames/turntable.mp4" type="video/mp4"></video></div>
       <div>
-        <p class="eyebrow">C++ &middot; WebGL 2 &middot; 24 s</p>
-        <h3><a href="arc-pace/">Arc &amp; Pace</a></h3>
-        <p>I designed a split-spoke wheel and a pocket timer. In the 3D studies you can move the light across the spokes, compare finishes and inspect the dial through the glass.</p>
-        <p class="proj-links" style="margin-top:14px"><a href="projects.html#reel">Watch the reel</a><a href="arc-pace/#wheel">Explore in 3D</a><a href="projects.html#wheel">Unreal &amp; CAD</a></p>
+        <p class="eyebrow">Unreal Engine 5.5.4 &middot; 24 seconds</p>
+        <h3><a href="projects.html">A coupe in three finishes</a></h3>
+        <p>I built the studio, lighting and clear-coat paint for Epic’s SportsCar model. Watch the reflection travel from the hood to the rear wing as the coupe turns.</p>
+        <p class="proj-links" style="margin-top:14px"><a href="projects.html#finishes">Compare finishes</a><a href="projects.html#cad">Inspect the rotor</a><a href="projects.html#arc">Arc &amp; Pace</a></p>
       </div>
     </article>
+    <nav class="study-strip" aria-label="Four Unreal Engine studies">
+      <a href="projects.html#wheel">
+        <span class="work-media"><img loading="lazy" src="automotive/frames/brake.jpg" width="1920" height="1080" alt=""></span>
+        <small>01</small>Wheel detail
+      </a>
+      <a href="projects.html#lighting">
+        <span class="work-media"><img loading="lazy" src="automotive/frames/evening-sm.jpg" width="384" height="216" alt=""></span>
+        <small>02</small>Lighting study
+      </a>
+      <a href="projects.html#tide">
+        <span class="work-media"><img loading="lazy" src="automotive/frames/tide-sm.jpg" width="384" height="216" alt=""></span>
+        <small>03</small>Tide 02 watch
+      </a>
+      <a href="projects.html#sunroom">
+        <span class="work-media"><img loading="lazy" src="automotive/frames/angle-sm.jpg" width="384" height="216" alt=""></span>
+        <small>04</small>Sunroom
+      </a>
+    </nav>
   </div>
 </section>
 
@@ -171,6 +204,7 @@
 <section class="section alt" id="research" aria-labelledby="research-h">
   <div class="wrap">
     <h2 class="h-section" id="research-h">Research</h2>
+    <p class="proj-links" style="margin:0 0 14px"><a href="#quest-room">Quest Pro environment</a><a href="avatars.html">Digital humans</a><a href="#npr">VR locomotion</a></p>
     <details class="archive"><summary>View research projects</summary>
 
     <!-- ---------- featured: NPR locomotion ---------- -->
@@ -290,7 +324,7 @@
 
       <article class="row">
         <div class="row-title">
-          <h4>VR environment for a neuroscience study</h4>
+          <h4 id="quest-room">VR environment for a neuroscience study</h4>
           <p class="row-meta">2026 &ndash; present &middot; with Jean-Paul Noel's lab, University of Minnesota</p>
         </div>
         <div class="row-body">
@@ -557,7 +591,7 @@
             <img src="assets/projects/rt-implicit.jpg" width="800" height="450" loading="lazy" decoding="async" alt="A gold Mandelbulb fractal between a glass torus and a white blob on a reflective floor.">
             <img src="assets/projects/rt-ibl.jpg" width="800" height="450" loading="lazy" decoding="async" alt="A gold dragon beside mirror, glass and red spheres, lit only by an HDR sky.">
           </div>
-          <p class="row-links"><a href="projects.html?v=20261216gallery#rendering">Portfolio</a><a href="demos/raytracer/">Live GPU version</a><a href="https://github.com/maryamkameli/FullRayTracer">Code</a></p>
+          <p class="row-links"><a href="projects.html?v=20261217studio#rendering">Portfolio</a><a href="demos/raytracer/index.html">Live GPU version</a><a href="https://github.com/maryamkameli/FullRayTracer">Code</a></p>
         </div>
       </article>
 
@@ -580,7 +614,7 @@
             </div>
             <figcaption>The game playing itself through two levels.</figcaption>
           </figure>
-          <p class="row-links"><a href="projects.html?v=20261216gallery#realtime">Project</a><a href="https://github.com/maryamkameli/MazeGame">Code</a></p>
+          <p class="row-links"><a href="projects.html?v=20261217studio#realtime">Project</a><a href="https://github.com/maryamkameli/MazeGame">Code</a></p>
         </div>
       </article>
 
@@ -644,7 +678,7 @@
 
       <li class="news-item">
         <div class="news-date">Dec 2026</div>
-        <div class="news-body">My <a href="projects.html?v=20261216gallery">visualization portfolio</a> now includes the Unreal wheel levels and a two-part STEP brake rotor.</div>
+        <div class="news-body">My <a href="projects.html?v=20261217studio">visualization portfolio</a> now includes a 360° car turntable, a wheel lighting study and a two-part STEP brake rotor.</div>
       </li>
 
       <li class="news-item">
@@ -860,7 +894,7 @@
       <a href="https://github.com/maryamkameli">GitHub</a>
     </p>
     <!-- EDIT: bump this when you update the site -->
-    <p class="footer-note">Last updated November 2026</p>
+    <p class="footer-note">Last updated December 2026</p>
   </div>
 </footer>
 

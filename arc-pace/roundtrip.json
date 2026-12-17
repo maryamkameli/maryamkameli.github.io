@@ -1,0 +1,18 @@
+{
+  "wheel": {
+    "triangles": 83088,
+    "max_corner_error_mm": 2.989611172808121e-05,
+    "raw_primitives": 83088,
+    "material_primitives": 9,
+    "raw_bytes": 42042856,
+    "packed_bytes": 4161568
+  },
+  "timer": {
+    "triangles": 19092,
+    "max_corner_error_mm": 2.537432065990939e-06,
+    "raw_primitives": 19092,
+    "material_primitives": 9,
+    "raw_bytes": 9681084,
+    "packed_bytes": 1342284
+  }
+}

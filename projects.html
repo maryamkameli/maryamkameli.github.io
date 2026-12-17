@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Automotive visualization &middot; Maryam Kameli</title>
-<meta name="description" content="Maryam Kameli’s automotive visualization portfolio. Explore a split-spoke wheel in Unreal Engine, a two-part STEP brake rotor and a vehicle studio setup.">
+<meta name="description" content="Maryam Kameli’s automotive visualization portfolio. Watch Arc and Pace, explore both models in 3D, and see how I set up a wheel and a vehicle studio in Unreal Engine.">
 <meta name="author" content="Maryam Kameli">
 
 <script>
@@ -20,7 +20,8 @@
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Automotive visualization by Maryam Kameli">
-<meta property="og:description" content="A split-spoke wheel in Unreal Engine and a two-part STEP rotor.">
+<meta property="og:description" content="Arc and Pace, a 24-second film and two interactive 3D studies.">
+<meta property="og:image" content="https://maryamkameli.github.io/arc-pace/bronze-web.jpg">
 <meta property="og:url" content="https://maryamkameli.github.io/projects.html">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -50,6 +51,32 @@
   .duo .eyebrow {margin:0}
   .more p {margin:10px 0;font-size:.95rem}
   @media(max-width:1000px){.duo{grid-template-columns:1fr;gap:28px}.assembly button{position:static;margin:10px 0 0}.assembly figcaption{margin:6px 0}}
+  #reel,#studio,#cad {scroll-margin-top:90px}
+  #reel {margin:0}
+  #reel video,.plan {display:block;width:100%;height:auto;border-radius:12px;background:#0b121a}
+  #reel figcaption,.lightlabels {display:flex;gap:8px 18px;justify-content:space-between;flex-wrap:wrap;font-size:.86rem;color:var(--ink-2);margin:12px 0}
+  .study-pair {margin:36px 0 12px}
+  .study-pair img {display:block;margin:0 0 18px}
+  #wheel h2 {margin-bottom:22px}
+  #cad {padding-bottom:38px}
+  #studio article {min-width:0}
+  #studio h2 {margin-bottom:18px}
+  .plan {background:#101922}
+  .view-ray {color:#a4b5c5}
+  .selected {color:#ffac77}
+  .choices:not([hidden]) {display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .choices button {cursor:pointer;font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:25px;padding:8px 17px}
+  .choices button[aria-pressed="true"] {color:var(--paper);background:var(--ink)}
+  .lightpair {position:relative;--cut:50%;overflow:hidden;border-radius:10px;background:#131821}
+  .lightpair img {display:block}
+  .cool,.lightpair input {position:absolute;inset:0}
+  .cool {clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+  .lightpair:after,.lightpair span {content:"";position:absolute;left:var(--cut);background:white;pointer-events:none}
+  .lightpair:after {inset-block:0;width:2px}
+  .lightpair span {top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;width:36px;height:36px;color:#17191b;z-index:1}
+  .lightpair input {width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+  .lightpair:focus-within {outline:3px solid var(--accent);outline-offset:4px}
+  @media(min-width:740px) and (max-width:1000px){.study-pair,#studio{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 
@@ -61,9 +88,10 @@
     <a class="nav-name" href="./">Maryam Kameli</a>
 
     <nav class="nav-links" id="navLinks" aria-label="Site">
-      <a href="#unreal">Automotive</a>
-      <a href="#wheel">Unreal project</a>
-      <a href="#viz">Product &amp; interiors</a>
+      <a href="#reel">Reel</a>
+      <a href="#wheel">Unreal &amp; CAD</a>
+      <a href="#studio">Studio</a>
+      <a href="#viz">Studies</a>
       <a href="#more">More work</a>
       <a href="assets/cv.pdf?v=20261216auto">CV</a>
     </nav>
@@ -84,15 +112,33 @@
 <div class="wrap">
 
   <section class="automotive" id="unreal">
-    <p class="eyebrow">Automotive visualization &nbsp; / &nbsp; Independent project</p>
-    <h1>Split-spoke wheel &amp; brake assembly</h1>
+    <p class="eyebrow">Automotive &amp; product visualization</p>
+    <h1>Arc &amp; Pace</h1>
+    <figure id="reel">
+      <video controls playsinline preload="none" width="1920" height="1080" poster="arc-pace/bronze-web.jpg" aria-label="Arc and Pace, a silent film of a wheel and a pocket timer">
+        <source src="arc-pace/reel.mp4" type="video/mp4">
+        <a href="arc-pace/reel.mp4">Watch the film</a>
+      </video>
+      <figcaption><span>24 s &nbsp; / &nbsp; Silent film &nbsp; · &nbsp; C++ rasterizer</span><a href="arc-pace/">Full project &amp; process ↗</a></figcaption>
+    </figure>
+    <div class="duo study-pair">
+      <article><a href="arc-pace/#wheel"><img src="arc-pace/hub-web.jpg" width="1600" height="900" alt="Low view of the split spokes and hub"></a>
+        <h2>Arc</h2><p>I wanted to see how much of the caliper I could reveal between each pair of spokes. Turn the wheel and follow the red through the gaps.</p>
+        <p class="proj-links"><a href="arc-pace/#wheel">Rotate the wheel</a><a href="arc-pace/#finish">Compare finishes</a></p></article>
+      <article><a href="arc-pace/#timer"><img src="arc-pace/pace-web.jpg" width="1600" height="900" alt="Teal pocket timer with an orange sweep hand"></a>
+        <h2>Pace</h2><p>The timer carries the same three-bar mark as the wheel. Move the light over the curved glass to see how the reflection crosses the dial.</p>
+        <p class="proj-links"><a href="arc-pace/#timer">Rotate the timer</a><a href="arc-pace/#pace">See the details</a></p></article>
+    </div>
+  </section>
+  <section class="proj-section" id="wheel">
+    <h2>Wheel &amp; brake assembly</h2>
     <figure class="assembly">
       <img id="rotor" src="automotive/exploded.svg" alt="Exploded drawing of a brake rotor showing the carrier and perforated friction ring." width="1320" height="720">
       <button id="parts" type="button" aria-controls="rotor" hidden>Assemble rotor</button>
       <figcaption>CAD drawing &nbsp; / &nbsp; The mounting holes line up across the carrier and friction ring.</figcaption>
     </figure>
   </section>
-  <section class="duo proj-section" id="wheel" aria-label="Wheel project and CAD work">
+  <section class="duo" id="cad" aria-label="Wheel project and CAD work">
     <article>
       <p class="eyebrow">01 &nbsp; / &nbsp; Unreal Engine 5.5.4</p>
       <h2>Framing the red caliper</h2>
@@ -108,18 +154,34 @@
       <p class="proj-links"><a href="automotive/cad/Rotor.step" download>STEP assembly</a><a href="automotive/cad/Rotor.glb" download>Optimized GLB</a></p>
     </article>
   </section>
-  <section class="duo proj-section" id="studio" aria-label="Vehicle studio development">
+  <section class="duo proj-section" id="studio" aria-label="Studio studies">
     <article>
-      <p class="eyebrow">03 &nbsp; / &nbsp; Vehicle studio · In development</p>
-      <h2>Paint and camera setup</h2>
-      <p>My Unreal Python setup uses Epic’s template sports car. It defines a Substrate clear coat with a flake mask, three paint options in Variant Manager, and a turntable sequence for Movie Render Queue. The scene is awaiting an editor render.</p>
-      <p class="proj-links"><a href="https://github.com/maryamkameli/maryamkameli.github.io/tree/main/automotive">Project files on GitHub</a></p>
+      <p class="eyebrow">03 &nbsp; / &nbsp; Unreal Engine · Camera plan</p>
+      <h2>Three angles on the car</h2>
+      <svg class="plan" viewBox="0 0 520 400" role="img" aria-label="Overhead diagram showing the front, side and rear camera positions around the car">
+        <defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 26V0H26" stroke="#91a7bc" stroke-opacity=".17" fill="none"/></pattern></defs>
+        <rect width="520" height="400" fill="url(#grid)"/>
+        <g class="view-ray selected"><path d="M443.15 240.96 L208 90 L312 90 Z" fill="currentColor" opacity=".12"/><path d="M443.15 240.96 L260 90" stroke="currentColor" stroke-width="1.8" stroke-dasharray="6 5"/><circle cx="443.15" cy="240.96" r="7" fill="currentColor"/><text x="443.15" y="269.96000000000004" text-anchor="middle" fill="currentColor" font-size="18">Front · 55 mm</text></g>
+<g class="view-ray"><path d="M260 340.86 L208 90 L312 90 Z" fill="currentColor" opacity=".12"/><path d="M260 340.86 L260 90" stroke="currentColor" stroke-width="1.8" stroke-dasharray="6 5"/><circle cx="260" cy="340.86" r="7" fill="currentColor"/><text x="260" y="369.86" text-anchor="middle" fill="currentColor" font-size="18">Side · 68 mm</text></g>
+<g class="view-ray"><path d="M79.07 235.41 L208 90 L312 90 Z" fill="currentColor" opacity=".12"/><path d="M79.07 235.41 L260 90" stroke="currentColor" stroke-width="1.8" stroke-dasharray="6 5"/><circle cx="79.07" cy="235.41" r="7" fill="currentColor"/><text x="79.07" y="264.40999999999997" text-anchor="middle" fill="currentColor" font-size="18">Rear · 56 mm</text></g>
+        <g stroke="#c3d2df" stroke-width="1.5" fill="#253849"><rect x="207" y="67" width="106" height="46" rx="12"/><path d="M224 72 L276 72 Q300 90 276 108 H224 Q213 90 224 72Z" fill="#0c1722"/><rect x="235" y="73" width="34" height="34" rx="5"/><path d="M305 73V82M305 98V107" stroke-width="4"/></g>
+      </svg>
+      <div class="choices" role="group" aria-label="Highlight a camera" hidden><button data-view="0" aria-pressed="true" type="button" data-caption="Front · 55 mm lens · 172 cm above the floor">Front</button><button data-view="1" aria-pressed="false" type="button" data-caption="Side · 68 mm lens · 104 cm above the floor">Side</button><button data-view="2" aria-pressed="false" type="button" data-caption="Rear · 56 mm lens · 201 cm above the floor">Rear</button></div>
+      <p class="readout" aria-live="polite">Front · 55 mm lens · 172 cm above the floor</p>
+      <p>I set the side camera close to the door line and raised the rear camera to see more of the roof. The diagram uses the positions from my Unreal Python setup for Epic’s template sports car.</p>
     </article>
     <article>
-      <p class="eyebrow">04 &nbsp; / &nbsp; Art direction</p>
-      <h2>Revising the light</h2>
-      <p>The brief called for more separation around the tire and a clearer view of the brake. I scripted a narrow light behind the tire and a small fill aimed through the spokes. For the alternate moods, I paired a warm edge with cool evening fill, then replaced both with a broad daylight source and bounce.</p>
-      <p class="proj-links"><a href="https://github.com/maryamkameli/maryamkameli.github.io/blob/main/automotive/Scripts/stage_plan.py">Lighting and camera settings</a></p>
+      <p class="eyebrow">04 &nbsp; / &nbsp; Arc · C++ renders</p>
+      <h2>One wheel, two lights</h2>
+      <div class="lightpair" id="lighting">
+        <img src="arc-pace/amber-web.jpg" width="1600" height="900" alt="Amber key light with a blue edge on the tire" loading="lazy">
+        <img class="cool" src="arc-pace/arc-web.jpg" width="1600" height="900" alt="Neutral studio light on the silver spokes" loading="lazy">
+        <span aria-hidden="true">↔</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Percentage of neutral light visible">
+      </div>
+      <div class="lightlabels"><span>Neutral</span><span>Amber</span></div>
+      <p>I kept the camera and wheel fixed, then brought the key light closer to the lens and warmed it. Drag the divider to see the reflection move along the spokes.</p>
+      <p class="proj-links"><a href="arc-pace/#wheel">Move the light in 3D</a></p>
     </article>
   </section>
   <section class="proj-section duo" id="viz" aria-label="Product and interior work">
@@ -142,10 +204,25 @@
     <p id="humans"><a href="avatars.html">Digital humans</a> · A MetaHuman from an iPhone scan and a captured Gaussian avatar.</p>
     <p id="rendering"><a href="demos/raytracer/">Ray tracer</a> · Lens simulation, depth of field and material response.</p>
     <p id="realtime"><a href="assets/video/maze-full.mp4">OpenGL maze</a> · Moving lights and normal-mapped interiors.</p>
-    <p><a href="https://github.com/maryamkameli/arc-pace">Arc and Pace</a> · Earlier modeling and rasterization work in C++.</p>
+    <p><a href="https://github.com/maryamkameli/arc-pace">Arc and Pace on GitHub</a> · Models, texture maps and rendering code.</p>
     <p><a href="./#research">Research and publications</a> · Perception and locomotion in virtual reality.</p>
   </section>
   <script>
+    const controls=document.querySelector('.choices');
+    controls.hidden=false;
+    const views=controls.querySelectorAll('button');
+    const rays=document.querySelectorAll('.view-ray');
+    views.forEach((button,index)=>button.addEventListener('click',()=>{
+      views.forEach((view,i)=>{
+        view.setAttribute('aria-pressed',String(i===index));
+        rays[i].classList.toggle('selected',i===index);
+      });
+      document.querySelector('.readout').textContent=button.dataset.caption;
+    }));
+    const comparison=document.querySelector('.lightpair');
+    comparison.querySelector('input').addEventListener('input',event=>{
+      comparison.style.setProperty('--cut',event.target.value+'%');
+    });
     const partsButton=document.getElementById('parts'), drawing=document.getElementById('rotor');
     partsButton.hidden=false;
     let separated=true;

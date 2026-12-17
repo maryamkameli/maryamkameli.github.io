@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automotive &amp; product visualization — Maryam Kameli</title>
+<meta name="description" content="Arc, a split-spoke wheel, and Pace, a pocket timer. Two studies of surface finish, lighting and interactive 3D.">
+<meta property="og:image" content="https://maryamkameli.github.io/arc-pace/bronze-web.jpg">
+<link rel="canonical" href="https://maryamkameli.github.io/arc-pace/">
+<style>html{scroll-padding-top:20px}nav{flex-wrap:wrap}video{background:#101112}button,select,input{min-height:36px}</style>
+<link rel="stylesheet" href="studio.css">
+<script src="viewer.js" defer></script>
+</head>
+<body>
+<header id="top"><a href="../index.html" class="name">Maryam Kameli</a><nav><a href="#reel">Reel</a><a href="#arc">Arc</a><a href="#pace">Pace</a><a href="#surfaces">Materials</a><a href="#files">Process</a></nav></header>
+<main>
+<div class="headline"><h1>Automotive &amp; product visualization</h1><a href="#reel">Watch reel · 24 s ↓</a></div>
+<a class="hero" href="bronze.jpg" aria-label="Open the bronze wheel at full resolution"><img width="1600" height="900" fetchpriority="high" src="bronze-web.jpg" alt="Bronze split spokes frame a red caliper in a dark blue studio"></a>
+<div class="reel" id="reel">
+<div class="reelhead"><h2>Arc &amp; Pace</h2><a href="reel.mp4" download>1080p MP4 ↓</a></div>
+<video preload="none" playsinline controls poster="bronze-detail-web.jpg" aria-label="Silent reel showing silver and bronze wheel finishes, followed by the stopwatch crown, running hands and dial"><source src="reel.mp4" type="video/mp4"></video>
+<div class="line"><span>00:00 &nbsp; Arc &nbsp; / &nbsp; 00:14 &nbsp; Pace</span><span>24 fps · Silent</span></div>
+</div>
+<section id="arc">
+<div class="intro"><div><div class="label">01 / Automotive</div><h2>Arc</h2></div>
+<div><h3>Five pairs of spokes in silver and bronze</h3>
+<p>I wanted the red caliper to show through the wheel without competing with the finish. I kept the inner faces dark and used a narrow reflection to trace each spoke from the hub to the rim.</p>
+<p class="meta">C++ rasterizer · WebGL 2</p></div></div>
+<figure><a href="hub.jpg" aria-label="Open 4K image — Low view across the hub and split spokes"><img loading="lazy" width="1600" height="900" src="hub-web.jpg" alt="Low view across the hub and split spokes"></a><figcaption>A low viewpoint reveals the rise from the recessed hub to the rim.<a href="hub.jpg">4K ↗</a></figcaption></figure>
+<div class="pair"><figure><a href="caliper.jpg" aria-label="Open 4K image — Clearcoat red caliper behind the machined wheel"><img loading="lazy" width="1600" height="900" src="caliper-web.jpg" alt="Clearcoat red caliper behind the machined wheel"></a><figcaption>Red paint through the opening between spokes.<a href="caliper.jpg">4K ↗</a></figcaption></figure><figure><a href="shoulder.jpg" aria-label="Open 4K image — Embossed lettering, sidewall and tread"><img loading="lazy" width="1600" height="900" src="shoulder-web.jpg" alt="Embossed lettering, sidewall and tread"></a><figcaption>A grazing reflection picks out the molded lettering.<a href="shoulder.jpg">4K ↗</a></figcaption></figure></div>
+<h3>From profile to mesh</h3>
+<p class="measure">Revolved profiles form the tire and barrel. A loft through nine cross sections defines each spoke. Reducing the sampling around circular parts keeps the creases and split tips intact. The two wireframes show the same crop.</p>
+<div class="pair steps">
+<figure><img loading="lazy" src="assembly.jpg" alt="Front elevation of the assembled wheel in component colors"><figcaption>01 &nbsp; Assembly · 629 modeled pieces</figcaption></figure>
+<figure><img loading="lazy" src="clay.jpg" alt="Matte clay pass of the wheel"><figcaption>02 &nbsp; Clay · Check silhouette and spacing</figcaption></figure>
+<figure><img loading="lazy" src="dense.jpg" alt="Dense wireframe at a spoke junction"><figcaption>03 &nbsp; Dense tessellation · 211,024 triangles</figcaption></figure>
+<figure><img loading="lazy" src="reduced.jpg" alt="Reduced wireframe at the same junction"><figcaption>04 &nbsp; Interactive mesh · 83,088 triangles</figcaption></figure>
+</div>
+<p class="measure">The browser model uses 61% fewer triangles than the dense mesh. Neighboring faces share shading normals across shallow angles. Steeper changes keep a crisp edge. Material groups separate the cut faces, graphite, tire, brake and hardware.</p>
+<h3>A warmer key</h3>
+<p class="measure">A second pass moves the key toward the camera and warms it to amber. The blue rim stays on the tread. The lens, model and camera position are fixed.</p>
+<div class="pair"><figure><a href="arc.jpg" aria-label="Open 4K image — Neutral studio light on the wheel"><img loading="lazy" width="1600" height="900" src="arc-web.jpg" alt="Neutral studio light on the wheel"></a><figcaption>Studio<a href="arc.jpg">4K ↗</a></figcaption></figure><figure><a href="amber.jpg" aria-label="Open 4K image — Wheel under amber key and blue rim light"><img loading="lazy" width="1600" height="900" src="amber-web.jpg" alt="Wheel under amber key and blue rim light"></a><figcaption>Amber<a href="amber.jpg">4K ↗</a></figcaption></figure></div>
+
+<h3>Finish revision · Bronze</h3>
+<p class="measure">The silver spokes and brake disc were close in brightness. For the revision, the faces shift to bronze, the rotor darkens and a narrower strip of light traces each edge. Drag the divider to compare the finishes from the same camera.</p>
+<div class="compare" id="finish">
+<img loading="lazy" src="bronze-web.jpg" width="1600" height="900" alt="Revised bronze spokes in a darker studio">
+<img loading="lazy" src="arc-web.jpg" width="1600" height="900" alt="Original silver spokes" class="before">
+<span aria-hidden="true">↔</span><input type="range" min="0" max="100" value="50" aria-label="Percentage of the silver wheel visible">
+</div>
+<div class="line"><a href="arc.jpg">01 &nbsp; Silver ↗</a><a href="bronze.jpg">02 &nbsp; Bronze ↗</a></div>
+
+<div class="pair motion">
+    <figure><video controls playsinline loop preload="none" poster="arc-web.jpg" aria-label="Arc wheel camera study, silent"><source src="wheel.mp4" type="video/mp4"></video><figcaption>Camera study · 12 s · Rendered offline<a href="wheel.mp4">MP4 ↗</a></figcaption></figure>
+    <div class="viewer" id="wheel" data-model="wheel">
+      <div class="stage"><img loading="lazy" src="arc-web.jpg" alt="Arc wheel model preview" width="1600" height="900">
+      <button type="button" class="load">Explore in 3D</button>
+      <canvas hidden tabindex="0" aria-label="Arc wheel 3D view. Drag or use the arrow keys to rotate."></canvas></div>
+      <div class="tools" hidden><button type="button" class="spin">Orbit</button><select aria-label="Lighting"><option value="0">Studio</option><option value="1">Amber</option><option value="2">Clay</option><option value="3">Bronze</option></select><label>Zoom <input class="zoom" type="range" min=".72" max="2.5" step=".01" value="1"></label><label>Light angle <input class="angle" type="range" min="-180" max="180" value="0"></label><button class="reset" type="button">Reset</button></div>
+      <p class="fallback" hidden>3D needs WebGL 2 and a web server. The camera study is available beside this view.</p>
+      <div class="line">WebGL 2 · Drag or use arrow keys<a download href="wheel.glb">GLB ↓</a></div>
+    </div></div>
+<p class="measure">Choose Bronze in the 3D view to see the revised finish. Move the light while keeping the wheel still to follow the highlights across each pair of spokes.</p>
+</section>
+<section id="pace">
+<div class="intro"><div><div class="label">02 / Product</div><h2>Pace</h2></div><div>
+<h3>Reading through glass</h3><p>I carried the wheel’s three-bar mark over to a 62 mm pocket timer. Moving the broad reflection to the left kept the curve of the crystal visible and the orange sweep hand easy to read.</p>
+<p class="meta">C++ rasterizer · WebGL 2</p></div></div>
+<figure><a href="pace.jpg" aria-label="Open 4K image — Pocket timer with a teal enamel dial and polished bezel"><img loading="lazy" width="1600" height="900" src="pace-web.jpg" alt="Pocket timer with a teal enamel dial and polished bezel"></a><figcaption>Neutral studio light keeps the teal dial separate from the metal case.<a href="pace.jpg">4K ↗</a></figcaption></figure>
+<div class="pair"><figure><a href="dial.jpg" aria-label="Open 4K image — Dial, crystal, hands and inset register"><img loading="lazy" width="1600" height="900" src="dial-web.jpg" alt="Dial, crystal, hands and inset register"></a><figcaption>The inset register sits below the central pivot.<a href="dial.jpg">4K ↗</a></figcaption></figure><figure><a href="crown.jpg" aria-label="Open 4K image — Knurled crown above the satin metal case"><img loading="lazy" width="1600" height="900" src="crown-web.jpg" alt="Knurled crown above the satin metal case"></a><figcaption>A fine highlight follows the crown knurling.<a href="crown.jpg">4K ↗</a></figcaption></figure></div>
+<div class="pair"><figure><a href="midnight.jpg" aria-label="Open 4K image — Pace under a narrow strip of light"><img loading="lazy" width="1600" height="900" src="midnight-web.jpg" alt="Pace under a narrow strip of light"></a><figcaption>A narrow reflection leaves the central hands clear.<a href="midnight.jpg">4K ↗</a></figcaption></figure><figure><img loading="lazy" src="dusk.jpg"  alt="The same timer and lens under warm light"><figcaption>Amber key · Same camera as the studio view</figcaption></figure></div>
+<div class="note"><h3>Where the detail stays</h3><p>Two hundred fourteen parts include individual minute marks, the small register and the crown ridges. Reducing the circular sampling takes the timer from 52,500 to 19,092 triangles while preserving every tick.</p><p>The crystal uses a separate reflection pass in the stills and alpha blending in the browser. The clay view hides the crystal to expose the dial. The reel animates the center hand once per minute and the small register once every 30 minutes.</p></div>
+<div class="pair motion">
+    <figure><video controls playsinline loop preload="none" poster="pace-web.jpg" aria-label="Pace timer camera study, silent"><source src="timer.mp4" type="video/mp4"></video><figcaption>Camera study · 12 s · Rendered offline<a href="timer.mp4">MP4 ↗</a></figcaption></figure>
+    <div class="viewer" id="timer" data-model="timer">
+      <div class="stage"><img loading="lazy" src="pace-web.jpg" alt="Pace timer model preview" width="1600" height="900">
+      <button type="button" class="load">Explore in 3D</button>
+      <canvas hidden tabindex="0" aria-label="Pace timer 3D view. Drag or use the arrow keys to rotate."></canvas></div>
+      <div class="tools" hidden><button type="button" class="spin">Orbit</button><select aria-label="Lighting"><option value="0">Studio</option><option value="1">Amber</option><option value="2">Clay</option><option value="3">Midnight</option></select><label>Zoom <input class="zoom" type="range" min=".72" max="2.5" step=".01" value="1"></label><label>Light angle <input class="angle" type="range" min="-180" max="180" value="0"></label><button class="reset" type="button">Reset</button></div>
+      <p class="fallback" hidden>3D needs WebGL 2 and a web server. The camera study is available beside this view.</p>
+      <div class="line">WebGL 2 · Drag or use arrow keys<a download href="timer.glb">GLB ↓</a></div>
+    </div></div>
+</section>
+<section id="surfaces">
+<div class="label">03 / Surface study</div><h2>Materials</h2>
+<p class="measure">The interactive models carry their own 128 × 128 texture tiles. Fine directional variation breaks up the case reflections. The rubber uses a wider, irregular grain. Select any tile to inspect it at source size.</p>
+<div class="maprow headings"><div>Finish</div><div>Base color</div><div>Roughness</div><div>Metallic</div><div>Normal</div></div>
+<div class="maprow"><div>Caliper paint<small>R 0.26 · M 0.34</small></div><a href="map-3-Base.png"><img loading="lazy" src="map-3-Base.png" width="128" height="128" alt="Caliper paint base color"></a><a href="map-3-Roughness.png"><img loading="lazy" src="map-3-Roughness.png" width="128" height="128" alt="Caliper paint roughness"></a><a href="map-3-Metallic.png"><img loading="lazy" src="map-3-Metallic.png" width="128" height="128" alt="Caliper paint metallic"></a><a href="map-3-Normal.png"><img loading="lazy" src="map-3-Normal.png" width="128" height="128" alt="Caliper paint normal"></a></div><div class="maprow"><div>Cut alloy<small>R 0.21 · M 1</small></div><a href="map-2-Base.png"><img loading="lazy" src="map-2-Base.png" width="128" height="128" alt="Cut alloy base color"></a><a href="map-2-Roughness.png"><img loading="lazy" src="map-2-Roughness.png" width="128" height="128" alt="Cut alloy roughness"></a><a href="map-2-Metallic.png"><img loading="lazy" src="map-2-Metallic.png" width="128" height="128" alt="Cut alloy metallic"></a><a href="map-2-Normal.png"><img loading="lazy" src="map-2-Normal.png" width="128" height="128" alt="Cut alloy normal"></a></div><div class="maprow"><div>Tire rubber<small>R 0.61 · M 0</small></div><a href="map-0-Base.png"><img loading="lazy" src="map-0-Base.png" width="128" height="128" alt="Tire rubber base color"></a><a href="map-0-Roughness.png"><img loading="lazy" src="map-0-Roughness.png" width="128" height="128" alt="Tire rubber roughness"></a><a href="map-0-Metallic.png"><img loading="lazy" src="map-0-Metallic.png" width="128" height="128" alt="Tire rubber metallic"></a><a href="map-0-Normal.png"><img loading="lazy" src="map-0-Normal.png" width="128" height="128" alt="Tire rubber normal"></a></div><div class="maprow"><div>Dial enamel<small>R 0.29 · M 0.45</small></div><a href="map-8-Base.png"><img loading="lazy" src="map-8-Base.png" width="128" height="128" alt="Dial enamel base color"></a><a href="map-8-Roughness.png"><img loading="lazy" src="map-8-Roughness.png" width="128" height="128" alt="Dial enamel roughness"></a><a href="map-8-Metallic.png"><img loading="lazy" src="map-8-Metallic.png" width="128" height="128" alt="Dial enamel metallic"></a><a href="map-8-Normal.png"><img loading="lazy" src="map-8-Normal.png" width="128" height="128" alt="Dial enamel normal"></a></div><div class="maprow"><div>Crystal<small>R 0.065 · M 0</small></div><a href="map-9-Base.png"><img loading="lazy" src="map-9-Base.png" width="128" height="128" alt="Crystal base color"></a><a href="map-9-Roughness.png"><img loading="lazy" src="map-9-Roughness.png" width="128" height="128" alt="Crystal roughness"></a><a href="map-9-Metallic.png"><img loading="lazy" src="map-9-Metallic.png" width="128" height="128" alt="Crystal metallic"></a><a href="map-9-Normal.png"><img loading="lazy" src="map-9-Normal.png" width="128" height="128" alt="Crystal normal"></a></div><div class="maprow"><div>Brushed case<small>R 0.34 · M 1</small></div><a href="map-11-Base.png"><img loading="lazy" src="map-11-Base.png" width="128" height="128" alt="Brushed case base color"></a><a href="map-11-Roughness.png"><img loading="lazy" src="map-11-Roughness.png" width="128" height="128" alt="Brushed case roughness"></a><a href="map-11-Metallic.png"><img loading="lazy" src="map-11-Metallic.png" width="128" height="128" alt="Brushed case metallic"></a><a href="map-11-Normal.png"><img loading="lazy" src="map-11-Normal.png" width="128" height="128" alt="Brushed case normal"></a></div>
+<div class="pair notes"><div><h3>Material graph</h3><p>The browser shader reads roughness from green and metalness from blue in the packed texture. The paint, graphite and enamel add a clearcoat reflection with roughness 0.095.</p></div>
+<svg viewBox="0 0 430 215" role="img" aria-label="Shader inputs feed lighting and clearcoat before tone mapping and display">
+<g fill="none" stroke="#918e86"><path d="M122 31 H149 V86 H182 M122 83 H149 M122 135 H149 V86 M237 108 V144 M122 185 H160 V166 H182 M292 166 H325"/></g>
+<g fill="#302f2e" stroke="#595752"><rect x="8" y="12" width="114" height="38"/><rect x="8" y="64" width="114" height="38"/><rect x="8" y="116" width="114" height="38"/><rect x="8" y="166" width="114" height="38"/><rect x="182" y="64" width="110" height="44"/><rect x="182" y="144" width="110" height="44"/><rect x="325" y="144" width="98" height="44" fill="#973b22"/></g>
+<g text-anchor="middle" fill="#faf9f5" font-size="13"><text x="65" y="36">Base color</text><text x="65" y="88">Rough / metal</text><text x="65" y="140">Normal</text><text x="65" y="190">Coat mask</text><text x="237" y="91">Lighting</text><text x="237" y="171">Clearcoat</text><text x="374" y="171">Tone map</text></g></svg></div>
+</section>
+<section id="files">
+<div class="label">04 / Process</div><h2>Inside the models</h2>
+<h3>STEP to real-time models</h3>
+<p class="measure">Both faceted STEP assemblies passed through KiCad’s Open CASCADE importer. Its raw GLB files held one primitive per triangle. A Python conversion restored the original surface normals and material IDs, then grouped triangles by material. Each interactive model now needs nine draw calls per frame.</p>
+<div class="numbers"><div><b>Arc</b><span>42.04 → 4.16 MB</span><small>83,088 triangles · 90% smaller</small></div><div><b>Pace</b><span>9.68 → 1.34 MB</span><small>19,092 triangles · 86% smaller</small></div></div>
+<p class="meta">Raw and packed GLB file sizes in decimal MB. Repacking retains every triangle. <a href="roundtrip.json">View measurements ↗</a></p>
+<div class="pair notes"><div><h3>Scope</h3><p>Started and rendered December 15, 2026. Both studies focus on visible surfaces. The wheel omits the vehicle and suspension. The timer models the visible hands and dial, leaving out the internal mechanism. The STEP files on GitHub contain faceted parts for visualization only.</p></div><div><h3>Production</h3><p>The stills and silent films use a custom C++ rasterizer with procedural reflections and screen-space occlusion. The interactive views use WebGL 2.</p></div></div>
+<div class="downloads"><a href="../projects.html#studio">Studio studies ↗</a><a href="bronze-detail.jpg">Bronze detail · 4K ↗</a><a href="https://github.com/maryamkameli/arc-pace">Models and source on GitHub ↗</a></div>
+</section></main>
+<footer><a href="../index.html">← Maryam Kameli</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

@@ -37,8 +37,8 @@
 <link rel="stylesheet" href="automotive/gallery.css?v=20261217">
 <script defer src="automotive/gallery.js?v=20261217"></script>
 <script defer src="automotive/rotor-view.js"></script>
-<link rel="stylesheet" href="maryam.css?v=1">
-<script defer src="maryam.js?v=1"></script>
+<link rel="stylesheet" href="maryam.css?v=2">
+<script defer src="maryam.js?v=2"></script>
 </head>
 
 <body class="studio">
@@ -83,13 +83,14 @@
     <video id="showroom-film" controls loop playsinline preload="none" width="1920" height="1080" poster="automotive/frames/front.jpg" aria-label="Silent 24-second turntable of a car in carmine paint">
       <source src="automotive/frames/turntable.mp4" type="video/mp4">
     </video>
+    <div class="spin-surface" hidden aria-hidden="true"></div>
     <button type="button" class="play-demo" aria-controls="showroom-film" hidden>
       <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1 15 8 3 15Z"/></svg>
       Play demo <span>24 s</span>
     </button>
   </div>
       <label class="turn" hidden>
-        <span>Turn the car</span>
+        <span>↔ &nbsp;Drag to turn</span>
         <input aria-label="Turn the car" type="range" min="0" max="360" value="0" step="1">
         <span class="angle">0°</span>
       </label>

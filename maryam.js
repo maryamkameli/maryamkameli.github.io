@@ -69,6 +69,13 @@
 
   const film = $('#showroom-film');
   const play = $('.play-demo');
+  if (film && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting && !film.paused && !document.pictureInPictureElement && !document.fullscreenElement) {
+        film.pause();
+      }
+    }).observe(film.parentElement);
+  }
   const paint = $('.paint');
   if (film && paint) {
     const preview = $('.still-paint');
@@ -105,7 +112,7 @@
     const walk = $('.wipe video');
     if (walk) {
       film.addEventListener('play', () => walk.pause());
-      walk.addEventListener('play', () => { if (!film.paused) walk.pause(); });
+      walk.addEventListener('play', () => { if (!film.paused) film.pause(); });
       $('.vid-toggle', walk.parentElement)?.addEventListener('click', () => film.pause(), true);
     }
   }
@@ -129,9 +136,9 @@
       film.currentTime = Math.min(film.duration - 1/24, time);
       play.hidden = true;
     }
-    slider.addEventListener('input', () => {
+    function setAngle(degrees) {
       film.pause();
-      pending = Number(slider.value);
+      pending = degrees;
       readout(pending);
       if (film.readyState >= 1) seek();
       else if (!waiting) {
@@ -139,9 +146,45 @@
         film.preload = 'auto';
         film.load();
       }
-    });
+    }
+    slider.addEventListener('input', () => setAngle(Number(slider.value)));
+
+    // Leave the native control bar clear and map one full-width drag to a full turn.
+    const surface = $('.spin-surface');
+    if (surface && 'PointerEvent' in window) {
+      let drag;
+      surface.addEventListener('pointerdown', e => {
+        if (e.button !== 0 || !e.isPrimary) return;
+        drag = { id:e.pointerId, x:e.clientX, y:e.clientY, start:Number(slider.value) };
+        surface.setPointerCapture(e.pointerId);
+      });
+      surface.addEventListener('pointermove', e => {
+        if (!drag || e.pointerId !== drag.id) return;
+        const shift = e.clientX - drag.x;
+        if (!drag.active && Math.abs(shift) < Math.max(5, Math.abs(e.clientY - drag.y))) return;
+        drag.active = true;
+        const delta = Math.round(360 * shift / surface.clientWidth);
+        setAngle(((drag.start + delta) % 360 + 360) % 360);
+      });
+      surface.addEventListener('pointerup', e => {
+        if (!drag || e.pointerId !== drag.id) return;
+        if (!drag.active && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) {
+          if (film.paused) film.play().catch(() => { play.hidden = false; });
+          else film.pause();
+        }
+        drag = null;
+      });
+      surface.addEventListener('lostpointercapture', () => { drag = null; });
+      surface.hidden = false;
+    }
     film.addEventListener('loadedmetadata', () => { waiting = false; seek(); });
-    film.addEventListener('seeked', seek);
+    film.addEventListener('seeked', () => {
+      if (pending !== null) seek();
+      else if (film.paused && Number.isFinite(film.duration)) {
+        const actual = film.currentTime * 360 / film.duration;
+        if (Math.abs(actual - Number(slider.value)) > 1) readout(Math.round(actual));
+      }
+    });
     film.addEventListener('play', () => { pending = null; });
     film.addEventListener('timeupdate', () => {
       if (pending === null && Number.isFinite(film.duration) && !film.paused) {

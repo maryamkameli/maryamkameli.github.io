@@ -3,16 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../../assets/mk-icon.svg">
+<meta name="theme-color" content="#0a1732">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
 <title>Real-time ray tracer (WebGL2)</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #0c0e11; color: #dfe3e8; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; overflow: hidden; }
+  html, body { margin: 0; height: 100%; background: #071531; color: #e9f2ff; font: 15px/1.4 "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; overflow: hidden; }
   canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
   canvas.drag { cursor: grabbing; }
   #hud { position: fixed; left: 12px; top: 12px; right: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; pointer-events: none; }
   #hud > * { pointer-events: auto; }
-  .pill { background: rgba(14, 17, 21, .78); border: 1px solid rgba(255, 255, 255, .12); border-radius: 999px; padding: 5px 12px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .pill { background: rgba(7, 22, 48, .78); border: 1px solid rgba(255, 255, 255, .12); border-radius: 999px; padding: 5px 12px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   button.pill { color: inherit; font: inherit; cursor: pointer; }
-  button.pill[aria-pressed="true"] { border-color: #f0ba5c; color: #f6d08c; box-shadow: inset 0 0 0 1px rgba(240, 186, 92, .35); }
+  button.pill[aria-pressed="true"] { border-color: #7dbaff; color: #badbff; box-shadow: inset 0 0 0 1px rgba(125, 186, 255, .35); }
   #stats { font-variant-numeric: tabular-nums; }
   #help { position: fixed; left: 12px; bottom: 12px; opacity: .8; }
   #err { position: fixed; inset: 0; display: none; place-items: center; text-align: center; padding: 24px; }

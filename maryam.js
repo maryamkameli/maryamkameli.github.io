@@ -53,16 +53,16 @@
       swiped = false;
     });
     const hero = $('.hello');
-    const coil = $('.coil');
+    const mesh = $('.mesh');
     hero.addEventListener('pointermove', e => {
       if (still.matches || e.pointerType !== 'mouse') return;
       const box = hero.getBoundingClientRect();
-      coil.style.setProperty('--pitch', (0.5 - (e.clientY - box.top) / box.height) * 46 + 'deg');
-      coil.style.setProperty('--yaw', ((e.clientX - box.left) / box.width - 0.5) * 54 + 'deg');
+      mesh.style.setProperty('--pitch', (0.5 - (e.clientY - box.top) / box.height) * 28 + 'deg');
+      mesh.style.setProperty('--yaw', ((e.clientX - box.left) / box.width - 0.5) * 32 + 'deg');
     });
     hero.addEventListener('pointerleave', () => {
-      coil.style.removeProperty('--pitch');
-      coil.style.removeProperty('--yaw');
+      mesh.style.removeProperty('--pitch');
+      mesh.style.removeProperty('--yaw');
     });
     next.hidden = $('.choices').hidden = false;
   }
@@ -84,7 +84,7 @@
       colors.forEach(b => b.setAttribute('aria-pressed', String(b === selected)));
     }
     function showFilm() {
-      mark(colors[0]);
+      mark(colors.find(button => button.dataset.src === 'front'));
       preview.hidden = true;
       film.hidden = false;
       play.hidden = true;

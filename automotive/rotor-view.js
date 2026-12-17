@@ -265,7 +265,7 @@
     .rotor-stage img,.rotor-stage canvas {width:100%;height:100%;object-fit:contain;display:block;margin:0}
     .rotor-stage canvas {touch-action:none;cursor:grab;position:relative}
     .rotor-stage canvas:active {cursor:grabbing}
-    .rotor-stage canvas:focus-visible {outline:2px solid #e99d66;outline-offset:-4px}
+    .rotor-stage canvas:focus-visible {outline:2px solid #539bff;outline-offset:-4px}
     .rotor-bar {display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0 0}
     [data-rotor-view] .rotor-bar button {position:static;margin:0;border:1px solid var(--line,#81868c);
       background:var(--paper-alt,transparent);color:inherit;font:inherit;font-size:.82rem;

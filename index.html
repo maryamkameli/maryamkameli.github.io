@@ -17,8 +17,8 @@
   } catch (e) {}
 </script>
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1116" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8f5ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181816" media="(prefers-color-scheme: dark)">
 
 <!-- Social preview from the Unreal studio -->
 <meta property="og:type" content="website">
@@ -32,11 +32,11 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://maryamkameli.github.io/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>M</text></svg>">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox='0%200%2050%2050'%20xmlns='http://www.w3.org/2000/svg'%3E%3Cg%20fill='none'%20stroke='%23ef5335'%20stroke-width='2'%3E%3Cellipse%20cx='25'%20cy='25'%20rx='10.4'%20ry='23'%20transform='rotate(0%2025%2025)'/%3E%3Cellipse%20cx='25'%20cy='25'%20rx='10.4'%20ry='23'%20transform='rotate(22.5%2025%2025)'/%3E%3Cellipse%20cx='25'%20cy='25'%20rx='10.4'%20ry='23'%20transform='rotate(45%2025%2025)'/%3E%3Cellipse%20cx='25'%20cy='25'%20rx='10.4'%20ry='23'%20transform='rotate(67.5%2025%2025)'/%3E%3Cellipse%20cx='25'%20cy='25'%20rx='10.4'%20ry='23'%20transform='rotate(90%2025%2025)'/%3E%3Cellipse%20cx='25'%20cy='25'%20rx='10.4'%20ry='23'%20transform='rotate(112.5%2025%2025)'/%3E%3Cellipse%20cx='25'%20cy='25'%20rx='10.4'%20ry='23'%20transform='rotate(135%2025%2025)'/%3E%3Cellipse%20cx='25'%20cy='25'%20rx='10.4'%20ry='23'%20transform='rotate(157.5%2025%2025)'/%3E%3C/g%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 
 <!-- EDIT: bump the ?v= number whenever you change style.css or main.js, so browsers load the new file -->
 <link rel="stylesheet" href="style.css?v=20261216c">
@@ -63,44 +63,25 @@
   ]
 }
 </script>
-<style>
-.section:has(.archive) {padding-block:28px}
-.archive summary{color:var(--accent);cursor:pointer;padding:12px 0;font-weight:500}
-.archive[open] summary{margin-bottom:20px}
-#graphics {padding-top:0}
-.study-strip {
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:clamp(14px,2vw,24px);margin-top:32px
-}
-.study-strip a {color:var(--ink);font-size:.91rem;font-weight:500}
-.study-strip a:hover {color:var(--accent)}
-.study-strip .work-media {margin-bottom:9px}
-.study-strip small {
-  color:var(--muted);font-variant-numeric:tabular-nums;
-  margin-right:.55em;font-size:.78rem
-}
-@media(max-width:740px) {
-  .study-strip {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}
-}
-</style>
+<link rel="stylesheet" href="maryam.css?v=1">
+<script defer src="maryam.js?v=1"></script>
 </head>
 
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 
 <!-- ============================ NAV ============================ -->
 <header class="nav" id="nav">
   <div class="nav-inner">
-    <a class="nav-name" href="#top">Maryam Kameli</a>
+    <a class="nav-name" href="#top"><svg viewBox="0 0 50 50" class="monogram" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="25" cy="25" rx="10.4" ry="23" transform="rotate(0 25 25)"/><ellipse cx="25" cy="25" rx="10.4" ry="23" transform="rotate(22.5 25 25)"/><ellipse cx="25" cy="25" rx="10.4" ry="23" transform="rotate(45 25 25)"/><ellipse cx="25" cy="25" rx="10.4" ry="23" transform="rotate(67.5 25 25)"/><ellipse cx="25" cy="25" rx="10.4" ry="23" transform="rotate(90 25 25)"/><ellipse cx="25" cy="25" rx="10.4" ry="23" transform="rotate(112.5 25 25)"/><ellipse cx="25" cy="25" rx="10.4" ry="23" transform="rotate(135 25 25)"/><ellipse cx="25" cy="25" rx="10.4" ry="23" transform="rotate(157.5 25 25)"/></g></svg>Maryam Kameli</a>
 
-    <nav class="nav-links" id="navLinks" aria-label="Sections">
-      <a href="projects.html?v=20261217studio">Portfolio</a>
+    <nav class="nav-links" id="navLinks" aria-label="Site">
+      <a href="projects.html">Portfolio</a>
       <a href="#research">Research</a>
-      <a href="#publications">Publications</a>
-      <a href="#engineering">Engineering</a>
+      <a href="#publications">Papers</a>
       <a href="#news">News</a>
-      <a href="#teaching">Teaching</a>
-      <a href="#service">Service</a>
+      <a href="#about">About</a>
+      <a href="assets/cv.pdf?v=20261216auto">CV ↗</a>
     </nav>
 
     <div class="nav-actions">
@@ -118,29 +99,13 @@
 <main id="main">
 <span id="top"></span>
 
-<!-- ============================ HERO + ABOUT ============================ -->
-<section class="hero" aria-labelledby="name">
-  <div class="wrap hero-grid">
-
-    <!-- EDIT: square photo at assets/photo.jpg (480 x 480 is plenty). -->
-    <div class="portrait">
-      <img src="assets/photo.jpg" width="480" height="480" alt="Maryam Kameli" fetchpriority="high">
-    </div>
-
-    <div class="hero-text">
-      <h1 id="name">Maryam Kameli</h1>
-      <p class="hero-role">PhD Candidate in Computer Science</p>
-      <p class="hero-aff">
-        <a href="https://cse.umn.edu/cs">University of Minnesota, Twin Cities</a><br>
-        Graphics and Visualization Lab, advised by
-        <a href="https://www-users.cse.umn.edu/~interran/">Prof. Victoria Interrante</a>
-      </p>
-
-      <!-- EDIT: your links. Delete any line you do not want. -->
-      <ul class="links">
+<section class="hello wrap" aria-labelledby="name">
+  <div class="bio">
+    <h1 id="name">Hi, I’m<br><span>Maryam<svg class="pen" viewBox="0 0 120 21" aria-hidden="true"><path d="M3 16Q42 3 117 7C98 6 54 11 37 16" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sr-only"> Kameli</span><b>.</b></h1>
+    <p>I’m a computer science PhD candidate at the <a href="#about">University of Minnesota</a>. I build scenes in <a href="#graphics">Unreal Engine</a> and study how people find their way around <a href="#research">virtual worlds</a>.</p>
+    <ul class="links">
         <li><a href="mailto:kamel026@umn.edu">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="5" width="18.4" height="14" rx="2.2"/><path d="m3.4 6.5 8.6 6.2 8.6-6.2"/></svg>Email</a></li>
-        <!-- EDIT: put your CV pdf at assets/cv.pdf -->
         <li><a href="assets/cv.pdf?v=20261216auto">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.2H7.2A2 2 0 0 0 5.2 5.2v13.6a2 2 0 0 0 2 2h9.6a2 2 0 0 0 2-2V8.2z"/><path d="M14 3.2v5h4.8"/></svg>CV</a></li>
         <li><a href="https://scholar.google.com/citations?user=oxiSefEAAAAJ">
@@ -150,71 +115,92 @@
         <li><a href="https://www.linkedin.com/in/maryam-kameli/">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.4"/><path d="M7.3 10.2v6.6M7.3 7.4v.05M11.4 16.8v-6.6M11.4 13.1c0-1.6.9-2.6 2.4-2.6s2.5 1 2.5 2.7v3.6"/></svg>LinkedIn</a></li>
       </ul>
-
-      <!-- EDIT: this is your bio. Keep it short: what you work on, then what you have done. -->
-      <div class="prose" id="about">
-        <p class="lead">I build scenes in Unreal Engine and write <a href="projects.html#arc">rendering software in C++</a>. In my <a href="projects.html?v=20261217studio#reel">automotive demo</a>, you can watch light move across a coupe and compare three paint finishes.</p>
-        <p>At Minnesota, I study how rendering affects spatial awareness and comfort in virtual reality. My projects include a <a href="#quest-room">room for Meta Quest Pro</a> and research on how people respond to digital doubles.</p>
-        <p class="status">I graduate in December 2027 and I'm looking for internships, co-ops, and student researcher roles for 2027.</p>
+  </div>
+  <div class="faces" role="group" aria-label="My photo and the three avatars I made">
+    <div class="prints">
+      <svg class="coil" viewBox="0 0 500 440" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45"><ellipse cx="250" cy="220" rx="247" ry="124" transform="rotate(-35 250 220)"/><ellipse cx="250" cy="220" rx="247" ry="124" transform="rotate(-32 250 220)"/><ellipse cx="250" cy="220" rx="247" ry="124" transform="rotate(-29 250 220)"/><ellipse cx="250" cy="220" rx="247" ry="124" transform="rotate(-26 250 220)"/><ellipse cx="250" cy="220" rx="247" ry="124" transform="rotate(-23 250 220)"/><ellipse cx="250" cy="220" rx="247" ry="124" transform="rotate(-20 250 220)"/><ellipse cx="250" cy="220" rx="247" ry="124" transform="rotate(-17 250 220)"/><ellipse cx="250" cy="220" rx="247" ry="124" transform="rotate(-14 250 220)"/><ellipse cx="250" cy="220" rx="247" ry="124" transform="rotate(-11 250 220)"/><ellipse cx="250" cy="220" rx="247" ry="124" transform="rotate(-8 250 220)"/><ellipse cx="250" cy="220" rx="247" ry="124" transform="rotate(-5 250 220)"/><ellipse cx="250" cy="220" rx="247" ry="124" transform="rotate(-2 250 220)"/><ellipse cx="250" cy="220" rx="247" ry="124" transform="rotate(1 250 220)"/><ellipse cx="250" cy="220" rx="247" ry="124" transform="rotate(4 250 220)"/><ellipse cx="250" cy="220" rx="247" ry="124" transform="rotate(7 250 220)"/><ellipse cx="250" cy="220" rx="247" ry="124" transform="rotate(10 250 220)"/><ellipse cx="250" cy="220" rx="247" ry="124" transform="rotate(13 250 220)"/><ellipse cx="250" cy="220" rx="247" ry="124" transform="rotate(16 250 220)"/><ellipse cx="250" cy="220" rx="247" ry="124" transform="rotate(19 250 220)"/><ellipse cx="250" cy="220" rx="247" ry="124" transform="rotate(22 250 220)"/><ellipse cx="250" cy="220" rx="247" ry="124" transform="rotate(25 250 220)"/><ellipse cx="250" cy="220" rx="247" ry="124" transform="rotate(28 250 220)"/></svg>
+      <div class="print">
+        <img id="portrait" src="assets/photo.jpg" fetchpriority="high" width="480" height="480" alt="Maryam Kameli in a white jacket, smiling outdoors">
+        <div class="written" aria-live="polite" aria-atomic="true">Me, in real life</div>
+        <button type="button" class="next-face" hidden aria-label="Show next portrait"></button>
       </div>
     </div>
+    <div class="choices" hidden>
+      <div class="pick">Try my avatars
+        <svg viewBox="0 0 64 29" aria-hidden="true"><path d="M2 8C15 32 37 29 60 5M45 8L61 4L57 19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg>
+      </div>
+      <div class="thumbs" role="group" aria-label="Choose a portrait"><button type="button" aria-pressed="true" aria-label="Photo" data-caption="Me, in real life" data-alt="Maryam Kameli in a white jacket, smiling outdoors"><img src="assets/photo.jpg" alt="" width="56" height="56"></button>
+<button type="button" aria-pressed="false" aria-label="Meta avatar" data-caption="Meta got the curls" data-alt="Maryam’s stylized Meta avatar with curly hair"><img src="assets/img/realism-stylized.jpg" alt="" width="56" height="56"></button>
+<button type="button" aria-pressed="false" aria-label="MetaHuman" data-caption="From an iPhone scan" data-alt="Maryam’s MetaHuman in Unreal Engine"><img src="assets/img/realism-crafted.jpg" alt="" width="56" height="56"></button>
+<button type="button" aria-pressed="false" aria-label="Gaussian avatar" data-caption="25 cameras, one me" data-alt="A Gaussian splat of Maryam in a denim shirt"><img src="assets/img/realism-captured.jpg" alt="" width="56" height="56"></button>
+</div>
+    </div>
+    <noscript><a href="#avatars">See the three avatars I built →</a></noscript>
   </div>
 </section>
 
-<!-- ============================ GRAPHICS ============================
-     Visual work first. The full list is on projects.html.
-=================================================================== -->
-<section class="section" id="graphics" aria-labelledby="graphics-h">
+<section id="graphics" aria-labelledby="graphics-h">
   <div class="wrap">
-    <h2 class="h-section" id="graphics-h">Unreal Engine portfolio</h2>
-    <article class="work-card work-lead" style="margin-top:24px">
-      <div class="work-media" style="aspect-ratio:16/9"><video controls loop playsinline preload="none" poster="automotive/frames/front.jpg" width="1920" height="1080" aria-label="Silent Unreal Engine turntable of a red sports car"><source src="automotive/frames/turntable.mp4" type="video/mp4"></video></div>
-      <div>
-        <p class="eyebrow">Unreal Engine 5.5.4 &middot; 24 seconds</p>
-        <h3><a href="projects.html">A coupe in three finishes</a></h3>
-        <p>I built the studio, lighting and clear-coat paint for Epic’s SportsCar model. Watch the reflection travel from the hood to the rear wing as the coupe turns.</p>
-        <p class="proj-links" style="margin-top:14px"><a href="projects.html#finishes">Compare finishes</a><a href="projects.html#cad">Inspect the rotor</a><a href="projects.html#arc">Arc &amp; Pace</a></p>
+    <div class="studio-grid">
+      <div class="story-text">
+        <p class="meta">Unreal Engine 5</p>
+        <h2 id="graphics-h">In the studio</h2>
+        <p>Watch the reflection slide from the hood to the rear wing. I built the lights, paint and camera setup around Epic’s sports car.</p>
+        <div class="paint" role="group" aria-label="Preview a paint finish" hidden>
+          <button type="button" aria-pressed="true" data-src="front"><i></i>Carmine</button>
+          <button type="button" aria-pressed="false" data-src="fjord"><i></i>Fjord</button>
+          <button type="button" aria-pressed="false" data-src="pearl"><i></i>Pearl</button>
+        </div>
+        <a class="go" href="projects.html">Explore the portfolio <span>↗</span></a>
       </div>
-    </article>
+  <div class="showroom-player">
+    <video id="showroom-film" controls loop playsinline preload="none" width="1920" height="1080" poster="automotive/frames/front.jpg" aria-label="Silent 24-second turntable of a car in carmine paint">
+      <source src="automotive/frames/turntable.mp4" type="video/mp4">
+    </video>
+    <img class="still-paint" hidden alt="" width="1920" height="1080">
+    <button type="button" class="play-demo" aria-controls="showroom-film" hidden>
+      <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1 15 8 3 15Z"/></svg>
+      Play demo <span>24 s</span>
+    </button>
+  </div>
+
+    </div>
     <nav class="study-strip" aria-label="Four Unreal Engine studies">
       <a href="projects.html#wheel">
         <span class="work-media"><img loading="lazy" src="automotive/frames/brake.jpg" width="1920" height="1080" alt=""></span>
-        <small>01</small>Wheel detail
+        Wheel &amp; rotor <span aria-hidden="true">↗</span>
       </a>
       <a href="projects.html#lighting">
         <span class="work-media"><img loading="lazy" src="automotive/frames/evening-sm.jpg" width="384" height="216" alt=""></span>
-        <small>02</small>Lighting study
+        Wheel lighting <span aria-hidden="true">↗</span>
       </a>
       <a href="projects.html#tide">
         <span class="work-media"><img loading="lazy" src="automotive/frames/tide-sm.jpg" width="384" height="216" alt=""></span>
-        <small>03</small>Tide 02 watch
+        Tide 02 watch <span aria-hidden="true">↗</span>
       </a>
       <a href="projects.html#sunroom">
         <span class="work-media"><img loading="lazy" src="automotive/frames/angle-sm.jpg" width="384" height="216" alt=""></span>
-        <small>04</small>Sunroom
+        Sunroom <span aria-hidden="true">↗</span>
       </a>
     </nav>
   </div>
 </section>
 
-<!-- ============================ RESEARCH ============================
-     Two featured projects with visuals, then smaller current projects.
-     TO ADD A SMALL PROJECT: copy one <article class="row"> block.
-=================================================================== -->
-<section class="section alt" id="research" aria-labelledby="research-h">
+<section class="section" id="research" aria-labelledby="research-h">
   <div class="wrap">
-    <h2 class="h-section" id="research-h">Research</h2>
-    <p class="proj-links" style="margin:0 0 14px"><a href="#quest-room">Quest Pro environment</a><a href="avatars.html">Digital humans</a><a href="#npr">VR locomotion</a></p>
-    <details class="archive"><summary>View research projects</summary>
-
-    <!-- ---------- featured: NPR locomotion ---------- -->
-    <article class="feature" id="npr" aria-labelledby="npr-h">
-      <p class="eyebrow">IEEE TVCG 2026 &middot; presented at IEEE ISMAR</p>
-      <h3 class="feature-title" id="npr-h">Sketch-like transitions for moving through VR</h3>
-
-      <!-- Interactive comparison. The video holds both renderings stacked
-           (full color on top, sketch below); main.js draws the sketch half
-           to the right of the handle. -->
+    <h2 id="research-h" class="h-section">VR research</h2>
+    <article class="experiment" id="npr" aria-labelledby="npr-h">
+      <div>
+        <p class="meta">IEEE TVCG &amp; ISMAR 2026</p>
+        <h3 id="npr-h">A walk through a sketch</h3>
+        <p>Teleport across a virtual museum and it’s easy to lose track of where you came from. Glide through it and you might feel sick. What if we kept the motion and took away most of the detail?</p>
+        <p>I wrote a shader that turns the museum into a line drawing while you move. Stop, and the color comes back.</p>
+        <details><summary>What we found</summary>
+          <p>We had 36 people try all three ways of moving across three sessions. With the sketch, they pointed back to earlier stops more accurately than when teleporting. They also reported less cybersickness afterward than with full-color travel.</p>
+          <p>I built the scenes, ran the experiments and analyzed the data.</p>
+        </details>
+        <div class="reading"><a href="npr.html">Study &amp; videos ↗</a><a href="https://ieeexplore.ieee.org/document/11755551">Paper ↗</a><a href="https://cse.umn.edu/cs/news/maryam-kameli-proposes-vr-technique-limit-cybersickness-and-improve-spatial-awareness">UMN story ↗</a></div>
+      </div>
       <figure class="wipe" data-wipe>
         <div class="wipe-stage" style="--pos:50%">
           <video muted loop playsinline preload="metadata" data-autoplay
@@ -235,33 +221,20 @@
             <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
           </button>
         </div>
-        <figcaption>One route through our virtual museum, recorded twice and lined up frame by frame. Drag the handle (or focus it and use the arrow keys) to compare full-color travel with the sketch transition.</figcaption>
+        <figcaption>Drag the divider to compare the same walk, frame by frame.</figcaption>
       </figure>
-
-      <div class="feature-grid">
-        <div class="feature-text">
-          <p>Moving through a large VR space usually means gliding or teleporting. Gliding keeps you oriented but makes a lot of people sick. Teleporting is comfortable, but after a few jumps it gets hard to say where you are.</p>
-          <p>I wanted something in between. While the view moves, the scene becomes a line drawing: surface textures drop out and only the edges that describe the room are left. When you arrive, the color comes back. The idea came from architecture, where designers walk clients through sketch-style VR models so they can understand a space without feeling sick.</p>
-          <p>In a three-session within-subjects study, 36 participants took a guided tour of a virtual museum with each method. Pointing accuracy with the sketch transition was significantly better than with teleporting and statistically equivalent to full-color travel, and post-exposure cybersickness was significantly lower than with full-color travel.</p>
-        </div>
-        <dl class="facts">
-          <div><dt>Compared</dt><dd>Full-color travel, the sketch transition, and teleporting</dd></div>
-          <div><dt>Measured</dt><dd>Pointing and distance estimates back to the last three stops, a 0&ndash;10 discomfort rating after every move, and the SSQ</dd></div>
-          <div><dt>My part</dt><dd>The NPR shaders, the stimuli, running the experiments (including remote studies on Prolific), and the analysis</dd></div>
-          <div><dt>Links</dt><dd class="link-row">
-            <a href="https://ieeexplore.ieee.org/document/11755551">Paper</a>
-            <a href="npr.html">Videos and details</a>
-            <a href="https://cse.umn.edu/cs/news/maryam-kameli-proposes-vr-technique-limit-cybersickness-and-improve-spatial-awareness">UMN news story</a>
-          </dd></div>
-        </dl>
-      </div>
     </article>
-
-    <!-- ---------- featured: avatar photorealism ---------- -->
-    <article class="feature" id="avatars" aria-labelledby="avatars-h">
-      <p class="eyebrow">Hype-XR workshop, IEEE ISMAR 2026 &middot; proposed study</p>
-      <h3 class="feature-title" id="avatars-h">Does photorealism make an avatar feel more present?</h3>
-
+    <article class="experiment" id="avatars" aria-labelledby="avatars-h">
+      <div>
+        <p class="meta">ISMAR 2026 · Hype-XR workshop</p>
+        <h3 id="avatars-h">Which one looks like me?</h3>
+        <p>I made three versions of myself. One took 25 cameras, one started with an iPhone scan, and for the third I picked out my curls in Meta’s avatar editor.</p>
+        <p>In my next study, I want to find out whether the most lifelike avatar is also the one that makes you feel like we’re in the same room.</p>
+        <details><summary>Why my first render was blank</summary>
+          <p>I cropped each camera’s view around my head. The renderer assumed the optical center was in the middle of each crop, so my face disappeared. I re-aimed the cameras in software and corrected the lens distortion in the same step. The training images came out 44% sharper.</p>
+        </details>
+        <div class="reading"><a href="avatars.html">How I built them ↗</a><a href="assets/papers/kameli2026avatar-photorealism.pdf">Paper ↗</a></div>
+      </div>
       <figure class="ladder-fig">
         <ul class="ladder">
           <li>
@@ -286,29 +259,11 @@
           </li>
         </ul>
         <div class="ladder-axis" aria-hidden="true"><span>more photographic</span><span>more stylized</span></div>
-        <figcaption>Me, four ways. The three avatars are the conditions of the planned study.</figcaption>
+        <figcaption>On the left is a frame from the capture session. The other three are my avatars.</figcaption>
       </figure>
-
-      <div class="feature-grid">
-        <div class="feature-text">
-          <p>Much of what VR research says about avatar realism was measured with avatars that never looked real, and stylized avatars often did as well as realistic ones. Gaussian splatting can now produce avatars that look close to video, so it is worth asking again.</p>
-          <p>I built three avatars of myself. The captured one is a GaussianAvatars model trained on a 25-camera capture in an ordinary room instead of a studio. The 3DGS rasterizer assumes a centered principal point, so a plain crop around my head rendered nothing. Instead I re-aim each camera at the tracked head with a rotation-only homography and fold lens undistortion into the same resampling step, which made the training images 44% sharper. The crafted avatar is a MetaHuman built from an iPhone scan, and the stylized one comes from Meta's avatar tool.</p>
-          <p>The planned study puts 36 participants in VR with each avatar and asks about co-presence, trust, eeriness, realism, and how much the avatar resembles the real person. Realistic is not the same as recognizable, so a key question is whether identity fidelity matters more than visual realism when the avatar is someone you know. It also tests whether PSNR, SSIM, or LPIPS predict any of those answers. Longer term, I'm working toward a pipeline that pairs 3D Gaussian Splatting with diffusion models, so one identity can be rendered at any level of realism instead of three fixed points.</p>
-        </div>
-        <dl class="facts">
-          <div><dt>Status</dt><dd>Avatars built; the study has not run yet, so there are no results</dd></div>
-          <div><dt>Captured avatar, held-out views</dt><dd>PSNR 22.1, SSIM 0.87, LPIPS 0.10. GaussianAvatars reports 26.0, 0.910, and 0.076 on studio captures; most of the gap comes from how small the head is in a room capture.</dd></div>
-          <div><dt>My part</dt><dd>The avatar pipeline, the MetaHuman build, and the study design</dd></div>
-          <div><dt>Links</dt><dd class="link-row">
-            <a href="assets/papers/kameli2026avatar-photorealism.pdf">Paper (PDF)</a>
-            <a href="avatars.html">Project page</a>
-          </dd></div>
-        </dl>
-      </div>
     </article>
-
-    <!-- ---------- smaller current projects ---------- -->
-    <h3 class="h-sub">Also in progress</h3>
+    <p class="reading"><a href="#quest-room">Quest Pro environment ↗</a></p>
+    <details class="archive"><summary>Other work in progress</summary>
     <div class="rows">
 
       <article class="row">
@@ -355,8 +310,7 @@
 ======================================================================== -->
 <section class="section" id="publications" aria-labelledby="publications-h">
   <div class="wrap">
-    <h2 class="h-section" id="publications-h">Publications</h2>
-    <details class="archive"><summary>View publications</summary>
+    <h2 class="h-section" id="publications-h">Papers</h2>
 
     <ol class="pubs">
 
@@ -466,15 +420,86 @@
 
     <!-- IEEE requires this notice wherever authors post their own copies. -->
     <p class="pub-note">&copy; 2026 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works.</p>
-    </details>
   </div>
 </section>
 
+<!-- ============================ NEWS ============================
+     TO ADD AN ITEM: copy one <li class="news-item"> block, put it at the
+     TOP of the list, and edit the date and text. Nothing else to change.
+     Items past the fifth are hidden behind the "Show all news" button.
+================================================================= -->
+<section class="section" id="news" aria-labelledby="news-h">
+  <div class="wrap">
+    <h2 class="h-section" id="news-h">News</h2>
+
+    <ul class="news" id="newsList">
+
+      <li class="news-item">
+        <div class="news-date">Dec 2026</div>
+        <div class="news-body">My <a href="projects.html">visualization portfolio</a> now includes a 360° car turntable, a wheel lighting study and a two-part STEP brake rotor.</div>
+      </li>
+
+      <li class="news-item">
+        <div class="news-date">Dec 2026</div>
+        <div class="news-body">Joined the program committee of <strong>WISP 2027</strong>, the Workshop on Immersive Sickness Prevention at <strong>IEEE VR 2027</strong>.</div>
+      </li>
+
+      <li class="news-item">
+        <div class="news-date">Nov 2026</div>
+        <div class="news-body">The VR affordance study I built the environment for, led by <strong>Jean-Paul Noel's lab</strong>, is IRB approved and ready for data collection.</div>
+      </li>
+
+      <li class="news-item">
+        <div class="news-date">Nov 2026</div>
+        <div class="news-body">Reviewed 16 papers in 2026 for <strong>IEEE VR 2027</strong>, <strong>HRI 2027</strong>, <strong>PacificVis 2027</strong> (journal track), <strong>OzCHI 2026</strong>, and <strong>VRST 2026</strong>.</div>
+      </li>
+
+      <li class="news-item">
+        <div class="news-date">Oct 2026</div>
+        <div class="news-body">Two papers at <strong>IEEE ISMAR 2026</strong>: <a href="npr.html"><em>NPR Locomotion</em></a>, now published in <strong>IEEE TVCG</strong>, and our Hype-XR workshop paper, <a href="avatars.html"><em>Does Avatar Photorealism Enhance Social Presence?</em></a></div>
+      </li>
+
+      <li class="news-item">
+        <div class="news-date">Oct 2026</div>
+        <div class="news-body">Started a research collaboration on <strong>reinforcement learning for math reasoning</strong> in small language models.</div>
+      </li>
+
+      <li class="news-item">
+        <div class="news-date">Aug 2026</div>
+        <div class="news-body">Finished a summer as Principal Research Assistant at the <strong>Hennepin Healthcare Research Institute</strong>, building a high-density EMG recording system and a clinical database for a spinal cord injury study.</div>
+      </li>
+
+      <li class="news-item">
+        <div class="news-date">Jun 2026</div>
+        <div class="news-body">Mentored two researchers in the <strong>REU program</strong> at the University of Minnesota on VR and AR perception projects.</div>
+      </li>
+
+      <li class="news-item">
+        <div class="news-date">Apr 2026</div>
+        <div class="news-body">The CS&amp;E department wrote about the sketch-transition work: <a href="https://cse.umn.edu/cs/news/maryam-kameli-proposes-vr-technique-limit-cybersickness-and-improve-spatial-awareness"><em>Maryam Kameli proposes VR technique to limit cybersickness and improve spatial awareness</em></a>.</div>
+      </li>
+
+      <li class="news-item">
+        <div class="news-date">Feb 2026</div>
+        <div class="news-body">Passed my <strong>oral preliminary examination</strong> and became a PhD candidate.</div>
+      </li>
+
+      <li class="news-item">
+        <div class="news-date">Sum 2025</div>
+        <div class="news-body">Taught <strong>Introduction to Algorithms and Data Structures</strong> as instructor of record, leading a team of five teaching assistants.</div>
+      </li>
+
+    </ul>
+
+    <button class="more-btn" id="newsMore" type="button" aria-controls="newsList" aria-expanded="false" hidden>Show all news</button>
+  </div>
+</section>
+
+<!-- ============================ TEACHING ============================ -->
 <!-- ============================ ENGINEERING ============================ -->
 <section class="section alt" id="engineering" aria-labelledby="engineering-h">
   <div class="wrap">
-    <h2 class="h-section" id="engineering-h">Engineering and Health Projects</h2>
-    <details class="archive"><summary>View engineering projects</summary>
+    <details class="archive"><summary><h2 id="engineering-h">Engineering &amp; health projects</h2></summary>
 
     <div class="rows">
 
@@ -591,7 +616,7 @@
             <img src="assets/projects/rt-implicit.jpg" width="800" height="450" loading="lazy" decoding="async" alt="A gold Mandelbulb fractal between a glass torus and a white blob on a reflective floor.">
             <img src="assets/projects/rt-ibl.jpg" width="800" height="450" loading="lazy" decoding="async" alt="A gold dragon beside mirror, glass and red spheres, lit only by an HDR sky.">
           </div>
-          <p class="row-links"><a href="projects.html?v=20261217studio#rendering">Portfolio</a><a href="demos/raytracer/index.html">Live GPU version</a><a href="https://github.com/maryamkameli/FullRayTracer">Code</a></p>
+          <p class="row-links"><a href="projects.html#rendering">Portfolio</a><a href="demos/raytracer/index.html">Live GPU version</a><a href="https://github.com/maryamkameli/FullRayTracer">Code</a></p>
         </div>
       </article>
 
@@ -614,7 +639,7 @@
             </div>
             <figcaption>The game playing itself through two levels.</figcaption>
           </figure>
-          <p class="row-links"><a href="projects.html?v=20261217studio#realtime">Project</a><a href="https://github.com/maryamkameli/MazeGame">Code</a></p>
+          <p class="row-links"><a href="projects.html#realtime">Project</a><a href="https://github.com/maryamkameli/MazeGame">Code</a></p>
         </div>
       </article>
 
@@ -665,83 +690,9 @@
   </div>
 </section>
 
-<!-- ============================ NEWS ============================
-     TO ADD AN ITEM: copy one <li class="news-item"> block, put it at the
-     TOP of the list, and edit the date and text. Nothing else to change.
-     Items past the fifth are hidden behind the "Show all news" button.
-================================================================= -->
-<section class="section" id="news" aria-labelledby="news-h">
-  <div class="wrap">
-    <h2 class="h-section" id="news-h">News</h2>
-
-    <ul class="news" id="newsList">
-
-      <li class="news-item">
-        <div class="news-date">Dec 2026</div>
-        <div class="news-body">My <a href="projects.html?v=20261217studio">visualization portfolio</a> now includes a 360° car turntable, a wheel lighting study and a two-part STEP brake rotor.</div>
-      </li>
-
-      <li class="news-item">
-        <div class="news-date">Dec 2026</div>
-        <div class="news-body">Joined the program committee of <strong>WISP 2027</strong>, the Workshop on Immersive Sickness Prevention at <strong>IEEE VR 2027</strong>.</div>
-      </li>
-
-      <li class="news-item">
-        <div class="news-date">Nov 2026</div>
-        <div class="news-body">The VR affordance study I built the environment for, led by <strong>Jean-Paul Noel's lab</strong>, is IRB approved and ready for data collection.</div>
-      </li>
-
-      <li class="news-item">
-        <div class="news-date">Nov 2026</div>
-        <div class="news-body">Reviewed 16 papers in 2026 for <strong>IEEE VR 2027</strong>, <strong>HRI 2027</strong>, <strong>PacificVis 2027</strong> (journal track), <strong>OzCHI 2026</strong>, and <strong>VRST 2026</strong>.</div>
-      </li>
-
-      <li class="news-item">
-        <div class="news-date">Oct 2026</div>
-        <div class="news-body">Two papers at <strong>IEEE ISMAR 2026</strong>: <a href="npr.html"><em>NPR Locomotion</em></a>, now published in <strong>IEEE TVCG</strong>, and our Hype-XR workshop paper, <a href="avatars.html"><em>Does Avatar Photorealism Enhance Social Presence?</em></a></div>
-      </li>
-
-      <li class="news-item">
-        <div class="news-date">Oct 2026</div>
-        <div class="news-body">Started a research collaboration on <strong>reinforcement learning for math reasoning</strong> in small language models.</div>
-      </li>
-
-      <li class="news-item">
-        <div class="news-date">Aug 2026</div>
-        <div class="news-body">Finished a summer as Principal Research Assistant at the <strong>Hennepin Healthcare Research Institute</strong>, building a high-density EMG recording system and a clinical database for a spinal cord injury study.</div>
-      </li>
-
-      <li class="news-item">
-        <div class="news-date">Jun 2026</div>
-        <div class="news-body">Mentored two researchers in the <strong>REU program</strong> at the University of Minnesota on VR and AR perception projects.</div>
-      </li>
-
-      <li class="news-item">
-        <div class="news-date">Apr 2026</div>
-        <div class="news-body">The CS&amp;E department wrote about the sketch-transition work: <a href="https://cse.umn.edu/cs/news/maryam-kameli-proposes-vr-technique-limit-cybersickness-and-improve-spatial-awareness"><em>Maryam Kameli proposes VR technique to limit cybersickness and improve spatial awareness</em></a>.</div>
-      </li>
-
-      <li class="news-item">
-        <div class="news-date">Feb 2026</div>
-        <div class="news-body">Passed my <strong>oral preliminary examination</strong> and became a PhD candidate.</div>
-      </li>
-
-      <li class="news-item">
-        <div class="news-date">Sum 2025</div>
-        <div class="news-body">Taught <strong>Introduction to Algorithms and Data Structures</strong> as instructor of record, leading a team of five teaching assistants.</div>
-      </li>
-
-    </ul>
-
-    <button class="more-btn" id="newsMore" type="button" aria-controls="newsList" aria-expanded="false" hidden>Show all news</button>
-  </div>
-</section>
-
-<!-- ============================ TEACHING ============================ -->
 <section class="section alt" id="teaching" aria-labelledby="teaching-h">
   <div class="wrap">
-    <h2 class="h-section" id="teaching-h">Teaching &amp; Mentoring</h2>
-    <details class="archive"><summary>View teaching and mentoring</summary>
+    <details class="archive"><summary><h2 id="teaching-h">Teaching &amp; mentoring</h2></summary>
 
     <div class="rows">
 
@@ -813,8 +764,7 @@
 <!-- ============================ SERVICE ============================ -->
 <section class="section" id="service" aria-labelledby="service-h">
   <div class="wrap">
-    <h2 class="h-section" id="service-h">Service &amp; Outreach</h2>
-    <details class="archive"><summary>View service and outreach</summary>
+    <details class="archive"><summary><h2 id="service-h">Service &amp; outreach</h2></summary>
 
     <ul class="service">
       <li>
@@ -882,12 +832,20 @@
   </div>
 </section>
 
+<section id="about" class="wrap about" aria-labelledby="about-h">
+  <h2 id="about-h">About me</h2>
+  <div>
+    <p>I’m in the Graphics and Visualization Lab at the <a href="https://cse.umn.edu/cs">University of Minnesota, Twin Cities</a>, where I work with <a href="https://www-users.cse.umn.edu/~interran/">Prof. Victoria Interrante</a>. Lately I’ve been building a <a href="#quest-room">room for the Quest Pro</a>. I also write <a href="projects.html#arc">rendering software in C++</a>.</p>
+    <p>I graduate in December 2027 and I’m looking for internships, co-ops and student researcher roles for 2027.</p>
+    <a class="go" href="mailto:kamel026@umn.edu">kamel026@umn.edu <span>↗</span></a>
+  </div>
+</section>
 </main>
 
 <!-- ============================ FOOTER ============================ -->
 <footer class="footer">
   <div class="wrap footer-inner">
-    <p><a href="mailto:kamel026@umn.edu">kamel026@umn.edu</a></p>
+    <p><a href="#top">Back to the top ↑</a></p>
     <p class="footer-links">
       <a href="https://scholar.google.com/citations?user=oxiSefEAAAAJ">Scholar</a>
       <a href="https://www.linkedin.com/in/maryam-kameli/">LinkedIn</a>
@@ -905,7 +863,7 @@ function revealLinkedWork(){
   if(!location.hash) return;
   const el=document.getElementById(location.hash.substring(1));
   if(!el) return;
-  const block=el.closest('.archive')||el.querySelector('.archive');
+  const block=el.closest('.archive')||el.querySelector(':scope > .wrap > .archive:first-child');
   if(block){block.open=true;requestAnimationFrame(()=>el.scrollIntoView());}
 }
 window.addEventListener('hashchange',revealLinkedWork);

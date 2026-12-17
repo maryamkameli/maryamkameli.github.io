@@ -9,6 +9,21 @@
     }
   });
 
+  const film = document.getElementById('showroom-film');
+  const playButton = document.querySelector('.play-demo');
+  if (film && playButton) {
+    playButton.hidden = !film.paused;
+    film.addEventListener('playing', () => { playButton.hidden = true; });
+    playButton.addEventListener('click', () => {
+      film.play().catch(() => { playButton.hidden = false; });
+      film.focus({ preventScroll: true });
+      const bounds = film.getBoundingClientRect();
+      if (bounds.bottom > window.innerHeight || bounds.top < 64) {
+        film.scrollIntoView({ block: 'center' });
+      }
+    });
+  }
+
   const videos = document.querySelectorAll('video');
   videos.forEach(video => video.addEventListener('play', () => {
     videos.forEach(other => { if (other !== video) other.pause(); });

@@ -92,3 +92,19 @@ html:has(dialog[open]){overflow:hidden}
 
 .gallery .strip span a {display:inline-block}
 @media(max-width:380px){.gallery .rail.long{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery h1{font-size:2.1rem}.gallery .list a{gap:10px}}
+
+.showroom-player{position:relative}
+.play-demo {
+  position:absolute;top:clamp(12px,2vw,26px);left:clamp(12px,2vw,26px);
+  display:inline-flex;align-items:center;gap:10px;min-height:44px;
+  padding:10px 18px;color:#fff;background:rgba(24,25,28,.84);
+  border:1px solid #8a8b8e;border-radius:24px;cursor:pointer;
+  font:500 .9rem/1.25 var(--font-body)
+}
+.play-demo span{font-size:.82rem;opacity:.8;border-left:1px solid #808184;padding-left:10px}
+.play-demo:hover,.play-demo:focus-visible{background:#fff;color:#121318}
+.play-demo:focus-visible{outline:3px solid #ffa17c;outline-offset:4px}
+@media(max-width:540px){
+  .play-demo{padding:8px 14px;font-size:.82rem;gap:8px}
+  .play-demo span{display:none}
+}

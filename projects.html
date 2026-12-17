@@ -34,8 +34,8 @@
 
 <!-- EDIT: bump the ?v= number whenever you change style.css or main.js, so browsers load the new file -->
 <link rel="stylesheet" href="style.css?v=20261216c">
-<link rel="stylesheet" href="automotive/gallery.css">
-<script defer src="automotive/gallery.js"></script>
+<link rel="stylesheet" href="automotive/gallery.css?v=20261217">
+<script defer src="automotive/gallery.js?v=20261217"></script>
 <script defer src="automotive/rotor-view.js"></script>
 </head>
 
@@ -74,9 +74,15 @@
     <h1>Automotive visualization</h1>
     <p class="intro">I built a virtual studio in Unreal Engine to see how a highlight travels across a car. The lights stay fixed as the coupe turns through 360°.</p>
   </div>
-  <video controls loop playsinline preload="none" width="1920" height="1080" poster="automotive/frames/front.jpg" aria-label="Silent 24-second turntable of a car in carmine paint">
-    <source src="automotive/frames/turntable.mp4" type="video/mp4">
-  </video>
+  <div class="showroom-player">
+    <video id="showroom-film" controls loop playsinline preload="none" width="1920" height="1080" poster="automotive/frames/front.jpg" aria-label="Silent 24-second turntable of a car in carmine paint">
+      <source src="automotive/frames/turntable.mp4" type="video/mp4">
+    </video>
+    <button type="button" class="play-demo" aria-controls="showroom-film" hidden>
+      <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1 15 8 3 15Z"/></svg>
+      Play demo <span>24 s</span>
+    </button>
+  </div>
   <div class="strip"><span>360° turntable &nbsp; · &nbsp; 24 seconds &nbsp; · &nbsp; <a href="automotive/frames/turntable.mp4" download>Download 1080p film</a></span><a href="#finishes">Compare the finishes ↓</a></div>
   <div class="compare" id="finishes">
     <div class="lead"><h2>Three finishes, one body</h2>

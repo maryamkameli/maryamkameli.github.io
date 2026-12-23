@@ -39,6 +39,8 @@
 <link rel="stylesheet" href="style.css?v=20261217blue">
 <link rel="stylesheet" href="maryam.css?v=20261217type">
 <script defer src="maryam.js?v=20261217blue"></script>
+<link rel="stylesheet" href="studies/studies.css?v=1">
+<script defer src="studies/studies.js?v=1"></script>
 </head>
 
 <body class="paper">
@@ -80,6 +82,7 @@
     <p class="proj-venue">University of Minnesota</p>
     <p class="proj-links">
       <a href="assets/papers/kameli2026avatar-photorealism.pdf">Paper (PDF)</a>
+      <a href="#views">Compare seven views</a>
       <a href="#cite">BibTeX</a>
     </p>
   </header>
@@ -125,16 +128,36 @@
       <p>The captured avatar is a GaussianAvatars model: 3D Gaussians bound to the triangles of a FLAME head mesh, so the splats move with the mesh's expression and pose parameters. GaussianAvatars was built for studio rigs where every camera points at the face. My capture came from a 25-camera rig in an ordinary room, framing the upper body, so the head is a small patch in each image.</p>
       <p>That mismatch caused most of the work. The 3DGS rasterizer assumes a centered principal point, and a plain crop around the off-center head moves it, so nothing rendered. I re-aim each camera at the tracked mesh's vertex centroid with a homography built only from camera rotation, which centers the head and leaves the FLAME fit in world space untouched. Composing lens undistortion and that warp into one resampling step instead of two made the training images 44% sharper (Laplacian variance over the foreground) and brought back the eyes and eyebrows. The trained model exports as a standard 3DGS point cloud and renders in Unity. It is drivable through its FLAME parameters in the GaussianAvatars viewer, and FLAME control inside Unity is the next step.</p>
     </div>
-    <figure class="fig">
+  </section>
+
+  <section class="proj-section" id="views" aria-labelledby="views-h">
+    <h2 id="views-h">What did the cameras miss?</h2>
+    <div class="proj-text">
+      <p>Look at the edge of my cheek in view 1, then try view 5. Even with 25 cameras, some angles were much better covered than others. These are seven poses and viewpoints I kept out of training.</p>
+    </div>
+    <div class="viewfinder" hidden>
+      <div class="proofs">
+        <figure><div id="frame"></div><figcaption>Camera frame</figcaption></figure>
+        <figure><div id="render"></div><figcaption>Gaussian avatar</figcaption></figure>
+      </div>
+      <div class="angles">
+        <div class="view-label"><strong id="view-number">View 1 of 7</strong><a href="assets/img/avatar-heldout.jpg">Original figure ↗</a></div>
+        <div class="frames" role="group" aria-label="Held-out viewpoints"></div>
+        <dl class="measurements" aria-live="polite" aria-atomic="true"></dl>
+        <p class="fine">Face PSNR measures the face crop. The other three scores use the whole frame. A closer match gives higher PSNR and SSIM, and lower LPIPS.</p>
+      </div>
+    </div>
+    <noscript>    <figure class="fig">
       <a class="fig-link" href="assets/img/avatar-heldout.jpg">
         <img src="assets/img/avatar-heldout.jpg" width="2000" height="603" loading="lazy" decoding="async"
              alt="Seven pairs of images. Top row: real video frames of Maryam from different angles. Bottom row: matching renders of her captured avatar, with image-quality scores under each column.">
       </a>
       <figcaption>Real frames (top) and the captured avatar (bottom) on seven held-out poses and viewpoints, with PSNR, SSIM, LPIPS, and face-only PSNR under each column. Click for full size.</figcaption>
     </figure>
+    </noscript>
     <div class="proj-text" style="margin-top:22px">
-      <p>On unseen data the avatar reaches PSNR 22.1, SSIM 0.87, and LPIPS 0.10. GaussianAvatars reports 26.0, 0.910, and 0.076 under the same protocol on NeRSemble studio captures. The perceptual gap is small. The larger pixel gap follows the head's resolution, which in our room capture is about an order of magnitude below a studio face rig. Viewpoint matters too: well-covered views reach about 25.5&nbsp;dB on the face, while oblique views the cameras barely saw drop to 17.6&nbsp;dB.</p>
-      <p>Building it also showed the metric problem twice. During training, held-out PSNR peaked early and then fell while LPIPS kept improving, so the two metrics ranked the same checkpoints in opposite order. And the single-resampling fix visibly sharpened the irises and eyebrows while barely moving the averages (PSNR 22.1 against 22.2).</p>
+      <p>Across the full held-out set, my avatar scores 22.1 dB PSNR, 0.87 SSIM and 0.10 LPIPS. GaussianAvatars reports 26.0, 0.910, and 0.076 under the same protocol on NeRSemble studio captures. The larger pixel gap follows the head's resolution, which in our room capture is about an order of magnitude below a studio face rig.</p>
+      <p>Which checkpoint should I keep? PSNR peaked early and then fell while LPIPS kept improving. I saw the same problem when I changed the resampling step. The irises and eyebrows looked sharper, but average PSNR barely moved, with scores of 22.1 and 22.2 dB.</p>
     </div>
     <figure class="fig">
       <img src="assets/img/avatar-training.jpg" width="2000" height="550" loading="lazy" decoding="async"
@@ -198,7 +221,7 @@
       <a href="https://scholar.google.com/citations?user=oxiSefEAAAAJ">Scholar</a>
       <a href="https://github.com/maryamkameli">GitHub</a>
     </p>
-    <p class="footer-note">Last updated November 2026</p>
+    <p class="footer-note">Last updated December 2026</p>
   </div>
 </footer>
 

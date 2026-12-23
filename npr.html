@@ -39,6 +39,8 @@
 <link rel="stylesheet" href="style.css?v=20261217blue">
 <link rel="stylesheet" href="maryam.css?v=20261217type">
 <script defer src="maryam.js?v=20261217blue"></script>
+<link rel="stylesheet" href="studies/studies.css?v=1">
+<script defer src="studies/studies.js?v=1"></script>
 </head>
 
 <body class="paper">
@@ -80,6 +82,7 @@
     <p class="proj-venue">University of Minnesota</p>
     <p class="proj-links">
       <a href="https://ieeexplore.ieee.org/document/11755551">Paper (IEEE Xplore)</a>
+      <a href="#conditions">Compare the three walks</a>
       <a href="#video">Study video</a>
       <a href="#cite">BibTeX</a>
       <a href="https://cse.umn.edu/cs/news/maryam-kameli-proposes-vr-technique-limit-cybersickness-and-improve-spatial-awareness">UMN news story</a>
@@ -121,45 +124,51 @@
   <section class="proj-section" id="conditions" aria-labelledby="conditions-h">
     <h2 id="conditions-h">Three ways to travel</h2>
     <div class="proj-text">
-      <p>Each clip shows one move between stops in the museum. The next stop is marked by a small figure standing in the room.</p>
+      <p>Keep an eye on the fish as you move toward the doorway. I recorded the same trip three times. Drag the playhead to see what you’d miss if you teleported.</p>
     </div>
-    <div class="clips">
-      <figure class="clip">
-        <div class="clip-media">
-          <video muted loop playsinline preload="metadata" data-autoplay poster="assets/video/fcl-poster.jpg" aria-label="Full-color travel through the museum">
-            <source src="assets/video/fcl.mp4" type="video/mp4">
-          </video>
-          <button class="vid-toggle" type="button" aria-label="Pause video">
-            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
-            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-          </button>
-        </div>
-        <figcaption><b>Full color (FCL)</b>The museum keeps all its textures and detail while the viewpoint glides to the next stop at 1.5&nbsp;m/s.</figcaption>
-      </figure>
-      <figure class="clip">
-        <div class="clip-media">
-          <video muted loop playsinline preload="metadata" data-autoplay poster="assets/video/npr-poster.jpg" aria-label="The same move with the sketch transition">
-            <source src="assets/video/npr.mp4" type="video/mp4">
-          </video>
-          <button class="vid-toggle" type="button" aria-label="Pause video">
-            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
-            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-          </button>
-        </div>
-        <figcaption><b>Sketch transition (NPR)</b>Same path and speed, but during the move the scene is drawn as black lines on white. Color returns on arrival.</figcaption>
-      </figure>
-      <figure class="clip">
-        <div class="clip-media">
-          <video muted loop playsinline preload="metadata" data-autoplay poster="assets/video/jmp-poster.jpg" aria-label="Teleporting to the next stop">
-            <source src="assets/video/jmp.mp4" type="video/mp4">
-          </video>
-          <button class="vid-toggle" type="button" aria-label="Pause video">
-            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
-            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-          </button>
-        </div>
-        <figcaption><b>Teleport (JMP)</b>No motion and no visual feedback. The view jumps straight to the figure's position and facing direction.</figcaption>
-      </figure>
+    <div class="walks">
+      <div class="reels">
+        <figure>
+          <video controls muted playsinline preload="metadata" poster="assets/video/fcl-poster.jpg" src="assets/video/fcl.mp4" aria-label="Full color in the virtual museum"></video>
+          <figcaption><b>Full color</b> 1.5 m/s</figcaption>
+        </figure>
+        <figure>
+          <video controls muted playsinline preload="metadata" poster="assets/video/fcl-poster.jpg" src="assets/video/npr.mp4" aria-label="Sketch in the virtual museum"></video>
+          <figcaption><b>Sketch</b> 1.5 m/s</figcaption>
+        </figure>
+        <figure>
+          <video controls muted playsinline preload="metadata" poster="assets/video/jmp-poster.jpg" src="assets/video/jmp.mp4" aria-label="Teleport in the virtual museum"></video>
+          <figcaption><b>Teleport</b> Instant jump</figcaption>
+        </figure>
+      </div>
+      <div class="transport" hidden>
+        <button class="action" type="button" id="play-walk">Play all</button>
+        <input type="range" id="time" aria-label="Museum recording time" min="0" step="1" max="450" value="0">
+        <output for="time" id="time-label">0.0 / 15 s</output>
+      </div>
+      <p class="fine" id="play-note">The teleport recording ends after seven seconds. Its last frame stays on screen while the other two finish.</p>
+    </div>
+  </section>
+
+  <section class="proj-section" id="point" aria-labelledby="point-title" hidden>
+    <h2 id="point-title">Can you point back?</h2>
+    <div class="pointer-demo">
+      <div>
+        <p>Follow the dot through three turns. When it stops, point from the dot back to where it started.</p>
+        <p class="fine">This overhead exercise is just for the web. In the study, participants saw the museum from inside a headset and pointed back to three earlier stops.</p>
+        <button type="button" class="action" id="trace">Watch a route</button>
+        <p class="answer" id="point-note" role="status" aria-live="polite">You can also use the arrow keys and Enter to point.</p>
+      </div>
+      <svg id="plan" role="group" aria-label="Museum floor plan" viewBox="0 0 560 320">
+        <defs><pattern id="floor" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0V14" stroke="var(--line)" fill="none"/></pattern></defs>
+        <path d="M10 10H178V40H382V66H550V143H454V283H315V310H74V211H10Z" stroke="currentColor" stroke-width="3" fill="url(#floor)"/>
+        <path d="M178 40V115M178 145V280M221 145H308M382 66V105M382 140H420M312 145V185M312 221V245M312 280V309" stroke="currentColor" stroke-width="5" fill="none"/>
+        <path d="M84 140l-46 46m184 59l51 32m117-39l33-39M213 57h38m21 0h15m-50 59h55M32 27l20 20" stroke="var(--line)" stroke-width="12" stroke-linecap="round"/>
+        <path id="actual" stroke="var(--accent)" stroke-width="3" stroke-dasharray="6 5" fill="none"/>
+        <path id="aim" stroke="var(--muted)" stroke-width="3" fill="none"/>
+        <circle id="start" r="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="3" opacity="0"/>
+        <circle id="traveler" cx="43" cy="63" r="8" fill="var(--accent)" stroke="var(--paper)" stroke-width="3"/>
+      </svg>
     </div>
   </section>
 
@@ -241,7 +250,7 @@
       <a href="https://scholar.google.com/citations?user=oxiSefEAAAAJ">Scholar</a>
       <a href="https://github.com/maryamkameli">GitHub</a>
     </p>
-    <p class="footer-note">Last updated November 2026</p>
+    <p class="footer-note">Last updated December 2026</p>
   </div>
 </footer>
 

@@ -65,6 +65,8 @@
 </script>
 <link rel="stylesheet" href="maryam.css?v=20261217type">
 <script defer src="maryam.js?v=20261217blue"></script>
+<link rel="stylesheet" href="studies/studies.css?v=1">
+<script defer src="studies/studies.js?v=1"></script>
 </head>
 
 <body class="home">
@@ -102,7 +104,7 @@
 <section class="hello wrap" aria-labelledby="name">
   <div class="bio">
     <h1 id="name">Hi, I’m<br><span>Maryam</span><span class="sr-only"> Kameli</span><b>.</b></h1>
-    <p>I’m a computer science PhD candidate at the <a href="#about">University of Minnesota</a>. I build scenes in <a href="#graphics">Unreal Engine</a> and study how people find their way around <a href="#research">virtual worlds</a>.</p>
+    <p>I’m a computer science PhD candidate at the <a href="#about">University of Minnesota</a>. I build scenes in <a href="#graphics">Unreal Engine</a> and study how people find their way around <a href="#research">virtual worlds</a>. I also study <a href="#confidence">when to trust an image classifier</a>.</p>
     <ul class="links">
         <li><a href="mailto:kamel026@umn.edu">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="5" width="18.4" height="14" rx="2.2"/><path d="m3.4 6.5 8.6 6.2 8.6-6.2"/></svg>Email</a></li>
@@ -191,7 +193,7 @@
 
 <section class="section" id="research" aria-labelledby="research-h">
   <div class="wrap">
-    <h2 id="research-h" class="h-section">VR research</h2>
+    <h2 id="research-h" class="h-section">Research &amp; experiments</h2>
     <article class="experiment" id="npr" aria-labelledby="npr-h">
       <div>
         <p class="meta">IEEE TVCG &amp; ISMAR 2026</p>
@@ -202,7 +204,7 @@
           <p>We had 36 people try all three ways of moving across three sessions. With the sketch, they pointed back to earlier stops more accurately than when teleporting. They also reported less cybersickness afterward than with full-color travel.</p>
           <p>I built the scenes, ran the experiments and analyzed the data.</p>
         </details>
-        <div class="reading"><a href="npr.html">Study &amp; videos ↗</a><a href="https://ieeexplore.ieee.org/document/11755551">Paper ↗</a><a href="https://cse.umn.edu/cs/news/maryam-kameli-proposes-vr-technique-limit-cybersickness-and-improve-spatial-awareness">UMN story ↗</a></div>
+        <div class="reading"><a href="npr.html#conditions">Compare all three walks ↗</a><a href="npr.html#point">Try pointing back ↗</a><a href="https://ieeexplore.ieee.org/document/11755551">Paper ↗</a><a href="https://cse.umn.edu/cs/news/maryam-kameli-proposes-vr-technique-limit-cybersickness-and-improve-spatial-awareness">UMN story ↗</a></div>
       </div>
       <figure class="wipe" data-wipe>
         <div class="wipe-stage" style="--pos:50%">
@@ -234,9 +236,9 @@
         <p>I made three versions of myself. One took 25 cameras, one started with an iPhone scan, and for the third I picked out my curls in Meta’s avatar editor.</p>
         <p>In my next study, I want to find out whether the most lifelike avatar is also the one that makes you feel like we’re in the same room.</p>
         <details><summary>Why my first render was blank</summary>
-          <p>I cropped each camera’s view around my head. The renderer assumed the optical center was in the middle of each crop, so my face disappeared. I re-aimed the cameras in software and corrected the lens distortion in the same step. The training images came out 44% sharper.</p>
+          <p>I cropped each camera’s view around my head. The renderer assumed the optical center was in the middle of each crop, so my face disappeared. I re-aimed the cameras in software and corrected the lens distortion in the same step. The eyes and eyebrows came back into focus. Foreground Laplacian variance, my measure of sharpness, went up by 44%.</p>
         </details>
-        <div class="reading"><a href="avatars.html">How I built them ↗</a><a href="assets/papers/kameli2026avatar-photorealism.pdf">Paper ↗</a></div>
+        <div class="reading"><a href="avatars.html#views">Compare seven views ↗</a><a href="avatars.html">How I built them ↗</a><a href="assets/papers/kameli2026avatar-photorealism.pdf">Paper ↗</a></div>
       </div>
       <figure class="ladder-fig">
         <ul class="ladder">
@@ -265,20 +267,35 @@
         <figcaption>On the left is a frame from the capture session. The other three are my avatars.</figcaption>
       </figure>
     </article>
+    <article class="experiment" id="confidence" aria-labelledby="confidence-h">
+      <div>
+        <p class="meta">Deep learning · Team project · Spring 2026</p>
+        <h3 id="confidence-h">Which predictions would you keep?</h3>
+        <p>I wanted to know whether a classifier could tell when it was about to make a mistake. I built the code to compare ten confidence scores and Monte Carlo dropout across three medical imaging datasets.</p>
+        <p>Switch from confidence to mistakes. Can you spot the errors the model was sure about?</p>
+        <div class="reading"><a href="confidence.html">Explore risk and coverage ↗</a><a href="confidence.html#dropout">The batch norm bug ↗</a></div>
+      </div>
+      <figure class="scatter">
+        <div class="lenses" role="group" aria-label="Color test images by" hidden></div>
+        <a class="plot-window" href="assets/img/sc-tsne.jpg" aria-label="Open all three original t-SNE plots"><img src="assets/img/sc-tsne.jpg" loading="lazy" width="1600" height="408" alt="ISIC 2019 test images colored by class, confidence and correctness."></a>
+        <figcaption aria-live="polite">ISIC 2019 test set. Each dot is one image, positioned with t-SNE using features from the network’s penultimate layer.</figcaption>
+      </figure>
+    </article>
+    <div class="rows baseline">
+      <article class="row" id="reasoning">
+        <div class="row-title">
+          <h4>RL post-training for math reasoning</h4>
+          <p class="row-meta">October 2026 to present · Collaborative research</p>
+        </div>
+        <div class="row-body">
+          <p>What can a small model learn from incorrect solutions? I prepared 26,800 math problems for Qwen3-0.6B, regraded the solutions and scored them token by token. I set up multi-GPU training on Minnesota’s supercomputing cluster so a run can pick up from the last checkpoint if it gets interrupted.</p>
+          <p>For a fair comparison, I reproduced GRPO, AMPO and LUFFY with the same data, prompts and grader. I’m evaluating them on AIME, AMC, MATH, Minerva and OlympiadBench.</p>
+        </div>
+      </article>
+    </div>
     <p class="reading"><a href="#quest-room">Quest Pro environment ↗</a></p>
     <details class="archive"><summary>Other work in progress</summary>
     <div class="rows">
-
-      <article class="row">
-        <div class="row-title">
-          <h4>RL post-training for math reasoning</h4>
-          <p class="row-meta">Oct 2026 &ndash; present &middot; with a research collaborator</p>
-        </div>
-        <div class="row-body">
-          <p>A teacher-guided, GRPO-style method for math reasoning in Qwen3-0.6B. I built the training data: 26.8k problems with correct and incorrect solutions, filtered, re-graded, and scored per token. I also set up multi-GPU training on MSI's Slurm cluster, with checkpoint-and-resume job chains for preemptible nodes. For comparison I reproduced GRPO, AMPO, and LUFFY on the same data, prompts, and grader, evaluated on AIME, AMC, MATH, Minerva, and OlympiadBench. No results to report yet.</p>
-          <p class="tags"><span>GRPO</span><span>Qwen3</span><span>verl</span><span>Multi-GPU training</span><span>Slurm</span></p>
-        </div>
-      </article>
 
       <article class="row">
         <div class="row-title">
@@ -562,15 +579,8 @@
           <p class="row-meta">Deep Learning (CSCI 5527) &middot; Spring 2026 &middot; team project</p>
         </div>
         <div class="row-body">
-          <p>A classifier for medical images should be able to say &ldquo;not sure&rdquo; and pass the case to a clinician. I built our experiment pipeline, which scores every prediction with ten confidence measures plus MC Dropout and tracks how the error rate falls as the model abstains on more cases. We ran it on PathMNIST, ISIC 2019 skin lesions, and CheXpert chest X-rays, and stress-tested it with corrupted inputs (noise, blur, brightness, contrast) and with classes held out of training. The best confidence measure was different on each dataset. Weighting each error by its clinical severity raised the risk 2.5 times on ISIC (AURC 0.093 to 0.235) and 3.6 times on CheXpert, so plain error rates understate what the mistakes cost. I also fixed an MC Dropout bug that left batch norm in training mode, which had pulled MC Dropout accuracy on ISIC down to 33% (76% after the fix).</p>
-          <figure class="plot">
-            <a href="assets/img/sc-tsne.jpg"><img src="assets/img/sc-tsne.jpg" width="1600" height="408" loading="lazy" decoding="async" alt="Three t-SNE scatter plots of 2,000 ISIC 2019 test images. Left, colored by lesion class, the classes form overlapping clusters. Middle, colored by the model's confidence, low-confidence points are more common where classes overlap. Right, colored by correctness, errors are more common in those same regions."></a>
-            <figcaption>2,000 ISIC 2019 test images, embedded with t-SNE from the network's penultimate layer and colored by class, by the model's confidence, and by whether the prediction was right.</figcaption>
-          </figure>
-          <figure class="plot">
-            <a href="assets/img/sc-weighted-risk.png"><img src="assets/img/sc-weighted-risk.png" width="1400" height="460" loading="lazy" decoding="async" alt="Two coverage-risk plots for four confidence measures on ISIC 2019. On the left, the plain error rate rises from near 0 to about 0.25 as coverage goes to 100 percent. On the right, the same curves weighted by clinical severity rise to about 0.6. Energy is the worst measure in both."></a>
-            <figcaption>Risk as the model keeps more of the ISIC 2019 test set (coverage), unweighted and weighted by clinical severity.</figcaption>
-          </figure>
+          <p>We tested what happens when an image classifier can defer a decision. I built the evaluation pipeline and traced an unexpected drop in accuracy to a batch normalization setting.</p>
+          <p class="row-links"><a href="confidence.html">Results, plots and runnable examples</a></p>
           <p class="tags"><span>PyTorch</span><span>ResNet-18</span><span>MC Dropout</span><span>Calibration</span><span>Distribution shift</span></p>
         </div>
       </article>

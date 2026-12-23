@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>EEG before seizure onset · Maryam Kameli</title>
+<meta name="description" content="A retrospective test on matched EEG clips from 12 children with each child held out in turn.">
+<meta name="author" content="Maryam Kameli">
+
+<script>
+  try {
+    var t = localStorage.getItem("theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fcfaf5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#201e1a" media="(prefers-color-scheme: dark)">
+
+<link rel="canonical" href="https://maryamkameli.github.io/eeg.html">
+<link rel="icon" type="image/svg+xml" href="lab/initial.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..650;1,6..72,400..650&amp;family=Source+Sans+3:wght@400..700&amp;display=swap" rel="stylesheet">
+
+<!-- EDIT: bump the ?v= number whenever you change style.css or main.js, so browsers load the new file -->
+<link rel="stylesheet" href="style.css?v=20261217blue">
+<link rel="stylesheet" href="maryam.css?v=20261217type">
+<link rel="stylesheet" href="studies/studies.css?v=1">
+<link rel="stylesheet" href="research/site.css?v=26d">
+<script defer src="lab/eeg.js?v=27b"></script>
+<link rel="stylesheet" href="lab/print.css?v=27b">
+</head>
+
+<body class="paper notebook">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-name" href="./">Maryam Kameli</a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Site">
+      <a href="./#research">Projects</a>
+      <a href="./#publications">Publications</a>
+      <a href="projects.html">Studio</a>
+      <a href="studies.html">Studies</a>
+      <a href="./#news">News</a>
+      <a href="assets/cv.pdf?v=20261217academic">CV</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M4.4 12H2M22 12h-2.4M6.0 6.0 4.3 4.3M19.7 19.7 18 18M18 6.0l1.7-1.7M4.3 19.7 6.0 18"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.2A8.2 8.2 0 0 1 9.8 3.8a8.4 8.4 0 1 0 10.4 10.4z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+<header class="notebook-head">
+ <a class="back" href="./#eeg">← Maryam Kameli</a>
+ <h1>What can an EEG tell us an hour before a seizure?</h1>
+ <p>In my undergraduate thesis I compared three neural networks. I revisited that question with a new test on public pediatric recordings. This time I wanted to know how well a model would do on a child it had never seen.</p>
+ <p class="paper-note">Independent reanalysis · December 2026 · CHB-MIT Scalp EEG Database</p>
+</header>
+<section class="data-story"><h2>How well did each model do?</h2>
+<p>I paired one pre-seizure clip with one control clip for each of 12 children. At the one-hour lead the bidirectional LSTM classified 14 clips correctly. The other two models each got 13 right. The difference is a single decision, and all three uncertainty intervals include 50%.</p>
+<figure class="eeg-table">
+<div class="options" id="horizons" role="group" aria-label="Minutes between clip end and onset"><button type="button" value="0" aria-pressed="true">60 min</button><button type="button" value="1" aria-pressed="false">30 min</button><button type="button" value="2" aria-pressed="false">5 min</button></div>
+<table><thead><tr><th scope="col">Model</th><th scope="col">Correct</th><th scope="col">Accuracy</th><th scope="col" class="whisker">0% &nbsp; &nbsp; &nbsp; 50% &nbsp; &nbsp; &nbsp; 100%</th><th scope="col">AUROC</th></tr></thead>
+<tbody><tr><th scope="row">CNN</th><td>13 / 24</td><td><strong>54.2%</strong></td><td class="whisker"><span style="--low:41.667%;--wide:25.0%;--score:54.167%"></span></td><td>0.590</td></tr><tr><th scope="row">LSTM</th><td>13 / 24</td><td><strong>54.2%</strong></td><td class="whisker"><span style="--low:37.5%;--wide:33.333%;--score:54.167%"></span></td><td>0.597</td></tr><tr><th scope="row">BiLSTM</th><td>14 / 24</td><td><strong>58.3%</strong></td><td class="whisker"><span style="--low:37.5%;--wide:41.667%;--score:58.333%"></span></td><td>0.611</td></tr></tbody><tbody hidden><tr><th scope="row">CNN</th><td>13 / 24</td><td><strong>54.2%</strong></td><td class="whisker"><span style="--low:37.5%;--wide:33.333%;--score:54.167%"></span></td><td>0.444</td></tr><tr><th scope="row">LSTM</th><td>14 / 24</td><td><strong>58.3%</strong></td><td class="whisker"><span style="--low:41.667%;--wide:33.333%;--score:58.333%"></span></td><td>0.451</td></tr><tr><th scope="row">BiLSTM</th><td>11 / 24</td><td><strong>45.8%</strong></td><td class="whisker"><span style="--low:37.5%;--wide:12.5%;--score:45.833%"></span></td><td>0.444</td></tr></tbody><tbody hidden><tr><th scope="row">CNN</th><td>7 / 24</td><td><strong>29.2%</strong></td><td class="whisker"><span style="--low:16.667%;--wide:25.0%;--score:29.166999999999998%"></span></td><td>0.340</td></tr><tr><th scope="row">LSTM</th><td>8 / 24</td><td><strong>33.3%</strong></td><td class="whisker"><span style="--low:20.833%;--wide:25.0%;--score:33.333%"></span></td><td>0.299</td></tr><tr><th scope="row">BiLSTM</th><td>8 / 24</td><td><strong>33.3%</strong></td><td class="whisker"><span style="--low:20.833%;--wide:25.0%;--score:33.333%"></span></td><td>0.396</td></tr></tbody>
+</table>
+<output id="eeg-summary" aria-live="polite"></output>
+<figcaption>Each point is an accuracy estimate. The bars show the central 95% of 10,000 bootstrap resamples of the 12 held-out child pairs. This describes variation in those predictions. It does not include retraining variability. AUROC measures ranking across pooled held-out predictions.</figcaption>
+</figure>
+<h2>What did the networks see?</h2>
+<figure class="timing"><div class="rail-eeg"><span id="clip-bar"></span><b id="clip-text">−63 to −60 min</b></div>
+<div class="time-labels"><span>−65 min</span><span>−45</span><span>−30</span><span>−15</span><span>Onset</span></div>
+<figcaption>Each colored segment is three minutes long. The gap to the right is the lead time. No samples after the end of the segment enter the model.</figcaption></figure>
+<p>I used eight bilateral EEG channels sampled at 256 Hz. Each two-second epoch becomes 40 numbers, one log-power value for each channel in five frequency bands from 1 to 45 Hz. I separated the three-minute clip into six 30-second sequences. The models process 15 epochs at a time.</p>
+<p>The CNN learns short local patterns. The LSTM reads each sequence forward. The bidirectional LSTM also reads the same 30 seconds backward. Both directions stop at the edge of the available data.</p>
+<h2>Did the same frequencies change in every child?</h2>
+<p>An hour before onset, the median difference in the slowest band was −2.79 dB. Some children showed an increase. I wanted to see how often a group average might hide changes in opposite directions.</p>
+<figure id="bands"><div class="spectra"><span>Band (Hz)</span>
+<strong>60 min</strong>
+<strong>30 min</strong>
+<strong>5 min</strong>
+<span>1–4</span>
+<div role="img" aria-label="60 min, 1 to 4 Hz. Median -2.79 dB, middle half from -7.07 to 0.95 dB." title="60 min, 1 to 4 Hz. Median -2.79 dB, middle half from -7.07 to 0.95 dB."><i style="left:14.665%;width:40.085%"></i><b style="left:36.035%"></b></div>
+<div role="img" aria-label="30 min, 1 to 4 Hz. Median 0.33 dB, middle half from -3.10 to 1.77 dB." title="30 min, 1 to 4 Hz. Median 0.33 dB, middle half from -3.10 to 1.77 dB."><i style="left:34.490%;width:24.380%"></i><b style="left:51.635%"></b></div>
+<div role="img" aria-label="5 min, 1 to 4 Hz. Median 0.31 dB, middle half from -4.68 to 1.98 dB." title="5 min, 1 to 4 Hz. Median 0.31 dB, middle half from -4.68 to 1.98 dB."><i style="left:26.580%;width:33.335%"></i><b style="left:51.550%"></b></div>
+<span>4–8</span>
+<div role="img" aria-label="60 min, 4 to 8 Hz. Median -0.85 dB, middle half from -3.65 to 0.88 dB." title="60 min, 4 to 8 Hz. Median -0.85 dB, middle half from -3.65 to 0.88 dB."><i style="left:31.750%;width:22.670%"></i><b style="left:45.725%"></b></div>
+<div role="img" aria-label="30 min, 4 to 8 Hz. Median 0.28 dB, middle half from -1.87 to 1.17 dB." title="30 min, 4 to 8 Hz. Median 0.28 dB, middle half from -1.87 to 1.17 dB."><i style="left:40.650%;width:15.210%"></i><b style="left:51.380%"></b></div>
+<div role="img" aria-label="5 min, 4 to 8 Hz. Median -0.38 dB, middle half from -3.42 to 2.68 dB." title="5 min, 4 to 8 Hz. Median -0.38 dB, middle half from -3.42 to 2.68 dB."><i style="left:32.895%;width:30.525%"></i><b style="left:48.115%"></b></div>
+<span>8–13</span>
+<div role="img" aria-label="60 min, 8 to 13 Hz. Median 0.34 dB, middle half from -2.42 to 1.90 dB." title="60 min, 8 to 13 Hz. Median 0.34 dB, middle half from -2.42 to 1.90 dB."><i style="left:37.910%;width:21.575%"></i><b style="left:51.705%"></b></div>
+<div role="img" aria-label="30 min, 8 to 13 Hz. Median 0.55 dB, middle half from -1.04 to 3.03 dB." title="30 min, 8 to 13 Hz. Median 0.55 dB, middle half from -1.04 to 3.03 dB."><i style="left:44.790%;width:20.345%"></i><b style="left:52.740%"></b></div>
+<div role="img" aria-label="5 min, 8 to 13 Hz. Median 0.60 dB, middle half from -1.48 to 3.19 dB." title="5 min, 8 to 13 Hz. Median 0.60 dB, middle half from -1.48 to 3.19 dB."><i style="left:42.580%;width:23.390%"></i><b style="left:53.005%"></b></div>
+<span>13–30</span>
+<div role="img" aria-label="60 min, 13 to 30 Hz. Median -0.87 dB, middle half from -3.62 to 2.64 dB." title="60 min, 13 to 30 Hz. Median -0.87 dB, middle half from -3.62 to 2.64 dB."><i style="left:31.880%;width:31.325%"></i><b style="left:45.660%"></b></div>
+<div role="img" aria-label="30 min, 13 to 30 Hz. Median -0.58 dB, middle half from -2.59 to 4.51 dB." title="30 min, 13 to 30 Hz. Median -0.58 dB, middle half from -2.59 to 4.51 dB."><i style="left:37.035%;width:35.525%"></i><b style="left:47.110%"></b></div>
+<div role="img" aria-label="5 min, 13 to 30 Hz. Median 0.34 dB, middle half from -2.98 to 4.10 dB." title="5 min, 13 to 30 Hz. Median 0.34 dB, middle half from -2.98 to 4.10 dB."><i style="left:35.085%;width:35.395%"></i><b style="left:51.675%"></b></div>
+<span>30–45</span>
+<div role="img" aria-label="60 min, 30 to 45 Hz. Median -1.43 dB, middle half from -5.72 to 2.77 dB." title="60 min, 30 to 45 Hz. Median -1.43 dB, middle half from -5.72 to 2.77 dB."><i style="left:21.380%;width:42.450%"></i><b style="left:42.860%"></b></div>
+<div role="img" aria-label="30 min, 30 to 45 Hz. Median -0.90 dB, middle half from -3.24 to 8.39 dB." title="30 min, 30 to 45 Hz. Median -0.90 dB, middle half from -3.24 to 8.39 dB."><i style="left:33.780%;width:58.175%"></i><b style="left:45.505%"></b></div>
+<div role="img" aria-label="5 min, 30 to 45 Hz. Median -0.34 dB, middle half from -4.36 to 8.01 dB." title="5 min, 30 to 45 Hz. Median -0.34 dB, middle half from -4.36 to 8.01 dB."><i style="left:28.205%;width:61.835%"></i><b style="left:48.295%"></b></div>
+<span>dB</span><small><span>−10</span><span>0</span><span>10</span></small><small><span>−10</span><span>0</span><span>10</span></small><small><span>−10</span><span>0</span><span>10</span></small>
+</div>
+<figcaption>I subtracted each child’s control log power from their pre-seizure log power, then averaged over channels and two-second epochs. Dots mark the median across 12 children. Lines span the middle 50% of differences. Each line crosses zero, so the direction varied across children in every band. <a href="lab/eeg-bands.csv" download>Values</a> · <a href="lab/chb_bands.py" download>Analysis</a></figcaption></figure>
+<h2>Keeping the test child out of training</h2>
+<p>I used one recording case per child with a listed age below 18 and excluded the repeat case. Of 19 candidate cases, 12 met the timing and control rules. For each child I chose the first eligible seizure after two hours without a recorded seizure. I matched it to an eligible control time as close as possible in time of day, at least two hours from a recorded seizure on either side.</p>
+<p>For each lead time I trained on 11 children, then scored the remaining child. I repeated this 12 times. Standardization used the training children alone. I averaged the six sequence probabilities and three fixed seeds, then applied a threshold of 0.5 per clip. The three lead times reuse the same events.</p>
+<details class="methods"><summary>Recording gaps and model settings</summary><p>Each input lies inside one EDF file. In the two hours preceding an anchor I rejected gaps over 60 seconds. The control also requires two hours of subsequent coverage with the same gap rule. Short gaps outside a clip can still obscure an event.</p><p>The bands were 1–4, 4–8, 8–13, 13–30 and 30–45 Hz, with the upper boundary excluded. I used two width-three convolution layers with 16 channels, an LSTM with 16 units, or eight units per direction for the BiLSTM. All three used a linear output, Adam for 20 epochs and seeds 17, 41 and 73. The scripts and results include every tested lead time.</p></details>
+<h2>What I would change next</h2>
+<p>The sample is small, and at five minutes all three classifiers scored below 50%. I would investigate that reversal on independent recordings before drawing a conclusion about timing. Selecting a model after seeing these scores could easily overstate its performance.</p>
+<p>This experiment asks whether a model can distinguish two kinds of clips in a balanced sample. It does not test a continuous warning system. That would require uninterrupted monitoring, seizure-level sensitivity, false alarms per day and time in warning. These results have no clinical use.</p>
+<h2>Reproduce the analysis</h2>
+<p>Run <code>python chb_data.py</code>, then <code>python chb_models.py</code> in the same directory. The first script reads the necessary byte ranges from PhysioNet. The second writes aggregate metrics for all nine comparisons. Run <code>python chb_bands.py</code> for the frequency plot.</p>
+<div class="sources"><a href="lab/chb_data.py" download>Data selection</a><a href="lab/chb_models.py" download>Training and evaluation</a><a href="lab/eeg-results.csv" download>Results CSV</a></div>
+<p class="source-note">J. Guttag (2010), <a href="https://physionet.org/content/chbmit/1.0.0/">CHB-MIT Scalp EEG Database</a>, version 1.0.0. PhysioNet. <a href="https://doi.org/10.13026/C2K01R">doi:10.13026/C2K01R</a>. Original data under the <a href="https://opendatacommons.org/licenses/by/1-0/">Open Data Commons Attribution License</a>. This page reports derived summaries only.</p>
+</section>
+</div>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p><a href="mailto:kamel026@umn.edu">kamel026@umn.edu</a></p>
+    <p class="footer-links">
+      <a href="./">Home</a>
+      <a href="https://scholar.google.com/citations?user=oxiSefEAAAAJ">Scholar</a>
+      <a href="https://github.com/maryamkameli">GitHub</a>
+    </p>
+    <p class="footer-note">Last updated December 2026</p>
+  </div>
+</footer>
+
+<p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
+<script src="main.js?v=20261216c"></script>
+</body>
+</html>

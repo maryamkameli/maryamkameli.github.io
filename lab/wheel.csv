@@ -1,0 +1,4 @@
+samples_per_pixel,linear_rgb_rmse_vs_128
+1,0.3299435
+8,0.1171593
+32,0.0642040

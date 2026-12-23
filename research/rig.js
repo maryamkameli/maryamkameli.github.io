@@ -36,13 +36,13 @@
     ctx.lineJoin='round';ctx.lineCap='round';
     for(let i=-10;i<=10;i++){
       const u=i*.135, z=Math.sqrt(Math.max(0,1.83-u*u));
-      path([[u,.11,-z],[u,.11,z]],'#bae5ff13');
-      path([[z,.11,u],[-z,.11,u]],'#bae5ff13');
+      path([[u,.11,-z],[u,.11,z]],'#90765b24');
+      path([[z,.11,u],[-z,.11,u]],'#90765b24');
     }
-    ring(1.35,.11,'#84c6ff55');ring(.60,.11,'#84c6ff40');
+    ring(1.35,.11,'#83674e64');ring(.60,.11,'#9a7a534a');
     for(let i=0;i<90;i++){
       const v=[Math.cos(i*PI/45),0,Math.sin(i*PI/45)];
-      path([along([0,.11,0],v,1.35),along([0,.11,0],v,i%5===0?1.3:1.33)],'#84b7ff77');
+      path([along([0,.11,0],v,1.35),along([0,.11,0],v,i%5===0?1.3:1.33)],'#6c665791');
     }
     const order=points.map(([id,c,axis,med],i)=>{
       const aimed=unit(c.map(v=>-v));
@@ -54,42 +54,42 @@
     for(const o of order){
       const {c,axis,ray,end,i}=o;
       const foot=[c[0],.11,c[2]];
-      path([c,foot],'#8dbcec55',.75);dot(project(foot),1.6,'#9dbfe890');
+      path([c,foot],'#a78d7175',.75);dot(project(foot),1.6,'#9a705fac');
       if(!axis)continue;
-      const active=i===index, hue=active?'#ffbd74':'#62ddff';
-      path([c,end],active?hue:blend>.5?'#61d9ff55':'#a0c8ff6e',active?2:.85);
-      if(blend<.995)dot(project(end),active?3:1.9,active?hue:'#96ceff');
+      const active=i===index, hue=active?'#bc451b':'#3e7063';
+      path([c,end],active?hue:blend>.5?'#50847188':'#5c665f88',active?2:.85);
+      if(blend<.995)dot(project(end),active?3:1.9,active?hue:'#276958');
       if(active){
         const before=along(c,axis,norm(c));
-        ctx.setLineDash([4,5]);path([c,blend>.5?before:[0,0,0]],'#ffd29a9c',1.3);ctx.setLineDash([]);
-        path([before,c,[0,0,0]],null,0,'#ffc07415');
+        ctx.setLineDash([4,5]);path([c,blend>.5?before:[0,0,0]],'#a5483acc',1.3);ctx.setLineDash([]);
+        path([before,c,[0,0,0]],null,0,'#cd923626');
       }
     }
-    ring(.095,0,'#acebff99');ring(.045,0,'#b5edff');
+    ring(.095,0,'#59746499');ring(.045,0,'#457166');
     const origin=project([0,0,0]);
-    ctx.shadowColor='#68edff';ctx.shadowBlur=9;dot(origin,4.2,'#ecffff');ctx.shadowBlur=0;
-    stroke([origin,[344,157],[389,157]],'#e4f5ffbd',.9);
-    ctx.fillStyle='#d7eeff';ctx.font='12px ui-monospace, monospace';ctx.fillText('HEAD',350,151);
+    ctx.shadowColor='#9f5520';ctx.shadowBlur=0;dot(origin,4.2,'#701f0f');ctx.shadowBlur=0;
+    stroke([origin,[344,157],[389,157]],'#5b544bdd',.9);
+    ctx.fillStyle='#201912';ctx.font='12px ui-monospace, monospace';ctx.fillText('HEAD',350,151);
     for(const {id,c,i,screen,axis,ray} of [...order.filter(o=>o.i!==index),order.find(o=>o.i===index)]){
       const active=i===index;
       const right=unit(cross(ray,[0,1,0])),up=unit(cross(right,ray));
-      const color=active?'#ffc181':axis?'#a3e9ff':'#7c89a5';
+      const color=active?'#9a3c20':axis?'#2b4f46':'#5b483e';
       if(!axis){
         ctx.strokeStyle=color;ctx.lineWidth=1.3;
         ctx.beginPath();ctx.arc(screen[0],screen[1],5.2,0,PI*2);ctx.stroke();continue;
       }
       const plane=(d,x,y)=>[[-x,-y],[x,-y],[x,y],[-x,y]].map(([u,v])=>along(along(along(c,ray,d),right,u),up,v));
       const base=plane(-.026,.033,.025),front=plane(.017,.033,.025),frame=plane(.115,.075,.055);
-      path([...frame,frame[0]],active?'#ffca82':'#59bded96',.86,active?'#ffcd8b24':'#59c4ff0b');
-      frame.forEach(pt=>path([c,pt],active?'#ffca82':'#59bdeda0',.8));
-      path(front,color,1,active?'#d3813c':'#2f6492');
-      front.forEach((pt,j)=>path([pt,base[j],base[(j+1)%4],front[(j+1)%4]],color,.7,active?'#ab662a':'#295877'));
-      path(base,color,.95,active?'#ffb665':'#112f52');
+      path([...frame,frame[0]],active?'#a14322':'#36615899',.86,active?'#d29d5926':'#7f968522');
+      frame.forEach(pt=>path([c,pt],active?'#a14322':'#35574799',.8));
+      path(front,color,1,active?'#bb5f39':'#94b6a7');
+      front.forEach((pt,j)=>path([pt,base[j],base[(j+1)%4],front[(j+1)%4]],color,.7,active?'#d27838':'#8fa198'));
+      path(base,color,.95,active?'#d58d59':'#d8e0d6');
       if(active){
         const [x,y]=screen, side=x<320?-1:1, bx=x+side*21, by=y>187?y+24:y-25;
         stroke([[x,y],[bx,by]],color,1.2);
         ctx.fillStyle=color;ctx.fillRect(bx-15,by-10,30,20);
-        ctx.font='bold 13px ui-monospace, monospace';ctx.fillStyle='#081a32';ctx.textAlign='center';ctx.fillText(fixed(id),bx,by+4);ctx.textAlign='start';
+        ctx.font='bold 13px ui-monospace, monospace';ctx.fillStyle='#fff6e1';ctx.textAlign='center';ctx.fillText(fixed(id),bx,by+4);ctx.textAlign='start';
       }
     }
   }

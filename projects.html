@@ -15,8 +15,8 @@
   } catch (e) {}
 </script>
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#edf4ff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a1732" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fcfaf5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#201e1a" media="(prefers-color-scheme: dark)">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Maryam Kameli · Research and visualization">
@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://maryamkameli.github.io/projects.html">
-<link rel="icon" type="image/svg+xml" href="assets/mk-icon.svg">
+<link rel="icon" type="image/svg+xml" href="lab/initial.svg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,6 +41,7 @@
 <script defer src="maryam.js?v=20261217blue"></script>
 <link rel="stylesheet" href="studies/studies.css?v=1">
 <link rel="stylesheet" href="research/site.css?v=26d">
+<link rel="stylesheet" href="lab/print.css?v=27b">
 </head>
 
 <body class="studio">
@@ -48,13 +49,13 @@
 
 <header class="nav" id="nav">
   <div class="nav-inner">
-    <a class="nav-name" href="./"><img class="monogram" src="assets/mk.svg" width="54" height="32" alt="">Maryam Kameli</a>
+    <a class="nav-name" href="./">Maryam Kameli</a>
 
     <nav class="nav-links" id="navLinks" aria-label="Site">
       <a href="./">Home</a>
       <a href="#experiments">Research</a>
       <a href="#reel">Studio</a>
-      <a href="#unreal">Studies</a>
+      <a href="studies.html">Studies</a>
       <a href="#arc">Arc &amp; Pace</a>
       <a href="#more">More work</a>
     </nav>
@@ -73,7 +74,7 @@
 
 <main id="main"><div class="wrap">
 <section id="experiments" class="gallery" aria-labelledby="exp-title">
-  <div class="row-title"><h1 id="exp-title">Research projects</h1><a href="./#research">All research ↗</a></div>
+  <div class="row-title"><h1 id="exp-title">Research projects</h1><a href="./#research">All research</a></div>
   <div class="project-strip">
     <a href="avatars.html#rig"><div class="preview"><svg viewBox="429 0 265 262" aria-hidden="true" focusable="false" style="aspect-ratio:265/262"><image href="assets/img/avatar-heldout.jpg" width="2000" height="603"/></svg><svg viewBox="429 270 265 262" aria-hidden="true" focusable="false" style="aspect-ratio:265/262"><image href="assets/img/avatar-heldout.jpg" width="2000" height="603"/></svg></div><b>My 25-camera avatar</b><span>Rotate the capture rig and inspect seven held-out views.</span></a>
     <a href="npr.html#findings"><div class="preview walk-print"><img loading="lazy" src="assets/video/npr-poster.jpg" alt="A line drawing of the museum during travel"></div><b>Walking through a sketch</b><span>Explore 8,905 pointing judgments across three ways of moving.</span></a>
@@ -81,6 +82,7 @@
   </div>
 </section>
 
+<p class="more-tests"><a href="studies.html">Seven smaller studies in rendering, motion and robotics →</a> &nbsp; <a href="eeg.html">EEG reanalysis →</a></p>
 <section class="gallery" id="reel">
   <div class="studio-grid" id="studio">
     <div class="story-text">
@@ -237,10 +239,10 @@
   <p class="kicker">C++17 &nbsp; / &nbsp; WebGL 2</p>
   <div class="lead"><h2>Arc &amp; Pace</h2><p class="caption">I built a wheel and pocket timer from parametric profiles in Python and wrote a multithreaded software rasterizer to render this film. Each interactive model uses nine draw calls.</p></div>
   <video controls playsinline preload="none" width="1920" height="1080" poster="arc-pace/bronze-detail-web.jpg" aria-label="Silent reel of a silver and bronze wheel followed by a pocket timer"><source src="arc-pace/reel.mp4" type="video/mp4"></video>
-  <div class="strip"><span>C++ rasterizer &nbsp; · &nbsp; 24 seconds</span><div class="actions"><a href="arc-pace/index.html#wheel">Rotate the wheel ↗</a><a href="arc-pace/index.html#timer">Inspect the timer ↗</a></div></div>
+  <div class="strip"><span>C++ rasterizer &nbsp; · &nbsp; 24 seconds</span><div class="actions"><a href="arc-pace/index.html#wheel">Rotate the wheel</a><a href="arc-pace/index.html#timer">Inspect the timer</a></div></div>
 </section>
 <section class="gallery" id="more">
-  <div class="row-title"><h2>More work</h2><a href="automotive/files.html">Technical notes &amp; source files ↗</a></div>
+  <div class="row-title"><h2>More work</h2><a href="automotive/files.html">Technical notes &amp; source files</a></div>
   <div class="list">
     <a id="humans" href="avatars.html">Digital humans</a><a id="rendering" href="demos/raytracer/index.html">Interactive ray tracer</a>
     <a id="realtime" href="assets/video/maze-full.mp4">OpenGL maze film</a><a href="index.html#quest-room">Quest Pro environment</a>

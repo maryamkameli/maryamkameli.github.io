@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Small studies · Maryam Kameli</title>
+<meta name="description" content="Interactive graphics, scene reconstruction, motion, rendering and robot control experiments.">
+<meta name="author" content="Maryam Kameli">
+
+<script>
+  try {
+    var t = localStorage.getItem("theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fcfaf5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#201e1a" media="(prefers-color-scheme: dark)">
+
+<link rel="canonical" href="https://maryamkameli.github.io/studies.html">
+<link rel="icon" type="image/svg+xml" href="lab/initial.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..650;1,6..72,400..650&amp;family=Source+Sans+3:wght@400..700&amp;display=swap" rel="stylesheet">
+
+<!-- EDIT: bump the ?v= number whenever you change style.css or main.js, so browsers load the new file -->
+<link rel="stylesheet" href="style.css?v=20261217blue">
+<link rel="stylesheet" href="maryam.css?v=20261217type">
+<link rel="stylesheet" href="studies/studies.css?v=1">
+<link rel="stylesheet" href="research/site.css?v=26d">
+<script defer src="lab/figures.js?v=27b"></script>
+<script defer src="lab/portrait.js?v=27b"></script>
+<script defer src="lab/robot.js?v=27b"></script>
+<link rel="stylesheet" href="lab/print.css?v=27b">
+</head>
+
+<body class="paper notebook">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-name" href="./">Maryam Kameli</a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Site">
+      <a href="./#research">Projects</a>
+      <a href="./#publications">Publications</a>
+      <a href="projects.html">Studio</a>
+      <a href="studies.html">Studies</a>
+      <a href="./#news">News</a>
+      <a href="assets/cv.pdf?v=20261217academic">CV</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M4.4 12H2M22 12h-2.4M6.0 6.0 4.3 4.3M19.7 19.7 18 18M18 6.0l1.7-1.7M4.3 19.7 6.0 18"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.2A8.2 8.2 0 0 1 9.8 3.8a8.4 8.4 0 1 0 10.4 10.4z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+<header class="notebook-head">
+ <h1>Small studies</h1>
+ <p>I kept coming back to a few questions while working on my larger projects. Here are the experiments I built to answer them.</p>
+ <nav aria-label="Study index" class="index-links">
+ <a href="#wheel">Wheel</a><a href="#reconstruction">Sunroom</a><a href="#motion">Motion</a><a href="#fovea">Peripheral vision</a>
+ <a href="#character">Splat portrait</a><a href="#drive">Teleoperation</a><a href="#muscle">Muscle signals</a>
+ </nav>
+</header>
+<section class="entry" id="wheel">
+ <div class="story-copy">
+  <div class="number">Study 1</div>
+  <h2>How much noise is left in the spokes?</h2>
+  <p>The thin rim of light on the wheel was the first thing I looked at. The grain in the tire and its shadow took longer to settle.</p>
+<p>I brought my 83,088-triangle wheel into Mitsuba 3, rebuilt the materials and lit it with four softboxes. The camera and lights stay fixed. At 32 samples per pixel the linear RGB error was 0.064, down from 0.330 at one sample.</p>
+  <p class="sources"><a href="lab/wheel.py" download>Renderer</a><a href="arc-pace/wheel.glb" download>Wheel mesh</a><a href="lab/wheel.csv" download>Errors</a><a href="projects.html#lighting">Unreal renders</a></p>
+ </div>
+ <figure>
+  <img id="motor" width="864" height="576" src="lab/wheel-128.jpg" alt="My split-spoke wheel under four studio lights, rendered at 128 samples per pixel"><div class="options" id="samples" role="group" aria-label="Samples per pixel"><button type="button" value="0" aria-pressed="false">1</button><button type="button" value="1" aria-pressed="false">8</button><button type="button" value="2" aria-pressed="false">32</button><button type="button" value="3" aria-pressed="true">128 samples</button></div>
+  <output id="wheel-status">128 samples per pixel · reference render</output>
+  <figcaption>Root mean squared error (RMSE) uses an independently seeded 128-sample render as a finite reference. I measured it before tone mapping or JPEG compression.</figcaption>
+ </figure>
+</section>
+<section class="entry" id="reconstruction">
+ <div class="story-copy">
+  <div class="number">Study 2</div>
+  <h2>Rebuilding the sunroom from a camera move</h2>
+  <p>Could I recover the room from a walk through my Unreal scene? I matched SIFT features in the first and last frames, then triangulated their positions using the camera path and a 24 mm lens.</p>
+<p>Of 155 matches, 122 passed the depth and reprojection checks. I could match 80 of them in a separate middle frame. The median error there was <strong>0.45 pixels</strong> at 1920 × 1080. The 90th percentile was 1.43 pixels.</p>
+  <p class="sources"><a href="automotive/frames/walkthrough.mp4">Walkthrough</a><a href="lab/room.py" download>Python</a><a href="lab/cloud.csv" download>3D points</a><a href="lab/residuals.csv" download>Residuals</a></p>
+ </div>
+ <figure>
+  <canvas width="800" height="460" id="room-view" aria-label="Reconstructed 3D features and three camera positions"></canvas><div class="options" id="room-type" role="group" aria-label="Reconstruction"><button type="button" value="0" aria-pressed="true">Optical flow</button><button type="button" value="1" aria-pressed="false">Two-view geometry</button></div><label class="adjust">Rotate<input id="orbit" type="range" min="-180" max="180" value="18"></label>
+  <output id="room-status"></output>
+  <figcaption>The 715-point optical flow view uses additional frames for tracking. Only the two-view reconstruction was scored. This is a sparse reconstruction with known camera poses.</figcaption>
+ </figure>
+</section>
+<section class="entry" id="motion">
+ <div class="story-copy">
+  <div class="number">Study 3</div>
+  <h2>Where will the dancer be four frames from now?</h2>
+  <p>For my graphics project with Aaron Glick, we used ViTPose to track a dancer. I came back to that sequence to try two forecasts. One holds the last pose. The other extends each joint’s velocity over the previous four frames.</p>
+<p>At a four-frame lead, holding the pose gave a median error of <strong>51.39 px</strong>. Extrapolation gave <strong>72.20 px</strong>. A turn or a jittery wrist can send a linear forecast in the wrong direction.</p>
+  <p class="sources"><a href="assets/video/mocap-smoothing.mp4">Smoothing study</a><a href="lab/motion.py" download>Analysis</a><a href="lab/motion.csv" download>All horizons</a></p>
+ </div>
+ <figure>
+  <canvas width="800" height="460" id="motion-view" aria-label="Seventeen joints, predicted and observed, side by side"></canvas><div class="options" id="ahead" role="group" aria-label="Prediction horizon"><button type="button" value="0" aria-pressed="false">1 frame</button><button type="button" value="1" aria-pressed="true">4 frames</button><button type="button" value="2" aria-pressed="false">8 frames</button><button type="button" value="3" aria-pressed="false">12 frames</button></div><label class="adjust">Frame<input id="pose-time" type="range" min="4" max="77" value="28"></label>
+  <output id="pose-status"></output>
+  <figcaption>The viewer uses a 90-frame excerpt. Scores use all valid pairs from this sequence, averaging 17 joint distances before taking the median. The targets are estimated 2D poses, so tracker errors count too.</figcaption>
+ </figure>
+</section>
+<section class="entry" id="fovea">
+ <div class="story-copy">
+  <div class="number">Study 4</div>
+  <h2>Where should the network spend its work?</h2>
+  <p>I trained a small network on seven of my renders. It takes a 5 × 5 patch of intensities and predicts four corrections as the image doubles in resolution. I kept this museum frame out of training.</p>
+<p>At the center, a 96-pixel radius used <strong>12.5%</strong> of the neural evaluations. The central 96 × 96 crop reached 34.98 dB PSNR, the same as a full neural pass. The whole frame scored 32.92 dB against 34.38 dB for the full pass.</p>
+  <p class="sources"><a href="lab/focus.py" download>Training code</a><a href="lab/network.json" download>Weights</a><a href="lab/focus.csv" download>PSNR</a><a href="npr.html">Museum study</a></p>
+ </div>
+ <figure>
+  <canvas tabindex="0" width="640" height="360" id="focus-view" aria-label="Museum render with a circular high-resolution area. Drag it or use the arrow keys."></canvas><div class="options" id="radius" role="group" aria-label="Radius in output pixels"><button type="button" value="0" aria-pressed="false">Bilinear</button><button type="button" value="1" aria-pressed="false">48 px</button><button type="button" value="2" aria-pressed="true">96 px</button><button type="button" value="3" aria-pressed="false">160 px</button><button type="button" value="4" aria-pressed="false">Full</button></div>
+  <output id="focus-status"></output>
+  <figcaption>Drag the circle to move the focus. The pointer stands in for gaze. The network runs inside the circle and bilinear interpolation fills the rest. Patch counts measure work, not frame rate or perceptual quality.</figcaption>
+ </figure>
+</section>
+<section class="entry" id="character">
+ <div class="story-copy">
+  <div class="number">Study 5</div>
+  <h2>A face drawn with Gaussians</h2>
+  <p>My captured avatar has a trained appearance model. For this smaller rendering experiment I made a character from scratch, so I could move the eyes and jaw and change the number of primitives independently.</p>
+<p>I project each 3D point, scale its Gaussian footprint with depth and composite the footprints from back to front. Look at the edge of the curls as you turn the head and thin out the points.</p>
+  <p class="sources"><a href="lab/portrait.js">Renderer</a><a href="avatars.html#views">My captured avatar</a><a href="avatars.html#sequence">Preview the proposed study</a></p>
+ </div>
+ <figure>
+  <canvas width="800" height="460" id="splat-view" aria-label="A procedural curly-haired character rendered with 3D Gaussian primitives"></canvas><div class="options" id="density" role="group" aria-label="Point density"><button type="button" value="1" aria-pressed="true">All splats</button><button type="button" value="4" aria-pressed="false">Every fourth</button><button type="button" value="12" aria-pressed="false">Every twelfth</button></div><label class="adjust">Turn<input id="turn-head" type="range" min="-75" max="75" value="-16"></label><label class="adjust">Blink and smile<input id="expression" type="range" min="0" max="100" value="8"></label>
+  <output id="splat-status"></output>
+  <figcaption>This is a procedural rig with isotropic splats. My separate 25-camera reconstruction uses GaussianAvatars and a tracked FLAME mesh.</figcaption>
+ </figure>
+</section>
+<section class="entry" id="drive">
+ <div class="story-copy">
+  <div class="number">Study 6</div>
+  <h2>How far does the robot travel after I stop?</h2>
+  <p>When I worked on Pepper, I drove it by keyboard while it mapped the room. Here I’m testing what a delay between my command and a simulated robot does to a turn.</p>
+<p>Drive between the three dividers to the green dock. At 0.8 m/s a quarter-second delay adds <strong>20 cm</strong> before a stop takes effect. The simulation runs in 1/60-second steps and assumes instantaneous braking once the command arrives.</p>
+  <p class="sources"><a href="lab/robot.js">Simulation</a><a href="index.html#pub-robots">Pepper paper</a></p>
+ </div>
+ <figure>
+  <div class="drive-pair"><canvas width="640" height="480" id="route" tabindex="0" aria-label="Robot map. Use the arrow keys to drive."></canvas><canvas width="640" height="480" id="rover-view" aria-label="Forward view from the robot"></canvas></div>
+<div class="rover-input"><label>Delay <select id="lag"><option value="0">0 ms</option><option selected value="250">250 ms</option><option value="500">500 ms</option></select></label>
+<div class="drive-keys"><button data-drive="ArrowLeft" aria-label="Left">←</button><button data-drive="ArrowUp" aria-label="Up">↑</button><button data-drive="ArrowDown" aria-label="Down">↓</button><button data-drive="ArrowRight" aria-label="Right">→</button></div><button id="rover-reset">Reset</button><button hidden id="immersive">Enter VR</button></div><p id="overrun"></p>
+  <output id="rover-status"></output>
+  <figcaption>Hold the arrows or focus the map and use your keyboard. Changing delay starts a new run. On compatible WebXR browsers a thumbstick can steer in VR. The headset mode is experimental.</figcaption>
+ </figure>
+</section>
+<section class="entry" id="muscle">
+ <div class="story-copy">
+  <div class="number">Study 7</div>
+  <h2>What does smoothing do to a muscle burst?</h2>
+  <p>I designed high-density EMG recording hardware for the NeuroRemap Lab. To isolate the timing question here, I generated a noisy signal with two bursts and mapped the trailing root mean square (RMS) amplitude to the extension of a seated character’s knee.</p>
+<p>A longer window smooths the signal but changes when it first crosses the threshold. Move the time slider through the first burst, which starts at 220 ms.</p>
+  <p class="sources"><a href="lab/figures.js">Signal and motion code</a><a href="index.html#engineering">Recording hardware</a></p>
+ </div>
+ <figure>
+  <canvas width="800" height="460" id="leg-view" aria-label="Simulated signal, moving RMS envelope and linked knee joint"></canvas><div class="options" id="rms" role="group" aria-label="RMS window duration"><button type="button" value="0" aria-pressed="false">20 ms</button><button type="button" value="1" aria-pressed="true">80 ms</button><button type="button" value="2" aria-pressed="false">200 ms</button></div><label class="adjust">Time<input id="signal-time" type="range" min="0" max="1199" value="306"></label>
+  <output id="leg-status"></output>
+  <figcaption>Synthetic input at 1 kHz. I set the threshold to 0.30 in arbitrary units and capped the rotation at 65°. This illustrates filtering and animation only. No patient signals or clinical outcomes are involved.</figcaption>
+ </figure>
+</section><p class="end-link"><a href="eeg.html">Read my EEG replication notes →</a></p>
+</div>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p><a href="mailto:kamel026@umn.edu">kamel026@umn.edu</a></p>
+    <p class="footer-links">
+      <a href="./">Home</a>
+      <a href="https://scholar.google.com/citations?user=oxiSefEAAAAJ">Scholar</a>
+      <a href="https://github.com/maryamkameli">GitHub</a>
+    </p>
+    <p class="footer-note">Last updated December 2026</p>
+  </div>
+</footer>
+
+<p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
+<script src="main.js?v=20261216c"></script>
+</body>
+</html>

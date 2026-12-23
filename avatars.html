@@ -15,8 +15,8 @@
   } catch (e) {}
 </script>
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#edf4ff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a1732" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fcfaf5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#201e1a" media="(prefers-color-scheme: dark)">
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="Does avatar photorealism enhance social presence?">
@@ -29,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://maryamkameli.github.io/avatars.html">
-<link rel="icon" type="image/svg+xml" href="assets/mk-icon.svg">
+<link rel="icon" type="image/svg+xml" href="lab/initial.svg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,7 +43,9 @@
 <script defer src="studies/studies.js?v=26d"></script>
 <link rel="stylesheet" href="research/site.css?v=26d">
 <script defer src="research/layout.js?v=26d"></script>
-<script defer src="research/rig.js?v=26d"></script>
+<script defer src="research/rig.js?v=27b"></script>
+<script defer src="lab/orders.js?v=27b"></script>
+<link rel="stylesheet" href="lab/print.css?v=27b">
 </head>
 
 <body class="paper">
@@ -51,15 +53,15 @@
 
 <header class="nav" id="nav">
   <div class="nav-inner">
-    <a class="nav-name" href="./"><img class="monogram" src="assets/mk.svg" width="54" height="32" alt="">Maryam Kameli</a>
+    <a class="nav-name" href="./">Maryam Kameli</a>
 
     <nav class="nav-links" id="navLinks" aria-label="Site">
       <a href="./#research">Projects</a>
       <a href="./#publications">Publications</a>
-      <a href="projects.html">Portfolio</a>
+      <a href="projects.html">Studio</a>
+      <a href="studies.html">Studies</a>
       <a href="./#news">News</a>
-      <a href="./#about">About</a>
-      <a href="assets/cv.pdf?v=20261217academic">CV ↗</a>
+      <a href="assets/cv.pdf?v=20261217academic">CV</a>
     </nav>
 
     <div class="nav-actions">
@@ -88,7 +90,7 @@
       <a href="assets/papers/kameli2026avatar-photorealism.pdf">Paper (PDF)</a>
       <a href="#rig">Rotate the rig</a>
       <a href="#views">Compare seven views</a>
-      <a href="#study">Study design</a>
+      <a href="#study">Study design</a><a href="#sequence">Preview the nine conditions</a><a href="studies.html#character">Splat portrait</a>
       <a href="#cite">BibTeX</a>
     </p>
   </header>
@@ -150,7 +152,7 @@
       <p>I paired the original and reprojected calibration exports by frame and camera. For each of the 4,708 matched pairs I extracted the third column of each camera-to-world rotation matrix and took the inverse cosine of the clipped dot product. This measures a change in viewing direction. A roll about that direction would leave the measurement unchanged.</p>
       <p>The display uses rounded, normalized positions from a representative frame. The CSV contains camera summaries. The Python script takes a pair of calibration exports as input. I estimated the target by finding the point closest in least squares to the new optical axes. The cones illustrate direction only. Display numbers are local to this figure. The statistics use the full precision rotations from all matched frames, excluding the three unmatched views.</p>
     </details>
-    <div class="reading"><a href="research/axis-change.csv" download>Camera medians ↓</a><a href="research/axes.py" download>Python analysis ↓</a><a href="https://github.com/ShenhanQian/GaussianAvatars">GaussianAvatars ↗</a></div>
+    <div class="reading"><a href="research/axis-change.csv" download>Camera medians ↓</a><a href="research/axes.py" download>Python analysis ↓</a><a href="https://github.com/ShenhanQian/GaussianAvatars">GaussianAvatars</a></div>
   </section>
   <section class="proj-section" id="views" aria-labelledby="views-h">
     <h2 id="views-h">What did the cameras miss?</h2>
@@ -164,7 +166,7 @@
         <figure><div id="render"></div><figcaption>Gaussian avatar</figcaption></figure>
       </div>
       <div class="angles">
-        <div class="view-label"><strong id="view-number">View 1 of 7</strong><a href="assets/img/avatar-heldout.jpg">Original figure ↗</a></div>
+        <div class="view-label"><strong id="view-number">View 1 of 7</strong><a href="assets/img/avatar-heldout.jpg">Original figure</a></div>
         <div class="frames" role="group" aria-label="Held-out viewpoints"></div>
         <dl class="measurements" aria-live="polite" aria-atomic="true"></dl>
         <p class="fine">Face PSNR measures the face crop. The other three scores use the whole frame. A closer match gives higher PSNR and SSIM, and lower LPIPS.</p>
@@ -219,6 +221,25 @@
     </div>
   </section>
 
+  <section class="proj-section" id="sequence">
+    <h2>In what order should the nine scenes appear?</h2>
+    <div class="case-grid">
+      <figure>
+        <div class="crossed">
+          <img id="identity" src="assets/img/realism-captured.jpg" width="440" height="440" alt="Gaussian avatar of Maryam">
+          <div><small id="trial-count">Trial 1 of 9</small><strong id="trial-avatar">Captured avatar</strong><span id="trial-room">Captured room</span></div>
+        </div>
+        <div id="trial-order" class="options" aria-label="Select a trial" role="group"></div>
+        <div class="trial-controls"><button id="previous">Previous</button><label>Order <select id="order-id"></select></label><button id="next">Next</button></div>
+        <figcaption>Design preview using the three avatar references and room labels. No responses are collected. A VR session would require all nine matched scenes.</figcaption>
+      </figure>
+      <div class="proj-text"><p>I crossed three avatars with three room styles. Showing the captured avatar first every time could make the first impression part of what we measure.</p>
+        <p>I generated 18 orders, including reversed sequences, and assigned each order twice for 36 planned sessions. Across the schedule, each condition appears four times in each position. Each possible ordered pair of different conditions occurs four times in succession.</p>
+        <p>Try moving through one order and then switch to another. This tests the schedule for our proposed experiment. The effect on social presence remains an open question.</p>
+        <p class="sources"><a href="lab/orders.csv" download>36-session schedule</a><a href="lab/orders.py" download>Generate and verify</a></p>
+      </div>
+    </div>
+  </section>
   <section class="proj-section" id="cite" aria-labelledby="cite-h">
     <h2 id="cite-h">Cite</h2>
     <div class="proj-bib">

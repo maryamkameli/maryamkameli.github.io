@@ -17,8 +17,8 @@
   } catch (e) {}
 </script>
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#edf4ff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a1732" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fcfaf5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#201e1a" media="(prefers-color-scheme: dark)">
 
 
 <meta property="og:type" content="website">
@@ -32,7 +32,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://maryamkameli.github.io/">
-<link rel="icon" type="image/svg+xml" href="assets/mk-icon.svg">
+<link rel="icon" type="image/svg+xml" href="lab/initial.svg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,10 +68,11 @@
 <link rel="stylesheet" href="studies/studies.css?v=1">
 <script defer src="studies/studies.js?v=26d"></script>
 <link rel="stylesheet" href="research/site.css?v=26d">
-<script defer src="research/layout.js?v=26d"></script>
-<script defer src="research/rig.js?v=26d"></script>
+
+
 <script defer src="research/digits.js?v=26d"></script>
-<script defer src="research/graphs.js?v=26d"></script>
+<script defer src="research/graphs.js?v=27b"></script>
+<link rel="stylesheet" href="lab/print.css?v=27b">
 </head>
 
 <body class="home">
@@ -80,15 +81,15 @@
 <!-- ============================ NAV ============================ -->
 <header class="nav" id="nav">
   <div class="nav-inner">
-    <a class="nav-name" href="#top"><img class="monogram" src="assets/mk.svg" width="54" height="32" alt="">Maryam Kameli</a>
+    <a class="nav-name" href="#top">Maryam Kameli</a>
 
     <nav class="nav-links" id="navLinks" aria-label="Site">
-      <a href="#research">Projects</a>
+      <a href="#research">Work</a>
       <a href="#publications">Publications</a>
-      <a href="projects.html">Portfolio</a>
+      <a href="projects.html">Studio</a>
+      <a href="studies.html">Studies</a>
       <a href="#news">News</a>
-      <a href="#about">About</a>
-      <a href="assets/cv.pdf?v=20261217academic">CV ↗</a>
+      <a href="assets/cv.pdf?v=20261217academic">CV</a>
     </nav>
 
     <div class="nav-actions">
@@ -107,8 +108,6 @@
 <span id="top"></span>
 
 <section class="hello wrap" aria-labelledby="name">
-  <div class="intro">
-    <div class="who">
   <div class="faces" role="group" aria-label="My photo and the three avatars I made">
     <div class="prints">
       <div class="print">
@@ -126,45 +125,29 @@
     </div>
     <noscript><a href="#avatars">See the three avatars I built →</a></noscript>
   </div>
-      <div>
-        <h1 id="name">Maryam Kameli</h1>
-        <p>Computer Science PhD Candidate<br>University of Minnesota, Twin Cities</p>
-      </div>
-    </div>
-    <p class="lede">I study how people find their way in VR and what makes a digital face feel familiar.</p>
-    <p>I work with <a href="https://www-users.cse.umn.edu/~interran/">Victoria Interrante</a> on perception and rendering in the <a href="#about">Graphics and Visualization Lab</a>. I also study when a <a href="#confidence">classifier</a> should defer a prediction.</p>
+
+  <div class="intro">
+    <h1 id="name">Maryam Kameli</h1>
+    <p>I’m a PhD candidate in computer science at the <a href="https://cse.umn.edu/cs">University of Minnesota</a>. I work with <a href="https://www-users.cse.umn.edu/~interran/">Victoria Interrante</a> in the Graphics and Visualization Lab.</p>
+    <p>I study how people find their way in virtual environments. In one experiment, I turned a museum into a line drawing as visitors moved through it. Now I’m interested in how much detail we need to recognize a familiar face in VR.</p>
+    <p>I also work on <a href="#confidence">machine learning</a> and <a href="projects.html">rendering</a>. My <a href="studies.html">small studies</a> are short experiments you can try in the browser.</p>
         <ul class="links">
         <li><a href="mailto:kamel026@umn.edu">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="5" width="18.4" height="14" rx="2.2"/><path d="m3.4 6.5 8.6 6.2 8.6-6.2"/></svg>Email</a></li>
+          Email</a></li>
         <li><a href="assets/cv.pdf?v=20261217academic">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.2H7.2A2 2 0 0 0 5.2 5.2v13.6a2 2 0 0 0 2 2h9.6a2 2 0 0 0 2-2V8.2z"/><path d="M14 3.2v5h4.8"/></svg>CV</a></li>
+          CV</a></li>
         <li><a href="https://scholar.google.com/citations?user=oxiSefEAAAAJ">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 1.8 8.8 12 14.4l10.2-5.6z"/><path d="M5.6 11v5.1c0 1.9 2.9 3.4 6.4 3.4s6.4-1.5 6.4-3.4V11"/></svg>Google Scholar</a></li>
+          Google Scholar</a></li>
         <li><a href="https://github.com/maryamkameli">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 20.5c-4.4 1.3-4.4-2.3-6.2-2.8m12.4 5.1v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.3-1.4 5.3-6a4.7 4.7 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.7 4.5 5.6 4.8 5.6 4.8a4.3 4.3 0 0 0-.1 3.3A4.7 4.7 0 0 0 4.2 11.3c0 4.6 2.5 5.7 5.3 6-.4.4-.5.9-.5 1.5v3.5"/></svg>GitHub</a></li>
+          GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/maryam-kameli/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.4"/><path d="M7.3 10.2v6.6M7.3 7.4v.05M11.4 16.8v-6.6M11.4 13.1c0-1.6.9-2.6 2.4-2.6s2.5 1 2.5 2.7v3.6"/></svg>LinkedIn</a></li>
+          LinkedIn</a></li>
       </ul>
-
-  </div>
-  <div class="hero-study">
-    <figure class="rig">
-  <div class="rig-stage">
-    <div class="rig-title"><span>25 cameras</span><span>Drag to rotate</span></div>
-    <canvas width="1280" height="816" tabindex="0" aria-label="Camera layout. Drag or use the arrow keys to orbit. Choose a camera below to see how far it turned.">A reconstruction of the camera layout used for the avatar.</canvas>
-    <div class="rig-controls">
-      <div class="ray-mode tabset" role="group" aria-label="Compare camera axes"><button type="button" aria-pressed="false">Original</button><button type="button" aria-pressed="true">Re-aimed</button></div>
-      <button type="button" class="reset-rig" aria-label="Reset camera view" title="Reset camera view">↺</button>
-    </div>
-  </div>
-  <figcaption><select aria-label="Camera in the rig"></select><output aria-live="polite"></output><a href="avatars.html#rig">How it works ↗</a></figcaption>
-</figure>
-    <p class="rig-lead">I re-aimed the cameras in software to reconstruct my face. Switch to <em>Original</em> to see where they were looking.</p>
   </div>
 </section>
 <section class="section" id="research" aria-labelledby="research-h">
   <div class="wrap">
-    <h2 class="sec-title" id="research-h"><span>Selected projects</span></h2>
+    <h2 class="sec-title" id="research-h"><span>Selected work</span></h2>
     <article class="feature" id="npr">
       <figure class="wipe" data-wipe>
         <div class="wipe-stage" style="--pos:50%">
@@ -195,7 +178,7 @@
         <p>I wrote a shader that turns a museum into a line drawing while you move. When you stop, the color returns.</p>
         <p>In our 36-person study, people pointed back to previous stops more accurately than after teleporting. They also reported less post-tour sickness than after moving in full color.</p>
         <div class="result-pair"><div><b>11.59°</b>Sketch</div><div><b>15.10°</b>Teleport</div><span>Mean pointing error<br>34 participants</span></div>
-        <div class="reading"><a href="npr.html#findings">Explore results ↗</a><a href="npr.html#conditions">Compare walks</a><a href="https://ieeexplore.ieee.org/document/11755551">Paper</a></div>
+        <div class="reading"><a href="npr.html#findings">Explore results</a><a href="npr.html#conditions">Compare walks</a><a href="https://ieeexplore.ieee.org/document/11755551">Paper</a></div>
       </div>
     </article>
     <article class="feature" id="avatars">
@@ -230,7 +213,7 @@
         <h3><a href="avatars.html">One face, three avatars</a></h3>
         <p>My first render was blank. Cropping each frame around my head had moved the camera’s principal point. I reprojected the views around a tracked FLAME mesh and corrected lens distortion in the same pass.</p>
         <p>Face PSNR ranged from 17.6 to 25.5 dB across seven held-out examples. Our workshop paper proposes a separate study of how people perceive the three avatars.</p>
-        <div class="reading"><a href="avatars.html#views">Inspect seven views ↗</a><a href="avatars.html#rig">Camera geometry</a><a href="assets/papers/kameli2026avatar-photorealism.pdf">PDF</a></div>
+        <div class="reading"><a href="avatars.html#views">Inspect seven views</a><a href="avatars.html#rig">Camera geometry</a><a href="avatars.html#sequence">Study design</a><a href="assets/papers/kameli2026avatar-photorealism.pdf">PDF</a></div>
       </div>
     </article>
     <article class="feature" id="confidence">
@@ -246,7 +229,24 @@
         <h3><a href="confidence.html">When confidence fails</a></h3>
         <p>I built the evaluation pipeline for a study of medical image classifiers. To see how well confidence holds up under noise, I ran a separate experiment on handwritten digits.</p>
         <p>I kept the 80% of predictions the model was most confident about. It misread 3 clean digits and 206 noisy ones at σ = 0.4.</p>
-        <div class="reading"><a href="confidence.html#example">Compare scores ↗</a><a href="confidence.html#result">Medical images</a><a href="research/digits.py" download>Python</a></div>
+        <div class="reading"><a href="confidence.html#example">Compare scores</a><a href="confidence.html#result">Medical images</a><a href="research/digits.py" download>Python</a></div>
+      </div>
+    </article>
+    <article class="feature" id="eeg">
+      <figure class="mini-eeg"><a href="eeg.html" aria-label="EEG model comparison">
+       <svg viewBox="0 0 555 259" role="img" aria-label="Clip accuracy at 60, 30 and 5 minutes before onset">
+       <text x="12" y="20">Accuracy by lead time</text>
+       <path d="M60 43V213H532M60 128H532" class="gridline"/>
+       <text x="48" y="49" text-anchor="end">75%</text><text x="48" y="134" text-anchor="end">50%</text><text x="48" y="218" text-anchor="end">25%</text>
+       <text x="113" y="243" text-anchor="middle">60 min</text><text x="292" y="243" text-anchor="middle">30 min</text><text x="474" y="243" text-anchor="middle">5 min</text><g class="series0"><path d="M101 113.83 L280 113.83 L462 198.83"/><circle cx="101" cy="113.83" r="5"/><circle cx="280" cy="113.83" r="5"/><circle cx="462" cy="198.83" r="5"/></g><g class="series1"><path d="M113 113.83 L292 99.67 L474 184.67"/><circle cx="113" cy="113.83" r="5"/><circle cx="292" cy="99.67" r="5"/><circle cx="474" cy="184.67" r="5"/></g><g class="series2"><path d="M125 99.67 L304 142.17 L486 184.67"/><circle cx="125" cy="99.67" r="5"/><circle cx="304" cy="142.17" r="5"/><circle cx="486" cy="184.67" r="5"/></g></svg></a>
+      <figcaption><span class="series0">CNN</span> · <span class="series1">LSTM</span> · <span class="series2">BiLSTM</span> &nbsp; / &nbsp; 24 matched clips per lead time</figcaption>
+      </figure>
+      <div class="feature-copy">
+        <p class="section-kicker">EEG · Reanalysis, 2026</p>
+        <h3><a href="eeg.html">An hour before a seizure</a></h3>
+        <p>I revisited my undergraduate thesis question using public CHB-MIT recordings. I held out one child at a time to check how well the models transferred to a new person.</p>
+        <p>At a one-hour lead the BiLSTM got 14 of 24 clips right, one more than either alternative. I wouldn’t choose a model on that difference alone.</p>
+        <div class="reading"><a href="eeg.html">Methods and results</a><a href="lab/chb_models.py" download>Python</a></div>
       </div>
     </article>
     <article class="feature" id="reasoning">
@@ -265,7 +265,12 @@
         <p>I set up multi-GPU training at the Minnesota Supercomputing Institute so an interrupted run can resume from its last checkpoint. I’m evaluating the models on five math benchmarks.</p>
       </div>
     </article>
-    <nav class="reading related" aria-label="Other projects"><a href="#quest-room">Quest Pro experiment ↗</a><a href="demos/raytracer/">Interactive ray tracer ↗</a><a href="#graphics">Unreal Engine studio ↗</a><a href="#engineering">Robotics &amp; engineering ↗</a></nav>
+    <section class="sampler"><h2 class="sec-title"><a href="studies.html">Small studies</a></h2>
+    <div class="cuttings"><a href="studies.html#wheel"><img src="lab/wheel-128.jpg" alt="Wheel and caliper" loading="lazy">Path tracing a wheel</a>
+    <a href="studies.html#reconstruction"><img src="assets/studies/sunroom.jpg" alt="Sunroom" loading="lazy">Reconstructing a room</a>
+    <a href="studies.html#motion"><img src="assets/video/mocap-smoothing-poster.jpg" alt="Pose tracks" loading="lazy">Predicting a dancer’s pose</a></div>
+    <p><a href="studies.html">See all seven experiments →</a></p></section>
+    <nav class="reading related" aria-label="Other projects"><a href="#quest-room">Quest Pro experiment</a><a href="demos/raytracer/">Interactive ray tracer</a><a href="#graphics">Unreal Engine studio</a><a href="#engineering">Robotics &amp; engineering</a></nav>
     <details class="archive"><summary>Other work in progress</summary>
     <div class="rows">
 
@@ -276,7 +281,7 @@
         </div>
         <div class="row-body">
           <p>I built the VR environment for the lab's affordance study in Unreal Engine 5: a 20 by 50 ft room for Meta Quest Pro in three realism levels, from basic to photoreal, with PBR texture sets, area lights and Lumen global illumination. It was IRB approved in November 2026 and is ready for data collection.</p>
-          <p class="tags"><span>Unreal Engine 5</span><span>Lumen</span><span>PBR materials</span><span>Virtual reality</span><span>Neuroscience</span><span>IRB-approved study</span></p>
+          <p class="tags"><span>Unreal Engine 5</span><span>Lumen</span><span>PBR materials</span><span>Virtual reality</span><span>Neuroscience</span></p>
         </div>
       </article>
 
@@ -588,7 +593,7 @@
           <p class="row-meta">2020 &ndash; 2023 &middot; UMN Duluth and K. N. Toosi University of Technology</p>
         </div>
         <div class="row-body">
-          <p>At UMN Duluth I trained an LSTM to predict falls up to 15 minutes ahead from the EDA and heart rate an Empatica wristband records. For my undergraduate thesis I compared CNN, LSTM, and Bi-LSTM models for predicting epileptic seizures from EEG up to an hour before onset, and the Bi-LSTM did best.</p>
+          <p>At UMN Duluth I trained an LSTM to predict falls up to 15 minutes ahead from the EDA and heart rate an Empatica wristband records. My undergraduate thesis compared three neural networks on EEG before seizure onset. I later <a href="eeg.html">revisited that question on CHB-MIT recordings</a>.</p>
           <p class="tags"><span>LSTM</span><span>Bi-LSTM</span><span>EEG</span><span>Wearables</span><span>Time series</span></p>
         </div>
       </article>
@@ -655,7 +660,7 @@
             <img src="assets/projects/rt-implicit.jpg" width="800" height="450" loading="lazy" decoding="async" alt="A gold Mandelbulb fractal between a glass torus and a white blob on a reflective floor.">
             <img src="assets/projects/rt-ibl.jpg" width="800" height="450" loading="lazy" decoding="async" alt="A gold dragon beside mirror, glass and red spheres, lit only by an HDR sky.">
           </div>
-          <p class="row-links"><a href="projects.html#rendering">Portfolio</a><a href="demos/raytracer/index.html">Live GPU version</a><a href="https://github.com/maryamkameli/FullRayTracer">Code</a></p>
+          <p class="row-links"><a href="projects.html#rendering">Studio</a><a href="demos/raytracer/index.html">Live GPU version</a><a href="https://github.com/maryamkameli/FullRayTracer">Code</a></p>
         </div>
       </article>
 

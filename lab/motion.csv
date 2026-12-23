@@ -1,0 +1,9 @@
+frames_ahead,method,pairs,median_error_px,p90_error_px
+1,Last pose,3952,19.46,60.92
+1,Linear,3952,22.03,72.59
+4,Last pose,3946,51.39,115.52
+4,Linear,3946,72.2,180.15
+8,Last pose,3938,76.7,151.28
+8,Linear,3938,134.36,312.8
+12,Last pose,3931,92.15,175.98
+12,Linear,3931,193.1,446.29

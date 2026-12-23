@@ -15,11 +15,11 @@
   } catch (e) {}
 </script>
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#edf4ff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a1732" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fcfaf5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#201e1a" media="(prefers-color-scheme: dark)">
 
 <meta property="og:type" content="article">
-<meta property="og:title" content="Which predictions would you keep?">
+<meta property="og:title" content="When should a classifier pass?">
 <meta property="og:description" content="Explore selective classification on 1,797 handwritten digits, inspect mistakes under noise and see how our medical imaging team accounted for error costs.">
 <meta property="og:url" content="https://maryamkameli.github.io/confidence.html">
 <meta property="og:image" content="https://maryamkameli.github.io/assets/img/sc-tsne.jpg">
@@ -27,7 +27,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://maryamkameli.github.io/confidence.html">
-<link rel="icon" type="image/svg+xml" href="assets/mk-icon.svg">
+<link rel="icon" type="image/svg+xml" href="lab/initial.svg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,7 +41,8 @@
 <script defer src="studies/studies.js?v=26d"></script>
 <link rel="stylesheet" href="research/site.css?v=26d">
 <script defer src="research/digits.js?v=26d"></script>
-<script defer src="research/graphs.js?v=26d"></script>
+<script defer src="research/graphs.js?v=27b"></script>
+<link rel="stylesheet" href="lab/print.css?v=27b">
 </head>
 
 <body class="paper">
@@ -49,15 +50,15 @@
 
 <header class="nav" id="nav">
   <div class="nav-inner">
-    <a class="nav-name" href="./"><img class="monogram" src="assets/mk.svg" width="54" height="32" alt="">Maryam Kameli</a>
+    <a class="nav-name" href="./">Maryam Kameli</a>
 
     <nav class="nav-links" id="navLinks" aria-label="Site">
       <a href="./#research">Projects</a>
       <a href="./#publications">Publications</a>
-      <a href="projects.html">Portfolio</a>
+      <a href="projects.html">Studio</a>
+      <a href="studies.html">Studies</a>
       <a href="./#news">News</a>
-      <a href="./#about">About</a>
-      <a href="assets/cv.pdf?v=20261217academic">CV ↗</a>
+      <a href="assets/cv.pdf?v=20261217academic">CV</a>
     </nav>
 
     <div class="nav-actions">
@@ -78,12 +79,12 @@
   <header class="proj-head">
     <a class="back" href="./#confidence">&larr; Maryam Kameli</a>
     <p class="eyebrow">Selective classification · Machine learning</p>
-    <h1 class="proj-title">Which predictions would you keep?</h1>
-    <p class="standfirst">If a classifier could pass on the hardest fifth of the test set, how often would it still be wrong? I tried this with handwritten digits, then added noise to the same images.</p>
+    <h1 class="proj-title">When should a classifier pass?</h1>
+    <p class="standfirst">I asked a classifier to keep the 80% of handwritten digits it was most confident about. It misread three. When I added noise and repeated the test, it misread 206.</p>
     <p class="proj-links"><a href="#example">Compare scores</a><a href="#cutoff">Fixed cutoff</a><a href="#reproduce">Data &amp; code</a><a href="#result">Medical imaging project</a><a href="#dropout">PyTorch check</a></p>
   </header>
   <section class="proj-section" id="example">
-    <h2>How much can confidence tell us?</h2>
+    <h2>Which mistakes survive the cutoff?</h2>
     <div class="case-grid lab">
       <div class="blue-panel risk-plot">
         <div class="panel-top"><strong>Risk vs. coverage</strong><small>1,797 images</small></div>
@@ -96,7 +97,7 @@
         <p class="baseline">The dashed line shows risk under random selection (<span id="base-error"></span>). The vertical scale changes with the noise level.</p>
       </div>
       <div class="proj-text">
-        <p>At 80% coverage, the model made <strong>3 mistakes in 1,438</strong> clean images when I ranked its predictions by maximum probability. At σ = 0.4 it made <strong>206 mistakes</strong> at the same coverage. The number of images stayed the same, though the model chose different ones to keep.</p>
+        <p>Start with the two images below. The one on the left is what the classifier saw. The one on the right is the original. I picked the twelve mistakes it was most confident about at each noise level.</p>
         <p>Switch between clean and noisy inputs, then move the slider. The horizontal axis shows coverage, the share of predictions kept. The vertical axis shows risk, the share of those predictions that were wrong.</p>
         <div class="error-browser">
           <div class="panel-top"><button type="button" id="prev-error" aria-label="Previous mistake">←</button><output id="sample" aria-live="polite"></output><button type="button" id="next-error" aria-label="Next mistake">→</button></div>
@@ -106,7 +107,7 @@
           </div>
           <p>Model confidence <strong id="certainty"></strong></p>
         </div>
-        <p class="smallnote">These are the 12 highest-probability mistakes at the selected noise level, before deferral. The model saw the image on the left. The original is on the right. <a href="#reproduce">Data credit</a></p>
+        <p class="smallnote">The examples come from the complete test set before deferral. <a href="#reproduce">Data credit</a></p>
       </div>
     </div>
     <details class="methods">
@@ -173,7 +174,7 @@
     </div>
     <figure class="fig">
       <a href="assets/img/sc-weighted-risk.png"><img src="assets/img/sc-weighted-risk.png" width="1400" height="460" loading="lazy" alt="ISIC results. As coverage approaches 100 percent, the error rate approaches 0.25 and the weighted risk approaches 0.6."></a>
-      <figcaption>Our ISIC 2019 results. Both plots show the same four methods. The vertical scales differ. <a href="assets/img/sc-weighted-risk.png">Open the figure ↗</a></figcaption>
+      <figcaption>Our ISIC 2019 results. Both plots show the same four methods. The vertical scales differ. <a href="assets/img/sc-weighted-risk.png">Open the figure</a></figcaption>
     </figure>
   </section>
   <section class="proj-section" id="dropout">
@@ -196,7 +197,7 @@ for layer in model.modules():
       </div>
     </div>
   </section>
-  <p class="reading"><a href="./#reasoning">More of my work in machine learning ↗</a></p>
+  <p class="reading"><a href="eeg.html">EEG reanalysis</a><a href="./#reasoning">Math reasoning</a></p>
 </div>
 </main>
 

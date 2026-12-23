@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Automotive &amp; product visualization &middot; Maryam Kameli</title>
-<meta name="description" content="Maryam Kameli’s automotive visualization portfolio. Play the car turntable, compare finishes and lighting, and explore a wristwatch and sunroom in Unreal Engine.">
+<title>Research and visualization portfolio &middot; Maryam Kameli</title>
+<meta name="description" content="Explore my research on digital avatars, VR travel and classifier confidence, followed by my automotive and product visualization work in Unreal Engine.">
 <meta name="author" content="Maryam Kameli">
 
 <script>
@@ -19,8 +19,8 @@
 <meta name="theme-color" content="#0a1732" media="(prefers-color-scheme: dark)">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Automotive visualization by Maryam Kameli">
-<meta property="og:description" content="A studio turntable, three paint finishes, a split-spoke wheel and a two-piece rotor.">
+<meta property="og:title" content="Maryam Kameli · Research and visualization">
+<meta property="og:description" content="Interactive experiments in VR, digital humans and machine learning, plus real-time work in Unreal Engine.">
 <meta property="og:url" content="https://maryamkameli.github.io/projects.html">
 <meta property="og:image" content="https://maryamkameli.github.io/automotive/frames/fjord.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -40,6 +40,7 @@
 <link rel="stylesheet" href="maryam.css?v=20261217type">
 <script defer src="maryam.js?v=20261217blue"></script>
 <link rel="stylesheet" href="studies/studies.css?v=1">
+<link rel="stylesheet" href="research/site.css?v=26d">
 </head>
 
 <body class="studio">
@@ -51,11 +52,11 @@
 
     <nav class="nav-links" id="navLinks" aria-label="Site">
       <a href="./">Home</a>
-      <a href="#reel">Film</a>
-      <a href="#finishes">Paint</a>
+      <a href="#experiments">Research</a>
+      <a href="#reel">Studio</a>
       <a href="#unreal">Studies</a>
       <a href="#arc">Arc &amp; Pace</a>
-      <a href="#experiments">Research</a>
+      <a href="#more">More work</a>
     </nav>
 
     <div class="nav-actions">
@@ -71,11 +72,20 @@
 </header>
 
 <main id="main"><div class="wrap">
+<section id="experiments" class="gallery" aria-labelledby="exp-title">
+  <div class="row-title"><h1 id="exp-title">Research projects</h1><a href="./#research">All research ↗</a></div>
+  <div class="project-strip">
+    <a href="avatars.html#rig"><div class="preview"><svg viewBox="429 0 265 262" aria-hidden="true" focusable="false" style="aspect-ratio:265/262"><image href="assets/img/avatar-heldout.jpg" width="2000" height="603"/></svg><svg viewBox="429 270 265 262" aria-hidden="true" focusable="false" style="aspect-ratio:265/262"><image href="assets/img/avatar-heldout.jpg" width="2000" height="603"/></svg></div><b>My 25-camera avatar</b><span>Rotate the capture rig and inspect seven held-out views.</span></a>
+    <a href="npr.html#findings"><div class="preview walk-print"><img loading="lazy" src="assets/video/npr-poster.jpg" alt="A line drawing of the museum during travel"></div><b>Walking through a sketch</b><span>Explore 8,905 pointing judgments across three ways of moving.</span></a>
+    <a href="confidence.html"><div class="preview"><svg viewBox="1070 33 514 355" aria-hidden="true" focusable="false" style="aspect-ratio:514/355"><image href="assets/img/sc-tsne.jpg" width="1600" height="408"/></svg></div><b>When the model is wrong</b><span>Test three confidence scores on 1,797 digits.</span></a>
+  </div>
+</section>
+
 <section class="gallery" id="reel">
   <div class="studio-grid" id="studio">
     <div class="story-text">
       <p class="meta">Unreal Engine 5.5.4 · 2026</p>
-      <h1>The <br><em>coupe.</em></h1>
+      <h2 class="coupe">The <br><em>coupe.</em></h2>
       <p>I wanted a reflection you could follow all the way along the car. I kept the lights still and turned the coupe underneath them.</p>
       <a class="go" href="#finishes">Compare the paint <span>↓</span></a>
     </div>
@@ -229,15 +239,6 @@
   <video controls playsinline preload="none" width="1920" height="1080" poster="arc-pace/bronze-detail-web.jpg" aria-label="Silent reel of a silver and bronze wheel followed by a pocket timer"><source src="arc-pace/reel.mp4" type="video/mp4"></video>
   <div class="strip"><span>C++ rasterizer &nbsp; · &nbsp; 24 seconds</span><div class="actions"><a href="arc-pace/index.html#wheel">Rotate the wheel ↗</a><a href="arc-pace/index.html#timer">Inspect the timer ↗</a></div></div>
 </section>
-<section id="experiments" class="gallery" aria-labelledby="exp-title">
-  <div class="row-title"><h2 id="exp-title">Research projects</h2><a href="./#research">All research ↗</a></div>
-  <div class="project-strip">
-    <a href="avatars.html#views"><div class="preview"><svg viewBox="429 0 265 262" aria-hidden="true" focusable="false" style="aspect-ratio:265/262"><image href="assets/img/avatar-heldout.jpg" width="2000" height="603"/></svg><svg viewBox="429 270 265 262" aria-hidden="true" focusable="false" style="aspect-ratio:265/262"><image href="assets/img/avatar-heldout.jpg" width="2000" height="603"/></svg></div><b>My 25-camera avatar</b><span>Compare seven camera frames with their renders.</span></a>
-    <a href="npr.html#conditions"><div class="preview walk-print"><img loading="lazy" src="assets/video/npr-poster.jpg" alt="A line drawing of the museum during travel"></div><b>Walking through a sketch</b><span>Scrub through one trip, three ways.</span></a>
-    <a href="confidence.html"><div class="preview"><svg viewBox="1070 33 514 355" aria-hidden="true" focusable="false" style="aspect-ratio:514/355"><image href="assets/img/sc-tsne.jpg" width="1600" height="408"/></svg></div><b>When the model is wrong</b><span>Compare confidence with actual mistakes.</span></a>
-  </div>
-</section>
-
 <section class="gallery" id="more">
   <div class="row-title"><h2>More work</h2><a href="automotive/files.html">Technical notes &amp; source files ↗</a></div>
   <div class="list">

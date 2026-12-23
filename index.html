@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <!-- ============ EDIT: page title and description ============ -->
-<title>Maryam Kameli · Visualization and computer graphics</title>
-<meta name="description" content="Maryam Kameli’s Unreal Engine automotive and product visualizations, C++ rendering projects and research on perception in VR at the University of Minnesota.">
+<title>Maryam Kameli · Computer graphics, VR and machine learning</title>
+<meta name="description" content="I study how people move through virtual environments and how well 3D reconstructions preserve the people in them. Computer science PhD candidate at the University of Minnesota.">
 <meta name="author" content="Maryam Kameli">
 
 <!-- Apply a saved light/dark choice before the page paints, so there is no flash. -->
@@ -20,15 +20,15 @@
 <meta name="theme-color" content="#edf4ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a1732" media="(prefers-color-scheme: dark)">
 
-<!-- Social preview from the Unreal studio -->
+
 <meta property="og:type" content="website">
-<meta property="og:title" content="Maryam Kameli · Visualization and computer graphics">
-<meta property="og:description" content="Explore automotive and product studies in Unreal Engine, rendering software in C++ and research on perception in virtual reality.">
+<meta property="og:title" content="Maryam Kameli · Computer graphics, VR and machine learning">
+<meta property="og:description" content="I study how people move through virtual environments and how well 3D reconstructions preserve the people in them. Computer science PhD candidate at the University of Minnesota.">
 <meta property="og:url" content="https://maryamkameli.github.io/">
-<meta property="og:image" content="https://maryamkameli.github.io/automotive/frames/fjord.jpg">
-<meta property="og:image:width" content="1920">
-<meta property="og:image:height" content="1080">
-<meta property="og:image:alt" content="The Fjord blue coupe under studio lights in Unreal Engine.">
+<meta property="og:image" content="https://maryamkameli.github.io/assets/og-avatars.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Camera frame, Gaussian avatar, MetaHuman and stylized avatar of Maryam Kameli.">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://maryamkameli.github.io/">
@@ -64,9 +64,14 @@
 }
 </script>
 <link rel="stylesheet" href="maryam.css?v=20261217type">
-<script defer src="maryam.js?v=20261217blue"></script>
+<script defer src="maryam.js?v=26d"></script>
 <link rel="stylesheet" href="studies/studies.css?v=1">
-<script defer src="studies/studies.js?v=1"></script>
+<script defer src="studies/studies.js?v=26d"></script>
+<link rel="stylesheet" href="research/site.css?v=26d">
+<script defer src="research/layout.js?v=26d"></script>
+<script defer src="research/rig.js?v=26d"></script>
+<script defer src="research/digits.js?v=26d"></script>
+<script defer src="research/graphs.js?v=26d"></script>
 </head>
 
 <body class="home">
@@ -78,9 +83,9 @@
     <a class="nav-name" href="#top"><img class="monogram" src="assets/mk.svg" width="54" height="32" alt="">Maryam Kameli</a>
 
     <nav class="nav-links" id="navLinks" aria-label="Site">
+      <a href="#research">Projects</a>
+      <a href="#publications">Publications</a>
       <a href="projects.html">Portfolio</a>
-      <a href="#research">Research</a>
-      <a href="#publications">Papers</a>
       <a href="#news">News</a>
       <a href="#about">About</a>
       <a href="assets/cv.pdf?v=20261217academic">CV ↗</a>
@@ -102,10 +107,33 @@
 <span id="top"></span>
 
 <section class="hello wrap" aria-labelledby="name">
-  <div class="bio">
-    <h1 id="name">Hi, I’m<br><span>Maryam</span><span class="sr-only"> Kameli</span><b>.</b></h1>
-    <p>I’m a computer science PhD candidate at the <a href="#about">University of Minnesota</a>. I build scenes in <a href="#graphics">Unreal Engine</a> and study how people find their way around <a href="#research">virtual worlds</a>. I also study <a href="#confidence">when to trust an image classifier</a>.</p>
-    <ul class="links">
+  <div class="intro">
+    <div class="who">
+  <div class="faces" role="group" aria-label="My photo and the three avatars I made">
+    <div class="prints">
+      <div class="print">
+        <img id="portrait" src="assets/photo.jpg" fetchpriority="high" width="480" height="480" alt="Maryam Kameli in a white jacket, smiling outdoors">
+        <div class="written" aria-live="polite" aria-atomic="true">Photo</div>
+        <button type="button" class="next-face" hidden aria-label="Show next portrait"></button>
+      </div>
+    </div>
+    <div class="choices" hidden>
+      <div class="thumbs" role="group" aria-label="Choose a portrait"><button type="button" aria-pressed="true" aria-label="Photo" data-caption="Photo" data-alt="Maryam Kameli in a white jacket, smiling outdoors"><img src="assets/photo.jpg" alt="" width="56" height="56"></button>
+<button type="button" aria-pressed="false" aria-label="Meta avatar" data-caption="Meta avatar" data-alt="Maryam’s stylized Meta avatar with curly hair"><img src="assets/img/realism-stylized.jpg" alt="" width="56" height="56"></button>
+<button type="button" aria-pressed="false" aria-label="MetaHuman" data-caption="MetaHuman" data-alt="Maryam’s MetaHuman in Unreal Engine"><img src="assets/img/realism-crafted.jpg" alt="" width="56" height="56"></button>
+<button type="button" aria-pressed="false" aria-label="Gaussian avatar" data-caption="Gaussian avatar" data-alt="A Gaussian splat of Maryam in a denim shirt"><img src="assets/img/realism-captured.jpg" alt="" width="56" height="56"></button>
+</div>
+    </div>
+    <noscript><a href="#avatars">See the three avatars I built →</a></noscript>
+  </div>
+      <div>
+        <h1 id="name">Maryam Kameli</h1>
+        <p>Computer Science PhD Candidate<br>University of Minnesota, Twin Cities</p>
+      </div>
+    </div>
+    <p class="lede">I study how people find their way in VR and what makes a digital face feel familiar.</p>
+    <p>I work with <a href="https://www-users.cse.umn.edu/~interran/">Victoria Interrante</a> on perception and rendering in the <a href="#about">Graphics and Visualization Lab</a>. I also study when a <a href="#confidence">classifier</a> should defer a prediction.</p>
+        <ul class="links">
         <li><a href="mailto:kamel026@umn.edu">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="5" width="18.4" height="14" rx="2.2"/><path d="m3.4 6.5 8.6 6.2 8.6-6.2"/></svg>Email</a></li>
         <li><a href="assets/cv.pdf?v=20261217academic">
@@ -117,95 +145,27 @@
         <li><a href="https://www.linkedin.com/in/maryam-kameli/">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.4"/><path d="M7.3 10.2v6.6M7.3 7.4v.05M11.4 16.8v-6.6M11.4 13.1c0-1.6.9-2.6 2.4-2.6s2.5 1 2.5 2.7v3.6"/></svg>LinkedIn</a></li>
       </ul>
+
   </div>
-  <div class="faces" role="group" aria-label="My photo and the three avatars I made">
-    <div class="prints">
-      <svg class="mesh" viewBox="0 0 564 400" aria-hidden="true" fill="none" stroke="currentColor">
-        <path d="M7 64C177 370 322 -128 557 75M9 79C179 355 323 -88 555 88M10 95C181 340 324 -48 554 100M12 110C183 324 326 -8 552 113M13 126C185 309 327 32 550 126M15 141C187 294 328 72 548 138M16 157C189 279 329 112 547 151M18 172C191 263 330 152 545 164M19 188C193 248 331 192 543 176M21 203C194 233 333 232 542 189M22 219C196 218 334 272 540 201M24 234C198 202 335 312 538 214M25 250C200 187 336 352 537 227M27 265C202 172 337 392 535 239M28 281C204 157 338 432 533 252M30 296C206 141 340 472 531 265M31 312C208 126 341 512 530 277M33 327C210 111 342 552 528 290" stroke-width="1.35"/>
-        <path d="M7 64L33 327M23 91L50 308M40 114L67 293M56 132L83 282M72 146L99 273M88 156L116 268M104 162L131 266M120 166L147 266M136 166L163 268M152 164L178 272M168 160L194 277M184 153L209 284M200 145L224 293M216 136L239 302M233 125L254 311M249 114L270 321M266 102L285 331M283 90L300 340M300 78L315 349M318 67L331 357M336 56L346 364M354 47L362 370M372 39L377 374M391 32L393 376M410 27L409 376M430 25L425 373M450 25L442 368M470 28L458 359M491 34L475 348M513 44L493 332M535 57L510 313M557 75L528 290" stroke-width="1" stroke-opacity=".68"/>
-      </svg>
-      <div class="print">
-        <img id="portrait" src="assets/photo.jpg" fetchpriority="high" width="480" height="480" alt="Maryam Kameli in a white jacket, smiling outdoors">
-        <div class="written" aria-live="polite" aria-atomic="true">Me, in real life</div>
-        <button type="button" class="next-face" hidden aria-label="Show next portrait"></button>
-      </div>
+  <div class="hero-study">
+    <figure class="rig">
+  <div class="rig-stage">
+    <div class="rig-title"><span>25 cameras</span><span>Drag to rotate</span></div>
+    <canvas width="1280" height="816" tabindex="0" aria-label="Camera layout. Drag or use the arrow keys to orbit. Choose a camera below to see how far it turned.">A reconstruction of the camera layout used for the avatar.</canvas>
+    <div class="rig-controls">
+      <div class="ray-mode tabset" role="group" aria-label="Compare camera axes"><button type="button" aria-pressed="false">Original</button><button type="button" aria-pressed="true">Re-aimed</button></div>
+      <button type="button" class="reset-rig" aria-label="Reset camera view" title="Reset camera view">↺</button>
     </div>
-    <div class="choices" hidden>
-      <div class="pick">Try my avatars
-        <svg viewBox="0 0 64 29" aria-hidden="true"><path d="M2 8C15 32 37 29 60 5M45 8L61 4L57 19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg>
-      </div>
-      <div class="thumbs" role="group" aria-label="Choose a portrait"><button type="button" aria-pressed="true" aria-label="Photo" data-caption="Me, in real life" data-alt="Maryam Kameli in a white jacket, smiling outdoors"><img src="assets/photo.jpg" alt="" width="56" height="56"></button>
-<button type="button" aria-pressed="false" aria-label="Meta avatar" data-caption="Meta got the curls" data-alt="Maryam’s stylized Meta avatar with curly hair"><img src="assets/img/realism-stylized.jpg" alt="" width="56" height="56"></button>
-<button type="button" aria-pressed="false" aria-label="MetaHuman" data-caption="From an iPhone scan" data-alt="Maryam’s MetaHuman in Unreal Engine"><img src="assets/img/realism-crafted.jpg" alt="" width="56" height="56"></button>
-<button type="button" aria-pressed="false" aria-label="Gaussian avatar" data-caption="25 cameras, one me" data-alt="A Gaussian splat of Maryam in a denim shirt"><img src="assets/img/realism-captured.jpg" alt="" width="56" height="56"></button>
-</div>
-    </div>
-    <noscript><a href="#avatars">See the three avatars I built →</a></noscript>
+  </div>
+  <figcaption><select aria-label="Camera in the rig"></select><output aria-live="polite"></output><a href="avatars.html#rig">How it works ↗</a></figcaption>
+</figure>
+    <p class="rig-lead">I re-aimed the cameras in software to reconstruct my face. Switch to <em>Original</em> to see where they were looking.</p>
   </div>
 </section>
-
-<section id="graphics" aria-labelledby="graphics-h">
-  <div class="wrap">
-    <div class="studio-grid">
-      <div class="story-text">
-        <p class="meta">Unreal Engine 5</p>
-        <h2 id="graphics-h">In the studio</h2>
-        <p>Watch the reflection slide from the hood to the rear wing. I built the lights, paint and camera setup around Epic’s sports car.</p>
-        <div class="paint" role="group" aria-label="Preview a paint finish" hidden>
-          <button type="button" aria-pressed="false" data-src="front"><i></i>Carmine</button>
-          <button type="button" aria-pressed="true" data-src="fjord"><i></i>Fjord</button>
-          <button type="button" aria-pressed="false" data-src="pearl"><i></i>Pearl</button>
-        </div>
-        <a class="go" href="projects.html">Explore the portfolio <span>↗</span></a>
-      </div>
-  <div class="showroom-player">
-    <video id="showroom-film" controls loop playsinline preload="none" width="1920" height="1080" poster="automotive/frames/fjord.jpg" aria-label="Silent 24-second turntable of a car in carmine paint">
-      <source src="automotive/frames/turntable.mp4" type="video/mp4">
-    </video>
-    <img class="still-paint" hidden alt="" width="1920" height="1080">
-    <button type="button" class="play-demo" aria-controls="showroom-film" hidden>
-      <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1 15 8 3 15Z"/></svg>
-      Play demo <span>Carmine · 24 s</span>
-    </button>
-  </div>
-
-    </div>
-    <nav class="study-strip" aria-label="Four Unreal Engine studies">
-      <a href="projects.html#wheel">
-        <span class="work-media"><img loading="lazy" src="automotive/frames/brake.jpg" width="1920" height="1080" alt=""></span>
-        Wheel &amp; rotor <span aria-hidden="true">↗</span>
-      </a>
-      <a href="projects.html#lighting">
-        <span class="work-media"><img loading="lazy" src="automotive/frames/evening-sm.jpg" width="384" height="216" alt=""></span>
-        Wheel lighting <span aria-hidden="true">↗</span>
-      </a>
-      <a href="projects.html#tide">
-        <span class="work-media"><img loading="lazy" src="automotive/frames/tide-sm.jpg" width="384" height="216" alt=""></span>
-        Tide 02 watch <span aria-hidden="true">↗</span>
-      </a>
-      <a href="projects.html#sunroom">
-        <span class="work-media"><img loading="lazy" src="automotive/frames/angle-sm.jpg" width="384" height="216" alt=""></span>
-        Sunroom <span aria-hidden="true">↗</span>
-      </a>
-    </nav>
-  </div>
-</section>
-
 <section class="section" id="research" aria-labelledby="research-h">
   <div class="wrap">
-    <h2 id="research-h" class="h-section">Research &amp; experiments</h2>
-    <article class="experiment" id="npr" aria-labelledby="npr-h">
-      <div>
-        <p class="meta">IEEE TVCG &amp; ISMAR 2026</p>
-        <h3 id="npr-h">A walk through a sketch</h3>
-        <p>Teleport across a virtual museum and it’s easy to lose track of where you came from. Glide through it and you might feel sick. What if we kept the motion and took away most of the detail?</p>
-        <p>I wrote a shader that turns the museum into a line drawing while you move. Stop, and the color comes back.</p>
-        <details><summary>What we found</summary>
-          <p>We had 36 people try all three ways of moving across three sessions. With the sketch, they pointed back to earlier stops more accurately than when teleporting. They also reported less cybersickness afterward than with full-color travel.</p>
-          <p>I built the scenes, ran the experiments and analyzed the data.</p>
-        </details>
-        <div class="reading"><a href="npr.html#conditions">Compare all three walks ↗</a><a href="npr.html#point">Try pointing back ↗</a><a href="https://ieeexplore.ieee.org/document/11755551">Paper ↗</a><a href="https://cse.umn.edu/cs/news/maryam-kameli-proposes-vr-technique-limit-cybersickness-and-improve-spatial-awareness">UMN story ↗</a></div>
-      </div>
+    <h2 class="sec-title" id="research-h"><span>Selected projects</span></h2>
+    <article class="feature" id="npr">
       <figure class="wipe" data-wipe>
         <div class="wipe-stage" style="--pos:50%">
           <video muted loop playsinline preload="metadata" data-autoplay
@@ -226,20 +186,19 @@
             <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
           </button>
         </div>
-        <figcaption>Drag the divider to compare the same walk, frame by frame.</figcaption>
+        <figcaption>Drag across the museum to compare both renderings of the same walk.</figcaption>
       </figure>
-    </article>
-    <article class="experiment" id="avatars" aria-labelledby="avatars-h">
-      <div>
-        <p class="meta">ISMAR 2026 · Hype-XR workshop</p>
-        <h3 id="avatars-h">Which one looks like me?</h3>
-        <p>I made three versions of myself. One took 25 cameras, one started with an iPhone scan, and for the third I picked out my curls in Meta’s avatar editor.</p>
-        <p>In my next study, I want to find out whether the most lifelike avatar is also the one that makes you feel like we’re in the same room.</p>
-        <details><summary>Why my first render was blank</summary>
-          <p>I cropped each camera’s view around my head. The renderer assumed the optical center was in the middle of each crop, so my face disappeared. I re-aimed the cameras in software and corrected the lens distortion in the same step. The eyes and eyebrows came back into focus. Foreground Laplacian variance, my measure of sharpness, went up by 44%.</p>
-        </details>
-        <div class="reading"><a href="avatars.html#views">Compare seven views ↗</a><a href="avatars.html">How I built them ↗</a><a href="assets/papers/kameli2026avatar-photorealism.pdf">Paper ↗</a></div>
+
+      <div class="feature-copy">
+        <p class="section-kicker">IEEE TVCG · ISMAR 2026</p>
+        <h3><a href="npr.html">Walking through a sketch</a></h3>
+        <p>I wrote a shader that turns a museum into a line drawing while you move. When you stop, the color returns.</p>
+        <p>In our 36-person study, people pointed back to previous stops more accurately than after teleporting. They also reported less post-tour sickness than after moving in full color.</p>
+        <div class="result-pair"><div><b>11.59°</b>Sketch</div><div><b>15.10°</b>Teleport</div><span>Mean pointing error<br>34 participants</span></div>
+        <div class="reading"><a href="npr.html#findings">Explore results ↗</a><a href="npr.html#conditions">Compare walks</a><a href="https://ieeexplore.ieee.org/document/11755551">Paper</a></div>
       </div>
+    </article>
+    <article class="feature" id="avatars">
       <figure class="ladder-fig">
         <ul class="ladder">
           <li>
@@ -263,37 +222,50 @@
             <p><b>Stylized</b>Meta avatar</p>
           </li>
         </ul>
-        <div class="ladder-axis" aria-hidden="true"><span>more photographic</span><span>more stylized</span></div>
-        <figcaption>On the left is a frame from the capture session. The other three are my avatars.</figcaption>
+        <figcaption>I used the video frame as a reference for the three avatars.</figcaption>
       </figure>
-    </article>
-    <article class="experiment" id="confidence" aria-labelledby="confidence-h">
-      <div>
-        <p class="meta">Deep learning · Team project · Spring 2026</p>
-        <h3 id="confidence-h">Which predictions would you keep?</h3>
-        <p>I wanted to know whether a classifier could tell when it was about to make a mistake. I built the code to compare ten confidence scores and Monte Carlo dropout across three medical imaging datasets.</p>
-        <p>Switch from confidence to mistakes. Can you spot the errors the model was sure about?</p>
-        <div class="reading"><a href="confidence.html">Explore risk and coverage ↗</a><a href="confidence.html#dropout">The batch norm bug ↗</a></div>
+
+      <div class="feature-copy">
+        <p class="section-kicker">3D Gaussian Splatting · Hype-XR at ISMAR 2026</p>
+        <h3><a href="avatars.html">One face, three avatars</a></h3>
+        <p>My first render was blank. Cropping each frame around my head had moved the camera’s principal point. I reprojected the views around a tracked FLAME mesh and corrected lens distortion in the same pass.</p>
+        <p>Face PSNR ranged from 17.6 to 25.5 dB across seven held-out examples. Our workshop paper proposes a separate study of how people perceive the three avatars.</p>
+        <div class="reading"><a href="avatars.html#views">Inspect seven views ↗</a><a href="avatars.html#rig">Camera geometry</a><a href="assets/papers/kameli2026avatar-photorealism.pdf">PDF</a></div>
       </div>
-      <figure class="scatter">
-        <div class="lenses" role="group" aria-label="Color test images by" hidden></div>
-        <a class="plot-window" href="assets/img/sc-tsne.jpg" aria-label="Open all three original t-SNE plots"><img src="assets/img/sc-tsne.jpg" loading="lazy" width="1600" height="408" alt="ISIC 2019 test images colored by class, confidence and correctness."></a>
-        <figcaption aria-live="polite">ISIC 2019 test set. Each dot is one image, positioned with t-SNE using features from the network’s penultimate layer.</figcaption>
-      </figure>
     </article>
-    <div class="rows baseline">
-      <article class="row" id="reasoning">
-        <div class="row-title">
-          <h4>RL post-training for math reasoning</h4>
-          <p class="row-meta">October 2026 to present · Collaborative research</p>
+    <article class="feature" id="confidence">
+      <figure class="digit-figure">
+        <div class="blue-panel">
+          <div class="tabset" role="group" aria-label="Inspect misclassified digits" id="look"><button type="button" aria-pressed="true">What the model saw</button><button type="button" aria-pressed="false">Original digits</button></div>
+          <div id="digit-tray"></div>
         </div>
-        <div class="row-body">
-          <p>What can a small model learn from incorrect solutions? I prepared 26,800 math problems for Qwen3-0.6B, regraded the solutions and scored them token by token. I set up multi-GPU training on Minnesota’s supercomputing cluster so a run can pick up from the last checkpoint if it gets interrupted.</p>
-          <p>For a fair comparison, I reproduced GRPO, AMPO and LUFFY with the same data, prompts and grader. I’m evaluating them on AIME, AMC, MATH, Minerva and OlympiadBench.</p>
+        <figcaption>The 12 most confident errors at noise σ = 0.4. Switch to the originals to check the labels. <a href="confidence.html#reproduce">Data credits</a></figcaption>
+      </figure>
+      <div class="feature-copy">
+        <p class="section-kicker">Machine learning · Reproducible experiment</p>
+        <h3><a href="confidence.html">When confidence fails</a></h3>
+        <p>I built the evaluation pipeline for a study of medical image classifiers. To see how well confidence holds up under noise, I ran a separate experiment on handwritten digits.</p>
+        <p>I kept the 80% of predictions the model was most confident about. It misread 3 clean digits and 206 noisy ones at σ = 0.4.</p>
+        <div class="reading"><a href="confidence.html#example">Compare scores ↗</a><a href="confidence.html#result">Medical images</a><a href="research/digits.py" download>Python</a></div>
+      </div>
+    </article>
+    <article class="feature" id="reasoning">
+      <figure class="flow">
+        <div class="flow-inner">
+          <div class="flow-source"><strong>26,800 problems</strong>Regraded solutions · Token scores</div>
+          <div class="branch"><b>GRPO</b><b>AMPO</b><b>LUFFY</b></div>
+          <div class="flow-dest"><strong>One grader</strong>AIME · AMC · MATH · Minerva · OlympiadBench</div>
         </div>
-      </article>
-    </div>
-    <p class="reading"><a href="#quest-room">Quest Pro environment ↗</a></p>
+        <figcaption>Matched inputs and evaluation across the three baselines.</figcaption>
+      </figure>
+      <div class="feature-copy">
+        <p class="section-kicker">Reinforcement learning · In progress</p>
+        <h3>RL post-training for math reasoning</h3>
+        <p>What can Qwen3-0.6B learn from a teacher’s incorrect solutions? I regraded the solutions, scored them token by token and reproduced three baselines with the same data, prompts and grader.</p>
+        <p>I set up multi-GPU training at the Minnesota Supercomputing Institute so an interrupted run can resume from its last checkpoint. I’m evaluating the models on five math benchmarks.</p>
+      </div>
+    </article>
+    <nav class="reading related" aria-label="Other projects"><a href="#quest-room">Quest Pro experiment ↗</a><a href="demos/raytracer/">Interactive ray tracer ↗</a><a href="#graphics">Unreal Engine studio ↗</a><a href="#engineering">Robotics &amp; engineering ↗</a></nav>
     <details class="archive"><summary>Other work in progress</summary>
     <div class="rows">
 
@@ -330,19 +302,21 @@
 ======================================================================== -->
 <section class="section" id="publications" aria-labelledby="publications-h">
   <div class="wrap">
-    <h2 class="h-section" id="publications-h">Papers</h2>
+    <h2 class="sec-title" id="publications-h"><span>Publications</span></h2>
 
     <ol class="pubs">
 
       <li class="pub" id="pub-npr">
+        <a class="pub-figure" href="npr.html" aria-label="VR locomotion"><div class="museum-print"><img loading="lazy" src="assets/video/npr-compare-poster.jpg" alt=""></div></a>
         <div class="pub-year">2026</div>
         <div class="pub-body">
           <h3 class="pub-title"><a href="https://ieeexplore.ieee.org/document/11755551">NPR Locomotion: Improving Spatial Awareness and Cybersickness with Sketch-Like Continuous Transitions</a></h3>
           <p class="pub-authors"><strong>Maryam Kameli</strong>, Koorosh Vaziri, Victoria Interrante</p>
           <p class="pub-venue">IEEE Transactions on Visualization and Computer Graphics (Proc. IEEE ISMAR), 2026 <span class="badge">TVCG</span></p>
+          <p class="pub-summary">Sketch travel reduced pointing error relative to teleportation and post-exposure sickness relative to full-color travel.</p>
           <p class="pub-links">
             <a href="https://ieeexplore.ieee.org/document/11755551">IEEE Xplore</a>
-            <a href="npr.html">Videos</a>
+            <a href="npr.html">Project &amp; results</a><a href="npr.html#video">Video</a>
             <button class="bib-btn" type="button" aria-expanded="false" aria-controls="bib-npr">BibTeX</button>
           </p>
           <div class="bib" id="bib-npr" hidden>
@@ -361,11 +335,13 @@
       </li>
 
       <li class="pub" id="pub-hypexr">
+        <a class="pub-figure" href="avatars.html" aria-label="Avatar study proposal"><div class="face-print"><img loading="lazy" src="assets/img/realism-captured.jpg" alt=""><img loading="lazy" src="assets/img/realism-crafted.jpg" alt=""><img loading="lazy" src="assets/img/realism-stylized.jpg" alt=""></div></a>
         <div class="pub-year">2026</div>
         <div class="pub-body">
           <h3 class="pub-title"><a href="assets/papers/kameli2026avatar-photorealism.pdf">Does Avatar Photorealism Enhance Social Presence? A Proposed Study Comparing Captured, Crafted, and Stylized Models</a></h3>
           <p class="pub-authors"><strong>Maryam Kameli</strong>, Praneet Bala, Victoria Interrante</p>
           <p class="pub-venue">Hype-XR: 1st Workshop on Hyperrealism in XR in the Era of Radiance Fields, IEEE ISMAR 2026 <span class="badge">Hype-XR</span></p>
+          <p class="pub-summary">A proposed experiment comparing three avatar styles in three versions of the same room.</p>
           <p class="pub-links">
             <a href="assets/papers/kameli2026avatar-photorealism.pdf">PDF</a>
             <a href="avatars.html">Project page</a>
@@ -385,12 +361,13 @@
       </li>
 
       <li class="pub" id="pub-eeg">
+        <a class="pub-figure" href="https://doi.org/10.1109/Healthcom56612.2023.10472345" aria-label="EEG study"><div class="eeg-print"><svg role="img" aria-label="Decorative EEG motif" viewBox="0 0 240 120"><path d="M0 16 q14 -5 24 0t18 0l7 -4 9 6 6 -3 4 -6 5 12 4 -7 7 4 8 -6 12 2q10 -4 17 0t15 0l12 -3 5 6 7 -9 5 8 8 -4 9 2 6 -8 5 13 8 -7q8 -4 16 3t24 -3" transform="translate(0 0)"/><path d="M0 38 q14 -5 24 0t18 0l7 -4 9 6 6 -3 4 -8 5 14 4 -7 7 4 8 -6 12 2q10 -4 17 0t15 0l12 -3 5 6 7 -9 5 8 8 -4 9 2 6 -8 5 13 8 -7q8 -4 16 3t24 -3" transform="translate(-3 0)"/><path d="M0 60 q14 -5 24 0t18 0l7 -4 9 6 6 -3 4 -10 5 16 4 -7 7 4 8 -6 12 2q10 -4 17 0t15 0l12 -3 5 6 7 -9 5 8 8 -4 9 2 6 -8 5 13 8 -7q8 -4 16 3t24 -3" transform="translate(-6 0)"/><path d="M0 82 q14 -5 24 0t18 0l7 -4 9 6 6 -3 4 -12 5 18 4 -7 7 4 8 -6 12 2q10 -4 17 0t15 0l12 -3 5 6 7 -9 5 8 8 -4 9 2 6 -8 5 13 8 -7q8 -4 16 3t24 -3" transform="translate(-9 0)"/><path d="M0 104 q14 -5 24 0t18 0l7 -4 9 6 6 -3 4 -14 5 20 4 -7 7 4 8 -6 12 2q10 -4 17 0t15 0l12 -3 5 6 7 -9 5 8 8 -4 9 2 6 -8 5 13 8 -7q8 -4 16 3t24 -3" transform="translate(-12 0)"/></svg></div></a>
         <div class="pub-year">2023</div>
         <div class="pub-body">
           <h3 class="pub-title"><a href="https://doi.org/10.1109/Healthcom56612.2023.10472345">Unraveling Gender-Based Neural Variations in Task Performance: An EEG Study</a></h3>
           <p class="pub-authors"><strong>Maryam Kameli</strong>, Arshia Khan</p>
           <p class="pub-venue">IEEE International Conference on E-health Networking, Application &amp; Services, 2023 <span class="badge">Healthcom</span></p>
-          <p class="pub-summary">Grew out of my MS thesis on gender differences in brain activity during tasks, measured with EEG.</p>
+          <p class="pub-summary">For my master’s thesis, I used EEG to study how patterns of brain activity varied by gender during task performance.</p>
           <p class="pub-links">
             <a href="https://doi.org/10.1109/Healthcom56612.2023.10472345">IEEE Xplore</a>
             <button class="bib-btn" type="button" aria-expanded="false" aria-controls="bib-eeg">BibTeX</button>
@@ -412,11 +389,13 @@
       </li>
 
       <li class="pub" id="pub-robots">
+        <a class="pub-figure" href="https://doi.org/10.1109/CSCI58124.2022.00309" aria-label="Robot navigation"><div class="robot-print"><img loading="lazy" src="assets/img/pepper-lidar.jpg" alt=""><img loading="lazy" src="assets/robot-slam-map.jpg" alt=""></div></a>
         <div class="pub-year">2022</div>
         <div class="pub-body">
           <h3 class="pub-title"><a href="https://doi.org/10.1109/CSCI58124.2022.00309">Improved Navigation for Social Robots Through Process Offloading</a></h3>
           <p class="pub-authors"><strong>Maryam Kameli</strong>, Thomas Zurales, Arshia Khan</p>
           <p class="pub-venue">International Conference on Computational Science and Computational Intelligence, 2022 <span class="badge">CSCI</span></p>
+          <p class="pub-summary">I integrated a 360° LiDAR and moved mapping, localization and path planning to a Jetson Nano.</p>
           <p class="pub-links">
             <a href="https://doi.org/10.1109/CSCI58124.2022.00309">IEEE Xplore</a>
             <button class="bib-btn" type="button" aria-expanded="false" aria-controls="bib-robot">BibTeX</button>
@@ -450,7 +429,7 @@
 ================================================================= -->
 <section class="section" id="news" aria-labelledby="news-h">
   <div class="wrap">
-    <h2 class="h-section" id="news-h">News</h2>
+    <h2 class="sec-title" id="news-h"><span>News</span></h2>
 
     <ul class="news" id="newsList">
 
@@ -517,6 +496,53 @@
 
 <!-- ============================ TEACHING ============================ -->
 <!-- ============================ ENGINEERING ============================ -->
+<section id="graphics" aria-labelledby="graphics-h">
+  <div class="wrap">
+    <div class="studio-grid">
+      <div class="story-text">
+        <p class="meta">Unreal Engine 5</p>
+        <h2 id="graphics-h">In the studio</h2>
+        <p>Watch the reflection slide from the hood to the rear wing. I built the lights, paint and camera setup around Epic’s sports car.</p>
+        <div class="paint" role="group" aria-label="Preview a paint finish" hidden>
+          <button type="button" aria-pressed="false" data-src="front"><i></i>Carmine</button>
+          <button type="button" aria-pressed="true" data-src="fjord"><i></i>Fjord</button>
+          <button type="button" aria-pressed="false" data-src="pearl"><i></i>Pearl</button>
+        </div>
+        <a class="go" href="projects.html">Explore the portfolio <span>↗</span></a>
+      </div>
+  <div class="showroom-player">
+    <video id="showroom-film" controls loop playsinline preload="none" width="1920" height="1080" poster="automotive/frames/fjord.jpg" aria-label="Silent 24-second turntable of a car in carmine paint">
+      <source src="automotive/frames/turntable.mp4" type="video/mp4">
+    </video>
+    <img class="still-paint" hidden alt="" width="1920" height="1080">
+    <button type="button" class="play-demo" aria-controls="showroom-film" hidden>
+      <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1 15 8 3 15Z"/></svg>
+      Play demo <span>Carmine · 24 s</span>
+    </button>
+  </div>
+
+    </div>
+    <nav class="study-strip" aria-label="Four Unreal Engine studies">
+      <a href="projects.html#wheel">
+        <span class="work-media"><img loading="lazy" src="automotive/frames/brake.jpg" width="1920" height="1080" alt=""></span>
+        Wheel &amp; rotor <span aria-hidden="true">↗</span>
+      </a>
+      <a href="projects.html#lighting">
+        <span class="work-media"><img loading="lazy" src="automotive/frames/evening-sm.jpg" width="384" height="216" alt=""></span>
+        Wheel lighting <span aria-hidden="true">↗</span>
+      </a>
+      <a href="projects.html#tide">
+        <span class="work-media"><img loading="lazy" src="automotive/frames/tide-sm.jpg" width="384" height="216" alt=""></span>
+        Tide 02 watch <span aria-hidden="true">↗</span>
+      </a>
+      <a href="projects.html#sunroom">
+        <span class="work-media"><img loading="lazy" src="automotive/frames/angle-sm.jpg" width="384" height="216" alt=""></span>
+        Sunroom <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+  </div>
+</section>
+
 <section class="section alt" id="engineering" aria-labelledby="engineering-h">
   <div class="wrap">
     <details class="archive"><summary><h2 id="engineering-h">Engineering &amp; health projects</h2></summary>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Selective classification &middot; Maryam Kameli</title>
-<meta name="description" content="How we evaluated confidence on medical images, why error costs matter, and a small PyTorch check for Monte Carlo dropout.">
+<meta name="description" content="Explore selective classification on 1,797 handwritten digits, inspect mistakes under noise and see how our medical imaging team accounted for error costs.">
 <meta name="author" content="Maryam Kameli">
 
 <script>
@@ -20,7 +20,7 @@
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="Which predictions would you keep?">
-<meta property="og:description" content="How we evaluated confidence on medical images, why error costs matter, and a small PyTorch check for Monte Carlo dropout.">
+<meta property="og:description" content="Explore selective classification on 1,797 handwritten digits, inspect mistakes under noise and see how our medical imaging team accounted for error costs.">
 <meta property="og:url" content="https://maryamkameli.github.io/confidence.html">
 <meta property="og:image" content="https://maryamkameli.github.io/assets/img/sc-tsne.jpg">
 <meta property="og:image:alt" content="ISIC test embeddings colored by class, confidence and correctness.">
@@ -38,7 +38,10 @@
 <link rel="stylesheet" href="maryam.css?v=20261217type">
 <script defer src="maryam.js?v=20261217blue"></script>
 <link rel="stylesheet" href="studies/studies.css?v=1">
-<script defer src="studies/studies.js?v=1"></script>
+<script defer src="studies/studies.js?v=26d"></script>
+<link rel="stylesheet" href="research/site.css?v=26d">
+<script defer src="research/digits.js?v=26d"></script>
+<script defer src="research/graphs.js?v=26d"></script>
 </head>
 
 <body class="paper">
@@ -49,9 +52,9 @@
     <a class="nav-name" href="./"><img class="monogram" src="assets/mk.svg" width="54" height="32" alt="">Maryam Kameli</a>
 
     <nav class="nav-links" id="navLinks" aria-label="Site">
+      <a href="./#research">Projects</a>
+      <a href="./#publications">Publications</a>
       <a href="projects.html">Portfolio</a>
-      <a href="./#research">Research</a>
-      <a href="./#publications">Papers</a>
       <a href="./#news">News</a>
       <a href="./#about">About</a>
       <a href="assets/cv.pdf?v=20261217academic">CV ↗</a>
@@ -74,15 +77,85 @@
 
   <header class="proj-head">
     <a class="back" href="./#confidence">&larr; Maryam Kameli</a>
-    <p class="eyebrow">CSCI 5527 · Deep Learning · University of Minnesota · Spring 2026</p>
+    <p class="eyebrow">Selective classification · Machine learning</p>
     <h1 class="proj-title">Which predictions would you keep?</h1>
-    <p class="proj-summary">We gave an image classifier the option to pass. I built the evaluation pipeline for our team and compared ten confidence scores and Monte Carlo dropout on PathMNIST, ISIC 2019 and CheXpert.</p>
-    <p class="proj-links"><a href="#result">Study results</a><a href="#example">Try an example</a><a href="#dropout">Check the PyTorch fix</a></p>
+    <p class="standfirst">If a classifier could pass on the hardest fifth of the test set, how often would it still be wrong? I tried this with handwritten digits, then added noise to the same images.</p>
+    <p class="proj-links"><a href="#example">Compare scores</a><a href="#cutoff">Fixed cutoff</a><a href="#reproduce">Data &amp; code</a><a href="#result">Medical imaging project</a><a href="#dropout">PyTorch check</a></p>
   </header>
+  <section class="proj-section" id="example">
+    <h2>How much can confidence tell us?</h2>
+    <div class="case-grid lab">
+      <div class="blue-panel risk-plot">
+        <div class="panel-top"><strong>Risk vs. coverage</strong><small>1,797 images</small></div>
+        <div class="tabset" id="levels" role="group" aria-label="Noise added to test images"><button type="button" aria-pressed="false">Clean</button><button type="button" aria-pressed="false">σ 0.2</button><button type="button" aria-pressed="true">σ 0.4</button><button type="button" aria-pressed="false">σ 0.6</button></div>
+        <svg id="coverage-chart" class="chart" role="img" viewBox="0 0 542 255"></svg>
+        <input type="range" id="coverage" aria-label="Percentage of predictions kept" min="1" max="100" value="80">
+        <div class="panel-top totals" aria-live="polite"><span><b id="fraction"></b> kept<small id="how-many"></small></span><span><b id="selected-risk"></b> risk<small id="misses"></small></span></div>
+        <div class="rank-head"><span>Rank by</span><span>Risk</span><span>AURC</span></div>
+        <div id="measures" role="group" aria-label="Confidence score"><button type="button" aria-pressed="true"><span>Probability</span><b id="metric0"></b><span id="auc0"></span></button><button type="button" aria-pressed="false"><span>Margin</span><b id="metric1"></b><span id="auc1"></span></button><button type="button" aria-pressed="false"><span>Low entropy</span><b id="metric2"></b><span id="auc2"></span></button></div>
+        <p class="baseline">The dashed line shows risk under random selection (<span id="base-error"></span>). The vertical scale changes with the noise level.</p>
+      </div>
+      <div class="proj-text">
+        <p>At 80% coverage, the model made <strong>3 mistakes in 1,438</strong> clean images when I ranked its predictions by maximum probability. At σ = 0.4 it made <strong>206 mistakes</strong> at the same coverage. The number of images stayed the same, though the model chose different ones to keep.</p>
+        <p>Switch between clean and noisy inputs, then move the slider. The horizontal axis shows coverage, the share of predictions kept. The vertical axis shows risk, the share of those predictions that were wrong.</p>
+        <div class="error-browser">
+          <div class="panel-top"><button type="button" id="prev-error" aria-label="Previous mistake">←</button><output id="sample" aria-live="polite"></output><button type="button" id="next-error" aria-label="Next mistake">→</button></div>
+          <div class="glyphs">
+            <div><div id="input-glyph"></div>Prediction <b id="predicted"></b></div>
+            <div><div id="true-glyph"></div>Label <b id="correct"></b></div>
+          </div>
+          <p>Model confidence <strong id="certainty"></strong></p>
+        </div>
+        <p class="smallnote">These are the 12 highest-probability mistakes at the selected noise level, before deferral. The model saw the image on the left. The original is on the right. <a href="#reproduce">Data credit</a></p>
+      </div>
+    </div>
+    <details class="methods">
+      <summary>How the three rankings work</summary>
+      <p><strong>Probability</strong> keeps the largest predicted class probabilities first. <strong>Margin</strong> uses the gap between the two most probable classes. <strong>Low entropy</strong> favors predictions concentrated on fewer classes, sorting by the sum of <i>p</i> log <i>p</i> across the ten classes.</p>
+      <p>The area under the risk–coverage curve (AURC) averages the error rate over every nonempty prefix of each ranking, from one image to 1,797. Lower is better. The graph samples 100 coverage levels, rounded to the nearest whole image. At full coverage all methods must have the same risk because they change the ordering alone.</p>
+    </details>
+  </section>
+  <section class="proj-section" id="cutoff">
+    <p class="section-kicker">Validation experiment</p>
+    <h2>What if I set the cutoff before seeing the test images?</h2>
+    <div class="case-grid">
+      <figure>
+        <table class="cutoff-table" aria-label="Test performance at fixed validation thresholds">
+          <thead><tr><th scope="col">Input</th><th scope="col">Kept</th><th scope="col">Errors / kept</th><th scope="col">Risk</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Clean</th><td><span class="mini" style="--share:80.86%">80.86%</span></td><td>3 / 1,453</td><td>0.21%</td></tr>
+          <tr><th scope="row">σ 0.2</th><td><span class="mini" style="--share:67.45%">67.45%</span></td><td>5 / 1,212</td><td>0.41%</td></tr>
+          <tr><th scope="row">σ 0.4</th><td><span class="mini" style="--share:41.74%">41.74%</span></td><td>24 / 750</td><td>3.20%</td></tr>
+          <tr><th scope="row">σ 0.6</th><td><span class="mini" style="--share:29.05%">29.05%</span></td><td>84 / 522</td><td>16.09%</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Each fold used its own cutoff, fixed across noise levels. Counts are pooled over five held-out test folds.</figcaption>
+      </figure>
+      <div class="proj-text">
+        <p>The slider above ranks the entire test set. In practice I might have to make a decision one image at a time. I trained a second set of models and chose a probability cutoff to keep 80% of a clean validation set.</p>
+        <p>With that rule, coverage fell from <strong>80.86% to 41.74%</strong> at σ = 0.4. The classifier deferred more than half of the noisy images and still made 24 errors in the 750 it kept.</p>
+        <p>In each rotation, three folds trained the model, one set the cutoff and one tested it. The training sets are smaller here, so compare noise levels within this table.</p>
+        <div class="reading"><a href="research/fixed-cutoff.csv" download>Fold results and cutoffs ↓</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="proj-section" id="reproduce">
+    <h2>Reproduce the digit experiment</h2>
+    <div class="case-grid">
+      <div class="proj-text"><p>For the interactive curves, I split 1,797 images into five stratified folds. For each fold I fit a multinomial logistic regression with L2 regularization (<i>C</i> = 1) on the other four clean folds. Each image has one out-of-fold prediction per noise level.</p>
+      <p>I scaled the 8 × 8 images to [0, 1], added the same draw of independent Gaussian noise at four strengths and clipped the values back to that range. The fold assignment and noise use seed 2026. This is one controlled perturbation of a small dataset. It cannot tell us how a medical classifier would behave.</p></div>
+      <div class="proj-text">
+        <p>Download the script and run <code>python digits.py</code> with the package versions listed at the top. It writes both result tables and the data behind the interactive figures.</p>
+        <div class="reading"><a href="research/digits.py" download>Python script ↓</a><a href="research/coverage.csv" download>Risk curves ↓</a></div>
+        <p class="smallnote">E. Alpaydin and C. Kaynak (1998), <a href="https://doi.org/10.24432/C50P49">Optical Recognition of Handwritten Digits</a>, UCI Machine Learning Repository, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. I rescaled, perturbed and selected examples from <a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html">scikit-learn’s copy</a> for this experiment.</p>
+      </div>
+    </div>
+  </section>
   <section class="proj-section inset-split" id="result" aria-labelledby="result-title">
     <div>
-      <h2 id="result-title">Where do the errors fall?</h2>
-      <p>I started with a simple question. If I keep the predictions the network feels most confident about, how many mistakes will I keep with them?</p>
+      <p class="section-kicker">Team project · CSCI 5527 · Spring 2026</p>
+      <h2 id="result-title">Where do medical classifiers make mistakes?</h2>
+      <p>In a separate project at the University of Minnesota, I built the evaluation pipeline for our team. We compared ten confidence scores and Monte Carlo dropout on PathMNIST, ISIC 2019 and CheXpert.</p>
       <p>Each dot on this plot is a test image. With confidence turned on, look for pale patches in the middle. Switch to mistakes and see how many of those points turn red.</p>
       <p>We also tried adding blur and noise, changing brightness and contrast, and holding out entire classes during training. The confidence score that worked best depended on the dataset.</p>
     </div>
@@ -102,28 +175,6 @@
       <a href="assets/img/sc-weighted-risk.png"><img src="assets/img/sc-weighted-risk.png" width="1400" height="460" loading="lazy" alt="ISIC results. As coverage approaches 100 percent, the error rate approaches 0.25 and the weighted risk approaches 0.6."></a>
       <figcaption>Our ISIC 2019 results. Both plots show the same four methods. The vertical scales differ. <a href="assets/img/sc-weighted-risk.png">Open the figure ↗</a></figcaption>
     </figure>
-  </section>
-  <section class="proj-section" id="example">
-    <h2>Keep the first ten. Now add one.</h2>
-    <div class="inset-split">
-      <div>
-        <p>I made this small example with 20 fictional predictions, ranked from most to least confident. An open circle is correct. A cross is a mistake. The faded predictions are the ones you set aside.</p>
-        <p>Prediction 11 is wrong. It costs three points in the weighted version. Try including it and watch how far the two curves pull apart.</p>
-        <p class="fine">The example uses invented penalties and no patient data. The study results are in the plots above.</p>
-        <div class="reading"><a href="studies/risk.py" download>Run this example in Python ↓</a></div>
-      </div>
-      <div class="risk" hidden>
-        <div class="view-label"><label for="keep">Predictions kept</label><output for="keep" id="kept"></output></div>
-        <div id="ranked" aria-hidden="true"></div>
-        <input type="range" id="keep" min="1" max="20" step="1" value="10" aria-describedby="score">
-        <p class="fine" id="score" aria-live="polite"></p>
-        <svg id="curve" role="img" viewBox="0 0 460 205" aria-label="Two curves show error rate and weighted cost for the 20 example predictions. The vertical line marks your selected coverage."></svg>
-        <div class="key"><span>Error rate</span><span>Weighted cost per prediction</span></div>
-        <details><summary>How I calculate the areas</summary>
-          <p class="fine">At each step I divide the accumulated errors or cost by the number of predictions kept. Averaging those 20 values gives an area of 0.142 for ordinary risk and 0.230 for weighted risk. Moving the slider changes the selected point, not the total area.</p>
-        </details>
-      </div>
-    </div>
   </section>
   <section class="proj-section" id="dropout">
     <h2>Why did my accuracy drop to 33%?</h2>

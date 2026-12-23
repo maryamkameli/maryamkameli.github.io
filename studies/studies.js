@@ -245,47 +245,4 @@
     });
     point.hidden=false;
   }
-
-  const risk=$('.risk');
-  if(risk) {
-    // Same 20 illustrative outcomes as risk.py, in confidence order.
-    const costs=[0,0,0,0,1,0,0,0,0,0,3,0,0,0,1,0,2,0,3,0];
-    const chart=$('#curve'), input=$('#keep'), x=n=>38+(n-1)*21, y=v=>169-v*265;
-    const cases=costs.map(c=>{
-      const cell=document.createElement('span');
-      cell.textContent=c?'×':'○';
-      if(c)cell.className='miss';
-      $('#ranked').append(cell);
-      return cell;
-    });
-    for(let k=0;k<4;k++){
-      const v=k*.2;
-      svg('line',{x1:x(1),x2:x(20),y1:y(v),y2:y(v),stroke:'var(--line)'},chart);
-      svg('text',{x:0,y:y(v)+5},chart).textContent=v.toFixed(1);
-    }
-    for(const n of [1,5,10,15,20])svg('text',{x:x(n),y:192,'text-anchor':'middle'},chart).textContent=n*5+'%';
-    const marker=svg('line',{y1:6,y2:170,'stroke-dasharray':'4 4',stroke:'currentColor'},chart);
-    const series=['var(--accent)','var(--cost)'].map((stroke,weighted)=>{
-      let total=0;
-      const values=costs.map((c,i)=>(total+=weighted?c:Number(c>0))/(i+1));
-      svg('polyline',{points:values.map((v,i)=>x(i+1)+','+y(v)).join(' '),fill:'none',stroke,
-        'stroke-width':2.6,'stroke-dasharray':weighted?'6 3':'none'},chart);
-      return {dot:svg('circle',{r:5,fill:stroke,stroke:'var(--paper)','stroke-width':1.4},chart),values};
-    });
-    function update() {
-      const n=Number(input.value);
-      marker.setAttribute('x1',x(n));marker.setAttribute('x2',x(n));
-      cases.forEach((el,i)=>el.classList.toggle('deferred',i>=n));
-      series.forEach(s=>{
-        s.dot.setAttribute('cx',x(n));
-        s.dot.setAttribute('cy',y(s.values[n-1]));
-      });
-      $('#kept').textContent=n+' of 20 · '+n*5+'% coverage';
-      const errors=costs.slice(0,n).filter(Boolean).length;
-      $('#score').textContent=errors+(errors===1?' mistake':' mistakes')+' · '+(series[0].values[n-1]*100).toFixed(1)+'% error · '+series[1].values[n-1].toFixed(3)+' weighted cost per prediction';
-    }
-    input.addEventListener('input',update);
-    update();
-    risk.hidden=false;
-  }
 })();

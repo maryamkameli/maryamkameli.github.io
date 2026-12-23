@@ -40,7 +40,10 @@
 <link rel="stylesheet" href="maryam.css?v=20261217type">
 <script defer src="maryam.js?v=20261217blue"></script>
 <link rel="stylesheet" href="studies/studies.css?v=1">
-<script defer src="studies/studies.js?v=1"></script>
+<script defer src="studies/studies.js?v=26d"></script>
+<link rel="stylesheet" href="research/site.css?v=26d">
+<script defer src="research/layout.js?v=26d"></script>
+<script defer src="research/rig.js?v=26d"></script>
 </head>
 
 <body class="paper">
@@ -51,9 +54,9 @@
     <a class="nav-name" href="./"><img class="monogram" src="assets/mk.svg" width="54" height="32" alt="">Maryam Kameli</a>
 
     <nav class="nav-links" id="navLinks" aria-label="Site">
+      <a href="./#research">Projects</a>
+      <a href="./#publications">Publications</a>
       <a href="projects.html">Portfolio</a>
-      <a href="./#research">Research</a>
-      <a href="./#publications">Papers</a>
       <a href="./#news">News</a>
       <a href="./#about">About</a>
       <a href="assets/cv.pdf?v=20261217academic">CV ↗</a>
@@ -77,12 +80,15 @@
   <header class="proj-head">
     <a class="back" href="./#avatars">&larr; Maryam Kameli</a>
     <p class="eyebrow">Hype-XR: 1st Workshop on Hyperrealism in XR in the Era of Radiance Fields &middot; IEEE ISMAR 2026</p>
-    <h1 class="proj-title">Does Avatar Photorealism Enhance Social Presence? A Proposed Study Comparing Captured, Crafted, and Stylized Models</h1>
+    <h1 class="proj-title">One face, three avatars</h1>
+    <p class="standfirst">I made a Gaussian avatar, a MetaHuman and a stylized avatar of myself. Before we could ask which one looked most like me, I had to get the cameras to agree on where my face was.</p>
     <p class="proj-authors"><strong>Maryam Kameli</strong>, Praneet Bala, Victoria Interrante</p>
     <p class="proj-venue">University of Minnesota</p>
     <p class="proj-links">
       <a href="assets/papers/kameli2026avatar-photorealism.pdf">Paper (PDF)</a>
+      <a href="#rig">Rotate the rig</a>
       <a href="#views">Compare seven views</a>
+      <a href="#study">Study design</a>
       <a href="#cite">BibTeX</a>
     </p>
   </header>
@@ -111,28 +117,45 @@
       </li>
     </ul>
     <div class="ladder-axis" aria-hidden="true"><span>more photographic</span><span>more stylized</span></div>
-    <figcaption>One person, four ways. The three avatars are the conditions of the proposed study; the video frame is the reference they are compared against.</figcaption>
+    <figcaption>One person, four ways. The three avatars are the conditions of the proposed study. The video frame is the reference they are compared against.</figcaption>
   </figure>
 
-  <section class="proj-section" id="question" aria-labelledby="question-h">
-    <h2 id="question-h">The question</h2>
-    <div class="proj-text">
-      <p>VR research has mostly found that visual realism matters less than you might expect. Behavior, like gaze and motion, tends to matter more, stylized avatars often do as well as realistic ones, and very realistic faces risk the uncanny valley. But nearly all of that work used avatars that were clearly not real. 3D Gaussian Splatting can now build an avatar of a specific person that is hard to tell from video, so those findings may not carry over.</p>
-      <p>We propose a study that holds identity and behavior fixed and varies only how the person is rendered: captured, crafted, or stylized. Realistic is not the same as recognizable, so we also ask whether identity fidelity matters more than visual realism when the avatar is someone you know. Alongside the ratings, we will compute PSNR, SSIM, and LPIPS for each avatar to see whether the metrics graphics papers report have anything to do with what people experience.</p>
+  <section class="proj-section" id="rig">
+    <p class="section-kicker" id="captured">GaussianAvatars · Capture geometry</p>
+    <h2>Why was my first render blank?</h2>
+    <div class="case-grid">
+      <div>
+        <figure class="rig">
+  <div class="rig-stage">
+    <div class="rig-title"><span>25 cameras</span><span>Drag to rotate</span></div>
+    <canvas width="1280" height="816" tabindex="0" aria-label="Camera layout. Drag or use the arrow keys to orbit. Choose a camera below to see how far it turned.">A reconstruction of the camera layout used for the avatar.</canvas>
+    <div class="rig-controls">
+      <div class="ray-mode tabset" role="group" aria-label="Compare camera axes"><button type="button" aria-pressed="false">Original</button><button type="button" aria-pressed="true">Re-aimed</button></div>
+      <button type="button" class="reset-rig" aria-label="Reset camera view" title="Reset camera view">↺</button>
     </div>
-  </section>
-
-  <section class="proj-section" id="captured" aria-labelledby="captured-h">
-    <h2 id="captured-h">The captured avatar</h2>
-    <div class="proj-text">
-      <p>The captured avatar is a GaussianAvatars model: 3D Gaussians bound to the triangles of a FLAME head mesh, so the splats move with the mesh's expression and pose parameters. GaussianAvatars was built for studio rigs where every camera points at the face. My capture came from a 25-camera rig in an ordinary room, framing the upper body, so the head is a small patch in each image.</p>
-      <p>That mismatch caused most of the work. The 3DGS rasterizer assumes a centered principal point, and a plain crop around the off-center head moves it, so nothing rendered. I re-aim each camera at the tracked mesh's vertex centroid with a homography built only from camera rotation, which centers the head and leaves the FLAME fit in world space untouched. Composing lens undistortion and that warp into one resampling step instead of two made the training images 44% sharper (Laplacian variance over the foreground) and brought back the eyes and eyebrows. The trained model exports as a standard 3DGS point cloud and renders in Unity. It is drivable through its FLAME parameters in the GaussianAvatars viewer, and FLAME control inside Unity is the next step.</p>
+  </div>
+  <figcaption><select aria-label="Camera in the rig"></select><output aria-live="polite"></output><a href="research/axis-change.csv" download>Angles ↓</a></figcaption>
+</figure>
+        <p class="smallnote">Drag the rig or use the arrow keys. Tap a camera to select it. The dashed ray shows its other orientation. The open circles mark cameras without a matching export. The highlighted angle is the median across frames for the selected camera.</p>
+      </div>
+      <div class="proj-text">
+        <p>Our 25 cameras framed my upper body. My head was small and off center in most of the images. When I cropped each frame around it, I moved the principal point away from the center assumed by the rasterizer.</p>
+        <p>I kept each camera in place and rotated its optical axis toward the centroid of my tracked FLAME head mesh. A pure rotation lets me remap the image without estimating a depth for each pixel.</p>
+        <p class="formula">H = K<sub>new</sub> R<sub>align</sub> K<sub>original</sub><sup>−1</sup></p>
+        <p>I combined this warp with lens undistortion so that each frame was sampled only once. Foreground Laplacian variance increased by 44% over the two-pass version. This measures edge contrast. It tells us little about whether someone would recognize me.</p>
+      </div>
     </div>
+    <div class="stat-strip"><div><b>22 / 25</b>Matched cameras</div><div><b>214</b>Frames per match</div><div><b>19.22°</b>Median axis change</div><div><b>13.77° to 21.82°</b>Middle 50% of turns</div></div>
+    <details class="methods"><summary>How I measured the change in aim</summary>
+      <p>I paired the original and reprojected calibration exports by frame and camera. For each of the 4,708 matched pairs I extracted the third column of each camera-to-world rotation matrix and took the inverse cosine of the clipped dot product. This measures a change in viewing direction. A roll about that direction would leave the measurement unchanged.</p>
+      <p>The display uses rounded, normalized positions from a representative frame. The CSV contains camera summaries. The Python script takes a pair of calibration exports as input. I estimated the target by finding the point closest in least squares to the new optical axes. The cones illustrate direction only. Display numbers are local to this figure. The statistics use the full precision rotations from all matched frames, excluding the three unmatched views.</p>
+    </details>
+    <div class="reading"><a href="research/axis-change.csv" download>Camera medians ↓</a><a href="research/axes.py" download>Python analysis ↓</a><a href="https://github.com/ShenhanQian/GaussianAvatars">GaussianAvatars ↗</a></div>
   </section>
-
   <section class="proj-section" id="views" aria-labelledby="views-h">
     <h2 id="views-h">What did the cameras miss?</h2>
     <div class="proj-text">
+      <p>I trained a <a href="https://github.com/ShenhanQian/GaussianAvatars">GaussianAvatars</a> model on the reprojected images. Its 3D Gaussians are attached to triangles on the FLAME mesh, so they move with the face. The trained point cloud renders in Unity. I can drive expressions in the GaussianAvatars viewer.</p>
       <p>Look at the edge of my cheek in view 1, then try view 5. Even with 25 cameras, some angles were much better covered than others. These are seven poses and viewpoints I kept out of training.</p>
     </div>
     <div class="viewfinder" hidden>
@@ -156,7 +179,7 @@
     </figure>
     </noscript>
     <div class="proj-text" style="margin-top:22px">
-      <p>Across the full held-out set, my avatar scores 22.1 dB PSNR, 0.87 SSIM and 0.10 LPIPS. GaussianAvatars reports 26.0, 0.910, and 0.076 under the same protocol on NeRSemble studio captures. The larger pixel gap follows the head's resolution, which in our room capture is about an order of magnitude below a studio face rig.</p>
+      <p>Across the full held-out set, my model reached <strong>22.1 dB PSNR</strong>, <strong>0.87 SSIM</strong> and <strong>0.10 LPIPS</strong>. The seven examples above show how much quality varies across views.</p>
       <p>Which checkpoint should I keep? PSNR peaked early and then fell while LPIPS kept improving. I saw the same problem when I changed the resampling step. The irises and eyebrows looked sharper, but average PSNR barely moved, with scores of 22.1 and 22.2 dB.</p>
     </div>
     <figure class="fig">
@@ -180,11 +203,13 @@
   </section>
 
   <section class="proj-section" id="study" aria-labelledby="study-h">
-    <h2 id="study-h">The proposed study</h2>
+    <p class="section-kicker" id="question">Proposed study · Hype-XR</p>
+    <h2 id="study-h">Would a more realistic face feel more familiar?</h2>
+    <div class="proj-text"><p>My reconstruction scores measure image similarity. Our workshop paper asks a different question. When you know the person the avatar represents, does a closer likeness make you feel more present with them? We proposed the following experiment to separate perceived realism from recognizable identity.</p></div>
     <div class="proj-text">
       <p>The three avatars are crossed with three versions of the same real environment (captured, photorealistically modeled, and stylized), which makes nine static scenes. Every participant sees all nine in counterbalanced order. The avatar is seated, and participants meet the real person before the session so they can judge resemblance.</p>
       <p>After each scene, participants rate co-presence, interpersonal trust, eeriness, perceived realism, and identity fidelity, and we measure spatial presence with the IPQ. We plan to recruit 36 people; a power analysis for a medium within-subjects effect (d<sub>z</sub>&nbsp;=&nbsp;0.5, &alpha;&nbsp;=&nbsp;.05, power&nbsp;=&nbsp;.80) called for 34.</p>
-      <p>What we expect:</p>
+      <p>Our hypotheses</p>
       <ul>
         <li>Co-presence and trust will differ across the three avatars, but not necessarily in step with realism.</li>
         <li>Eeriness will peak for the mid-realism MetaHuman.</li>

@@ -40,7 +40,10 @@
 <link rel="stylesheet" href="maryam.css?v=20261217type">
 <script defer src="maryam.js?v=20261217blue"></script>
 <link rel="stylesheet" href="studies/studies.css?v=1">
-<script defer src="studies/studies.js?v=1"></script>
+<script defer src="studies/studies.js?v=26d"></script>
+<link rel="stylesheet" href="research/site.css?v=26d">
+<script defer src="research/results.js?v=26d"></script>
+<script defer src="research/graphs.js?v=26d"></script>
 </head>
 
 <body class="paper">
@@ -51,9 +54,9 @@
     <a class="nav-name" href="./"><img class="monogram" src="assets/mk.svg" width="54" height="32" alt="">Maryam Kameli</a>
 
     <nav class="nav-links" id="navLinks" aria-label="Site">
+      <a href="./#research">Projects</a>
+      <a href="./#publications">Publications</a>
       <a href="projects.html">Portfolio</a>
-      <a href="./#research">Research</a>
-      <a href="./#publications">Papers</a>
       <a href="./#news">News</a>
       <a href="./#about">About</a>
       <a href="assets/cv.pdf?v=20261217academic">CV ↗</a>
@@ -77,12 +80,15 @@
   <header class="proj-head">
     <a class="back" href="./#npr">&larr; Maryam Kameli</a>
     <p class="eyebrow">IEEE Transactions on Visualization and Computer Graphics, 2026 &middot; Proc. IEEE ISMAR</p>
-    <h1 class="proj-title">NPR Locomotion: Improving Spatial Awareness and Cybersickness with Sketch-Like Continuous Transitions</h1>
+    <h1 class="proj-title">Walking through a sketch</h1>
+    <p class="standfirst">Can you take away the texture of a room and still remember where you came from? We tested this in a virtual museum with 36 visitors.</p>
     <p class="proj-authors"><strong>Maryam Kameli</strong>, Koorosh Vaziri, Victoria Interrante</p>
     <p class="proj-venue">University of Minnesota</p>
     <p class="proj-links">
       <a href="https://ieeexplore.ieee.org/document/11755551">Paper (IEEE Xplore)</a>
-      <a href="#conditions">Compare the three walks</a>
+      <a href="#findings">Explore the data</a>
+      <a href="#conditions">Compare walks</a>
+      <a href="#point">Try the task</a>
       <a href="#video">Study video</a>
       <a href="#cite">BibTeX</a>
       <a href="https://cse.umn.edu/cs/news/maryam-kameli-proposes-vr-technique-limit-cybersickness-and-improve-spatial-awareness">UMN news story</a>
@@ -113,14 +119,12 @@
   </figure>
 
   <section class="proj-section" id="idea" aria-labelledby="idea-h">
-    <h2 id="idea-h">The idea</h2>
+    <h2 id="idea-h">What should stay visible in motion?</h2>
     <div class="proj-text">
-      <p>Virtual environments are usually bigger than the room you are standing in, so VR apps let you travel without walking. The two common options pull in opposite directions. Continuous motion keeps you oriented, but watching the world stream past while your body stays still is a well-known cause of cybersickness. Teleporting avoids that, but every jump cuts the visual thread between where you were and where you are now.</p>
-      <p>The sketch transition keeps the continuous motion and changes what you see during it. As soon as the viewpoint starts moving, the scene switches to a black-and-white, sketch-like rendering: high-frequency surface textures are removed and only the structural edges remain. The viewpoint moves at the same speed as in full-color travel. When it arrives, the full rendering comes back, so every stop is still a detailed scene to look around in.</p>
-      <p>Architects already use sketch-style walkthroughs to show clients a space without making them sick. We wanted to know whether the same idea holds up for VR travel in general.</p>
+      <p>If you teleport across a gallery, you miss the turn that took you past a particular painting. Moving continuously gives you that information, but watching the room move while you stand still can make you feel sick.</p>
+      <p>I wrote a shader that keeps the outlines of the room and removes much of the surface detail during travel. The two continuous conditions followed the same path at 1.5 m/s. Visitors saw the full scene at every stop, whichever method they used.</p>
     </div>
   </section>
-
   <section class="proj-section" id="conditions" aria-labelledby="conditions-h">
     <h2 id="conditions-h">Three ways to travel</h2>
     <div class="proj-text">
@@ -150,6 +154,57 @@
     </div>
   </section>
 
+  <section class="proj-section" id="findings" aria-labelledby="findings-h">
+    <p class="section-kicker">Within-subjects study · Three visits per person</p>
+    <h2 id="findings-h">How well could people point back?</h2>
+    <div class="case-grid">
+      <figure>
+        <div class="blue-panel">
+          <div class="panel-top"><strong>Mean angular error</strong><small>Lower is better</small></div>
+          <div id="lags" class="tabset" role="group" aria-label="Number of stops back"><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">1 back</button><button type="button" aria-pressed="false">2 back</button><button type="button" aria-pressed="false">3 back</button></div>
+          <svg class="chart" id="angle-bars" role="img" viewBox="0 0 520 188"></svg>
+          <p id="angle-summary" aria-live="polite"></p>
+        </div>
+        <figcaption>Choose how far back the target was. Dots show participant means averaged across the group. Lines show 95% bootstrap intervals.</figcaption>
+      </figure>
+      <div class="proj-text">
+        <p>We asked people to point to the position they had occupied one, two or three stops earlier. We measured the unsigned angle between the controller and the direction to that stop. Each person tried all three travel methods, with order and floor plan counterbalanced.</p>
+        <p>With the sketch, people missed by <strong>11.59°</strong> on average, compared with <strong>15.10°</strong> after teleporting and <strong>10.60°</strong> in full color. The difference between sketch and teleportation was significant (<i>p</i> &lt; .001). The comparison with full color was inconclusive (<i>p</i> = .143).</p>
+        <p>The largest gap appeared three stops back. I added this breakdown after the paper to see how the errors varied with the number of intervening stops.</p>
+      </div>
+    </div>
+    <details class="methods">
+      <summary>Analysis, exclusions and uncertainty</summary>
+      <p>Two of the 36 participants had mean pointing errors more than three standard deviations above the group mean. After these exclusions, the pointing analysis included 8,905 valid judgments from 34 people. I averaged trials within each person and condition before taking the mean across participants. The paper reports a Friedman test, χ²(2) = 15.76, <i>p</i> &lt; .001, followed by paired Wilcoxon signed-rank tests with Holm correction.</p>
+      <p>For this page I resampled 34 participants with replacement 10,000 times, keeping all three conditions together for each person. I used the 2.5th and 97.5th percentiles of the bootstrap means and paired differences (NumPy seed 2026). The downloadable script expects a table of participant means. Only group summaries are public. The intervals and separate analyses by number of stops back are exploratory, with no correction across distances. They do not establish an interaction.</p>
+    </details>
+    <div class="reading"><a href="research/pointing.csv" download>Pointing results ↓</a><a href="research/paired.py" download>Bootstrap code ↓</a><a href="#point">Try the pointing task</a></div>
+  </section>
+  <section class="proj-section" id="sickness">
+    <h2>When did discomfort set in?</h2>
+    <div class="case-grid">
+      <figure>
+        <div class="blue-panel">
+          <div class="panel-top"><strong>Mean sickness rating</strong><output id="station-now"></output></div>
+          <svg class="chart" id="fms-graph" role="img" aria-label="Sickness ratings across 32 stops. Use the slider to read the three means at each stop." viewBox="0 0 520 212"></svg>
+          <input id="station" type="range" aria-label="Museum stop" min="1" max="32" value="24">
+          <div class="chart-key"><span>Full color <b id="fms0"></b></span><span>Sketch <b id="fms1"></b></span><span>Teleport <b id="fms2"></b></span></div>
+        </div>
+        <figcaption>Fast Motion Sickness ratings at each stop, on a scale from 0 to 10. Gaps mark a change in the number of people contributing to the mean.</figcaption>
+      </figure>
+      <div class="proj-text">
+        <p>At each stop, participants rated how sick they felt. Those ratings rose over the course of the tour. The number contributing fell from 36 to 32, so a change in the mean can also reflect who finished.</p>
+        <p>We measured symptoms separately before and after each visit using the Simulator Sickness Questionnaire. The mean increase in total score was <strong>28.57</strong> in full color, <strong>21.61</strong> in sketch and <strong>15.58</strong> with teleportation.</p>
+        <p>The sketch produced a smaller increase than full color (Friedman <i>p</i> = .024, paired <i>p</i> = .018, Holm threshold .025). The comparison with teleportation was inconclusive (<i>p</i> = .120).</p>
+      </div>
+    </div>
+    <details class="methods">
+      <summary>At which stops did the travel methods differ?</summary>
+      <p>In the paper, we found no significant differences among conditions at any of the first 16 stops. Of the last 16 stops, 11 showed a difference after Benjamini–Hochberg correction across stops. These are comparisons of all three methods. They do not establish a single point at which the sketch starts to help.</p>
+    </details>
+    <p class="aside-note">The pointing result was specific. We found no significant differences between the three conditions in distance estimates, map placement or recognition.</p>
+    <div class="reading"><a href="research/discomfort.csv" download>Stop means ↓</a><a href="https://ieeexplore.ieee.org/document/11755551">Read the paper ↗</a></div>
+  </section>
   <section class="proj-section" id="point" aria-labelledby="point-title" hidden>
     <h2 id="point-title">Can you point back?</h2>
     <div class="pointer-demo">
@@ -197,14 +252,6 @@
         </ol>
         <p>Pointing and distance errors show how well someone kept track of the space. The discomfort ratings, together with the Simulator Sickness Questionnaire, track cybersickness.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="proj-section" id="findings" aria-labelledby="findings-h">
-    <h2 id="findings-h">What we found</h2>
-    <div class="proj-text">
-      <p>Thirty-six participants took the guided museum tour with each method, across three sessions. Pointing accuracy with the sketch transition was significantly better than with teleporting and statistically equivalent to full-color travel, and post-exposure cybersickness was significantly lower than with full-color travel.</p>
-      <p>So the sketch transition keeps the spatial benefit of continuous travel while cutting down the sickness, which matters for architectural walkthroughs and other tours where people need to understand a space and stay in it long enough to explore. The paper has the full analysis and statistics.</p>
     </div>
   </section>
 

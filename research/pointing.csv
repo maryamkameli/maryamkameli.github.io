@@ -1,0 +1,17 @@
+stops_back,method,mean_deg,ci_low_deg,ci_high_deg
+All,Full color,10.603,9.363,11.928
+All,Sketch,11.594,10.002,13.335
+All,Teleport,15.099,12.93,17.414
+All,Sketch minus teleport,-3.505,-5.297,-1.861
+1,Full color,5.973,5.446,6.506
+1,Sketch,6.568,5.613,7.75
+1,Teleport,8.83,7.16,10.748
+1,Sketch minus teleport,-2.263,-3.941,-0.715
+2,Full color,10.857,9.42,12.36
+2,Sketch,11.25,9.712,12.931
+2,Teleport,14.858,12.618,17.278
+2,Sketch minus teleport,-3.609,-5.655,-1.754
+3,Full color,15.311,13.091,17.671
+3,Sketch,17.346,14.632,20.287
+3,Teleport,22.2,18.909,25.53
+3,Sketch minus teleport,-4.854,-7.739,-1.987

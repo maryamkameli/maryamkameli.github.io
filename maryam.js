@@ -19,8 +19,7 @@
       $('.written', faces).textContent = chosen.dataset.caption;
       if (!still.matches && print.animate) {
         print.animate([
-          { transform: 'translate(-12px, -5px) rotate(-5deg)' },
-          { transform: 'translate(0,0) rotate(4deg)' }
+          { opacity: .65 }, { opacity: 1 }
         ], { duration: 320, easing: 'cubic-bezier(.2,.8,.3,1)' });
       }
     }
@@ -51,18 +50,6 @@
     next.addEventListener('click', e => {
       if (!swiped || !e.detail) select(index + 1);
       swiped = false;
-    });
-    const hero = $('.hello');
-    const mesh = $('.mesh');
-    hero.addEventListener('pointermove', e => {
-      if (still.matches || e.pointerType !== 'mouse') return;
-      const box = hero.getBoundingClientRect();
-      mesh.style.setProperty('--pitch', (0.5 - (e.clientY - box.top) / box.height) * 28 + 'deg');
-      mesh.style.setProperty('--yaw', ((e.clientX - box.left) / box.width - 0.5) * 32 + 'deg');
-    });
-    hero.addEventListener('pointerleave', () => {
-      mesh.style.removeProperty('--pitch');
-      mesh.style.removeProperty('--yaw');
     });
     next.hidden = $('.choices').hidden = false;
   }

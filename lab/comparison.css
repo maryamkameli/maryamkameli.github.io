@@ -1,0 +1,28 @@
+/* A pair of strips per classifier, one mark for each recorded clip. */
+#compare-models{margin:1.8rem 0 2.3rem}
+#compare-models .options{margin:5px 0;align-items:baseline;gap:0 18px}
+#compare-models .options>span{font-weight:600;min-width:5em}
+#compare-models button{padding-block:8px}
+#compare-models [hidden]{display:none}
+#compare-models th,#compare-models td{font-variant-numeric:tabular-nums}
+#compare-models .strip{width:28%;text-align:center}
+#compare-models .strip svg{display:block;margin:5px auto 4px;width:100%;height:14px;fill:var(--line);max-width:192px}
+#compare-models .strip svg{color:var(--line-b)}
+#compare-models .strip:nth-child(2) svg{color:var(--line-a)}
+#compare-models details{font-size:1rem;color:var(--muted)}
+#compare-models summary{cursor:pointer;width:fit-content;color:var(--accent);padding:6px 0}
+#compare-models output{margin:1.2rem 0 0;font-size:.98rem}
+#compare-models .extra th,#compare-models .extra td{font-size:.95em;padding-block:7px}
+#compare-models .extra th:nth-child(2),#compare-models .extra td:nth-child(2){text-align:center}
+#compare-models .extra td:last-child,#compare-models .extra th:last-child{padding-right:0}
+@media(max-width:585px){
+  #compare-models .options{column-gap:12px}
+  #compare-models .options>span{min-width:3.8em;font-size:.94rem}
+  #compare-models .options button{font-size:.94rem}
+  #compare-models .strip{width:26%}
+  #compare-models .strip svg{height:10px}
+  #compare-models td,#compare-models th,#compare-models .extra td,#compare-models .extra th{font-size:clamp(.79rem,3.72vw,.97rem);padding-inline:3px}
+  #compare-models .extra th:nth-child(2){max-width:8em}
+}
+.eeg-commands{overflow-x:auto;color:var(--ink);background:var(--paper-alt);font: .9rem/1.8 ui-monospace, monospace;padding:1em;max-width:100%;white-space:pre}
+#one-hour, #original, #reproduce, #compare-models{scroll-margin-top:86px}

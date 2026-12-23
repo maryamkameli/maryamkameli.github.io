@@ -1,47 +1,75 @@
-name: Earlier EEG reference
+name: Check EEG figures and navigation
 on:
   push:
     branches: [eeg-one-hour-comparison]
     paths:
-      - 'lab/chb_*.py'
+      - 'eeg.html'
+      - 'index.html'
+      - 'lab/comparison.*'
       - '.github/workflows/eeg-one-hour.yml'
 permissions:
   contents: read
 jobs:
-  compare:
-    if: github.repository == 'maryamkameli/maryamkameli.github.io'
+  pages:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    env:
-      OMP_NUM_THREADS: '1'
-      OPENBLAS_NUM_THREADS: '1'
-      MKL_NUM_THREADS: '1'
-      PYTHONUNBUFFERED: '1'
-      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-          sparse-checkout: lab
-      - name: Install CPU dependencies
+      - name: Test the figures and MK at phone and laptop widths
         run: |
-          python3 -m venv "$RUNNER_TEMP/env"
-          source "$RUNNER_TEMP/env/bin/activate"
-          python -m pip install --no-cache-dir --quiet --retries 3 torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install --no-cache-dir --quiet -r lab/chb_requirements.txt
-      - name: Select public clips and check the model inputs
-        run: |
-          source "$RUNNER_TEMP/env/bin/activate"
-          mkdir "$RUNNER_TEMP/eeg"
-          cd "$RUNNER_TEMP/eeg"
-          python -m py_compile "$GITHUB_WORKSPACE"/lab/chb_*.py
-          python "$GITHUB_WORKSPACE/lab/chb_pairs.py" 2> "$RUNNER_TEMP/fetch.log" || {
-            cut -c1-160 "$RUNNER_TEMP/fetch.log" | tail -10 | sed -E 's/chb[0-9]+(_[0-9]+)?/case/g'
-            exit 1
-          }
-      - name: Test the same-child reference and print aggregate results
-        run: |
-          source "$RUNNER_TEMP/env/bin/activate"
-          cd "$RUNNER_TEMP/eeg"
-          python "$GITHUB_WORKSPACE/lab/chb_history.py"
-          cat eeg-history.csv
+          python3 -m http.server --bind 127.0.0.1 8859 >"$RUNNER_TEMP/preview.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          cd "$RUNNER_TEMP"
+          npm install --no-package-lock --no-audit --no-fund --ignore-scripts playwright-core@1.55.1
+          node <<'JS'
+          const {chromium}=require('playwright-core');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({channel:'chrome',headless:true});
+            try {
+              for (const width of [375,1280]){
+                const page=await browser.newPage({viewport:{width,height:810}});
+                const errors=[];
+                page.on('pageerror',e=>errors.push(e.message));
+                await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8859/')?r.continue():r.abort());
+                const fit=async()=>{
+                  const over=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
+                  assert.ok(over<=1,'page overflows by '+over+'px at '+width);
+                };
+                for(const file of ['index.html','avatars.html','npr.html','confidence.html','graphics-archive.html','projects.html','studies.html','eeg.html']){
+                  await page.goto('http://127.0.0.1:8859/'+file,{waitUntil:'load'});
+                  const brand=page.locator('.nav-name');
+                  assert.equal((await brand.textContent()).trim(),'');
+                  assert.ok(await brand.locator('.monogram').evaluate(im=>im.naturalWidth===54 && im.getBoundingClientRect().width>30));
+                  assert.equal(await page.locator('link[rel=icon]').getAttribute('href'),'assets/mk-icon.svg');
+                  if(file==='index.html' || file==='eeg.html') await fit();
+                }
+                const figure=page.locator('#compare-models');
+                for (const train of ['all','first']) {
+                  await figure.locator('[role=group]').nth(0).locator('button[value='+train+']').click();
+                  for(const test of ['all','first','later']){
+                    await figure.locator('[role=group]').nth(1).locator('button[value='+test+']').click();
+                    const panel=figure.locator('[data-comparison]:visible');
+                    assert.equal(await panel.count(),1);
+                    assert.equal(await panel.getAttribute('data-comparison'),train+'-'+test);
+                    assert.equal(await panel.locator('table').first().locator('tbody tr').count(),6);
+                    assert.equal(await panel.locator('svg').count(),12);
+                    await panel.locator('summary').click();
+                    await fit();
+                    await panel.locator('summary').click();
+                  }
+                }
+                await page.locator('#horizons button').last().click();
+                assert.match(await page.locator('#eeg-summary').textContent(),/five minutes/);
+                await page.locator('#themeBtn').click();
+                await fit();
+                assert.deepEqual(errors,[]);
+                console.log(width+'px: eight monograms, six comparison settings, original lead selector and alternate theme passed.');
+                await page.close();
+              }
+            }finally{await browser.close()}
+          })().catch(err=>{console.error(err);process.exitCode=1});
+          JS

@@ -1,4 +1,4 @@
-name: One-hour EEG comparison
+name: Earlier EEG reference
 on:
   push:
     branches: [eeg-one-hour-comparison]
@@ -39,9 +39,9 @@ jobs:
             cut -c1-160 "$RUNNER_TEMP/fetch.log" | tail -10 | sed -E 's/chb[0-9]+(_[0-9]+)?/case/g'
             exit 1
           }
-      - name: Evaluate the four models and print aggregate results
+      - name: Test the same-child reference and print aggregate results
         run: |
           source "$RUNNER_TEMP/env/bin/activate"
           cd "$RUNNER_TEMP/eeg"
-          python "$GITHUB_WORKSPACE/lab/chb_compare.py"
-          cat eeg-comparison.csv
+          python "$GITHUB_WORKSPACE/lab/chb_history.py"
+          cat eeg-history.csv

@@ -1,0 +1,47 @@
+name: One-hour EEG comparison
+on:
+  push:
+    branches: [eeg-one-hour-comparison]
+    paths:
+      - 'lab/chb_*.py'
+      - '.github/workflows/eeg-one-hour.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.repository == 'maryamkameli/maryamkameli.github.io'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: lab
+      - name: Install CPU dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/env"
+          source "$RUNNER_TEMP/env/bin/activate"
+          python -m pip install --no-cache-dir --quiet --retries 3 torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --no-cache-dir --quiet -r lab/chb_requirements.txt
+      - name: Select public clips and check the model inputs
+        run: |
+          source "$RUNNER_TEMP/env/bin/activate"
+          mkdir "$RUNNER_TEMP/eeg"
+          cd "$RUNNER_TEMP/eeg"
+          python -m py_compile "$GITHUB_WORKSPACE"/lab/chb_*.py
+          python "$GITHUB_WORKSPACE/lab/chb_pairs.py" 2> "$RUNNER_TEMP/fetch.log" || {
+            cut -c1-160 "$RUNNER_TEMP/fetch.log" | tail -10 | sed -E 's/chb[0-9]+(_[0-9]+)?/case/g'
+            exit 1
+          }
+      - name: Evaluate the four models and print aggregate results
+        run: |
+          source "$RUNNER_TEMP/env/bin/activate"
+          cd "$RUNNER_TEMP/eeg"
+          python "$GITHUB_WORKSPACE/lab/chb_compare.py"
+          cat eeg-comparison.csv

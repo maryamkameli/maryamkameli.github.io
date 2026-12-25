@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="preload" href="../../assets/fonts/plex-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="../../assets/mk-icon.svg">
 <meta name="theme-color" content="#0a1732">
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
 <title>Real-time ray tracer (WebGL2)</title>
 <style>
   html, body { margin: 0; height: 100%; background: #071531; color: #e9f2ff; font: 15px/1.4 "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; overflow: hidden; }
@@ -20,6 +20,7 @@
   #help { position: fixed; left: 12px; bottom: 12px; opacity: .8; }
   #err { position: fixed; inset: 0; display: none; place-items: center; text-align: center; padding: 24px; }
 </style>
+<link rel="stylesheet" href="../../assets/type.css?v=1">
 </head>
 <body>
 <canvas id="c"></canvas>

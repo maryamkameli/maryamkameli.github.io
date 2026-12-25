@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="preload" href="assets/fonts/plex-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Small studies · Maryam Kameli</title>
@@ -21,10 +22,6 @@
 <link rel="canonical" href="https://maryamkameli.github.io/studies.html">
 <link rel="icon" type="image/svg+xml" href="assets/mk-icon.svg">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..650;1,6..72,400..650&amp;family=Source+Sans+3:wght@400..700&amp;display=swap" rel="stylesheet">
-
 <!-- EDIT: bump the ?v= number whenever you change style.css or main.js, so browsers load the new file -->
 <link rel="stylesheet" href="style.css?v=20261217blue">
 <link rel="stylesheet" href="maryam.css?v=20261217type">
@@ -35,6 +32,7 @@
 <script defer src="lab/robot.js?v=27b"></script>
 <link rel="stylesheet" href="lab/print.css?v=27b">
 <link rel="stylesheet" href="lab/portfolio.css?v=1">
+<link rel="stylesheet" href="assets/type.css?v=1">
 </head>
 
 <body class="paper notebook">
@@ -47,7 +45,7 @@
     <nav class="nav-links" id="navLinks" aria-label="Site">
       <a href="./#research">Work</a>
       <a href="./#publications">Publications</a>
-      <a href="projects.html">Studio</a>
+      <a href="projects.html">Projects</a>
       <a href="studies.html">Studies</a>
       <a href="./#news">News</a>
       <a href="assets/cv.pdf?v=20261217academic">CV</a>
@@ -72,27 +70,12 @@
  <h1>Small studies</h1>
  <p>I kept coming back to a few questions while working on my larger projects. Here are the experiments I built to answer them.</p>
  <nav aria-label="Study index" class="index-links">
- <a href="vision.html">Computer vision experiments ↗</a><a href="#wheel">Wheel</a><a href="#reconstruction">Sunroom</a><a href="#motion">Motion</a><a href="#fovea">Peripheral vision</a>
- <a href="#character">Splat portrait</a><a href="#drive">Teleoperation</a><a href="#muscle">Muscle signals</a>
+ <a href="vision.html">Computer vision experiments ↗</a><a href="#reconstruction">Sunroom</a><a href="#fovea">Peripheral vision</a><a href="#motion">Motion</a><a href="#character">Splat portrait</a><a href="#wheel">Path tracing</a><a href="#drive">Teleoperation</a><a href="#muscle">Muscle signals</a>
  </nav>
 </header>
-<section class="entry" id="wheel">
- <div class="story-copy">
-  <div class="number">Study 1</div>
-  <h2>How much noise is left in the spokes?</h2>
-  <p>The thin rim of light on the wheel was the first thing I looked at. The grain in the tire and its shadow took longer to settle.</p>
-<p>I brought my 83,088-triangle wheel into Mitsuba 3, rebuilt the materials and lit it with four softboxes. The camera and lights stay fixed. At 32 samples per pixel the linear RGB error was 0.064, down from 0.330 at one sample.</p>
-  <p class="sources"><a href="lab/wheel.py" download>Renderer</a><a href="arc-pace/wheel.glb" download>Wheel mesh</a><a href="lab/wheel.csv" download>Errors</a><a href="projects.html#lighting">Unreal renders</a></p>
- </div>
- <figure>
-  <img id="motor" width="864" height="576" src="lab/wheel-128.jpg" alt="My split-spoke wheel under four studio lights, rendered at 128 samples per pixel"><div class="options" id="samples" role="group" aria-label="Samples per pixel"><button type="button" value="0" aria-pressed="false">1</button><button type="button" value="1" aria-pressed="false">8</button><button type="button" value="2" aria-pressed="false">32</button><button type="button" value="3" aria-pressed="true">128 samples</button></div>
-  <output id="wheel-status">128 samples per pixel · reference render</output>
-  <figcaption>Root mean squared error (RMSE) uses an independently seeded 128-sample render as a finite reference. I measured it before tone mapping or JPEG compression.</figcaption>
- </figure>
-</section>
 <section class="entry" id="reconstruction">
  <div class="story-copy">
-  <div class="number">Study 2</div>
+  <div class="number">Study 1</div>
   <h2>Rebuilding the sunroom from a camera move</h2>
   <p>Could I recover the room from a walk through my Unreal scene? I matched SIFT features in the first and last frames, then triangulated their positions using the camera path and a 24 mm lens.</p>
 <p>Of 155 matches, 122 passed the depth and reprojection checks. I could match 80 of them in a separate middle frame. The median error there was <strong>0.45 pixels</strong> at 1920 × 1080. The 90th percentile was 1.43 pixels.</p>
@@ -102,6 +85,20 @@
   <canvas width="800" height="460" id="room-view" aria-label="Reconstructed 3D features and three camera positions"></canvas><div class="options" id="room-type" role="group" aria-label="Reconstruction"><button type="button" value="0" aria-pressed="true">Optical flow</button><button type="button" value="1" aria-pressed="false">Two-view geometry</button></div><label class="adjust">Rotate<input id="orbit" type="range" min="-180" max="180" value="18"></label>
   <output id="room-status"></output>
   <figcaption>The 715-point optical flow view uses additional frames for tracking. Only the two-view reconstruction was scored. This is a sparse reconstruction with known camera poses.</figcaption>
+ </figure>
+</section>
+<section class="entry" id="fovea">
+ <div class="story-copy">
+  <div class="number">Study 2</div>
+  <h2>Where should the network spend its work?</h2>
+  <p>I trained a small network on seven of my renders. It takes a 5 × 5 patch of intensities and predicts four corrections as the image doubles in resolution. I kept this museum frame out of training.</p>
+<p>At the center, a 96-pixel radius used <strong>12.5%</strong> of the neural evaluations. The central 96 × 96 crop reached 34.98 dB PSNR, the same as a full neural pass. The whole frame scored 32.92 dB against 34.38 dB for the full pass.</p>
+  <p class="sources"><a href="lab/focus.py" download>Training code</a><a href="lab/network.json" download>Weights</a><a href="lab/focus.csv" download>PSNR</a><a href="npr.html">Museum study</a></p>
+ </div>
+ <figure>
+  <canvas tabindex="0" width="640" height="360" id="focus-view" aria-label="Museum render with a circular high-resolution area. Drag it or use the arrow keys."></canvas><div class="options" id="radius" role="group" aria-label="Radius in output pixels"><button type="button" value="0" aria-pressed="false">Bilinear</button><button type="button" value="1" aria-pressed="false">48 px</button><button type="button" value="2" aria-pressed="true">96 px</button><button type="button" value="3" aria-pressed="false">160 px</button><button type="button" value="4" aria-pressed="false">Full</button></div>
+  <output id="focus-status"></output>
+  <figcaption>Drag the circle to move the focus. The pointer stands in for gaze. The network runs inside the circle and bilinear interpolation fills the rest. Patch counts measure work, not frame rate or perceptual quality.</figcaption>
  </figure>
 </section>
 <section class="entry" id="motion">
@@ -118,23 +115,9 @@
   <figcaption>The viewer uses a 90-frame excerpt. Scores use all valid pairs from this sequence, averaging 17 joint distances before taking the median. The targets are estimated 2D poses, so tracker errors count too.</figcaption>
  </figure>
 </section>
-<section class="entry" id="fovea">
- <div class="story-copy">
-  <div class="number">Study 4</div>
-  <h2>Where should the network spend its work?</h2>
-  <p>I trained a small network on seven of my renders. It takes a 5 × 5 patch of intensities and predicts four corrections as the image doubles in resolution. I kept this museum frame out of training.</p>
-<p>At the center, a 96-pixel radius used <strong>12.5%</strong> of the neural evaluations. The central 96 × 96 crop reached 34.98 dB PSNR, the same as a full neural pass. The whole frame scored 32.92 dB against 34.38 dB for the full pass.</p>
-  <p class="sources"><a href="lab/focus.py" download>Training code</a><a href="lab/network.json" download>Weights</a><a href="lab/focus.csv" download>PSNR</a><a href="npr.html">Museum study</a></p>
- </div>
- <figure>
-  <canvas tabindex="0" width="640" height="360" id="focus-view" aria-label="Museum render with a circular high-resolution area. Drag it or use the arrow keys."></canvas><div class="options" id="radius" role="group" aria-label="Radius in output pixels"><button type="button" value="0" aria-pressed="false">Bilinear</button><button type="button" value="1" aria-pressed="false">48 px</button><button type="button" value="2" aria-pressed="true">96 px</button><button type="button" value="3" aria-pressed="false">160 px</button><button type="button" value="4" aria-pressed="false">Full</button></div>
-  <output id="focus-status"></output>
-  <figcaption>Drag the circle to move the focus. The pointer stands in for gaze. The network runs inside the circle and bilinear interpolation fills the rest. Patch counts measure work, not frame rate or perceptual quality.</figcaption>
- </figure>
-</section>
 <section class="entry" id="character">
  <div class="story-copy">
-  <div class="number">Study 5</div>
+  <div class="number">Study 4</div>
   <h2>A face drawn with Gaussians</h2>
   <p>My captured avatar has a trained appearance model. For this smaller rendering experiment I made a character from scratch, so I could move the eyes and jaw and change the number of primitives independently.</p>
 <p>I project each 3D point, scale its Gaussian footprint with depth and composite the footprints from back to front. Look at the edge of the curls as you turn the head and thin out the points.</p>
@@ -144,6 +127,20 @@
   <canvas width="800" height="460" id="splat-view" aria-label="A procedural curly-haired character rendered with 3D Gaussian primitives"></canvas><div class="options" id="density" role="group" aria-label="Point density"><button type="button" value="1" aria-pressed="true">All splats</button><button type="button" value="4" aria-pressed="false">Every fourth</button><button type="button" value="12" aria-pressed="false">Every twelfth</button></div><label class="adjust">Turn<input id="turn-head" type="range" min="-75" max="75" value="-16"></label><label class="adjust">Blink and smile<input id="expression" type="range" min="0" max="100" value="8"></label>
   <output id="splat-status"></output>
   <figcaption>This is a procedural rig with isotropic splats. My separate 25-camera reconstruction uses GaussianAvatars and a tracked FLAME mesh.</figcaption>
+ </figure>
+</section>
+<section class="entry" id="wheel">
+ <div class="story-copy">
+  <div class="number">Study 5</div>
+  <h2>How much noise is left in the spokes?</h2>
+  <p>The thin rim of light on the wheel was the first thing I looked at. The grain in the tire and its shadow took longer to settle.</p>
+<p>I brought my 83,088-triangle wheel into Mitsuba 3, rebuilt the materials and lit it with four softboxes. The camera and lights stay fixed. At 32 samples per pixel the linear RGB error was 0.064, down from 0.330 at one sample.</p>
+  <p class="sources"><a href="lab/wheel.py" download>Renderer</a><a href="arc-pace/wheel.glb" download>Wheel mesh</a><a href="lab/wheel.csv" download>Errors</a><a href="studio.html#lighting">Unreal renders</a></p>
+ </div>
+ <figure>
+  <img id="motor" width="864" height="576" src="lab/wheel-128.jpg" alt="My split-spoke wheel under four studio lights, rendered at 128 samples per pixel"><div class="options" id="samples" role="group" aria-label="Samples per pixel"><button type="button" value="0" aria-pressed="false">1</button><button type="button" value="1" aria-pressed="false">8</button><button type="button" value="2" aria-pressed="false">32</button><button type="button" value="3" aria-pressed="true">128 samples</button></div>
+  <output id="wheel-status">128 samples per pixel · reference render</output>
+  <figcaption>Root mean squared error (RMSE) uses an independently seeded 128-sample render as a finite reference. I measured it before tone mapping or JPEG compression.</figcaption>
  </figure>
 </section>
 <section class="entry" id="drive">

@@ -1,0 +1,42 @@
+/* A single variable family for the research pages and demos. */
+@font-face {
+  font-family:"IBM Plex Sans"; font-style:normal; font-weight:100 700;
+  src:url("fonts/plex-normal.woff2") format("woff2"); font-display:swap;
+}
+@font-face {
+  font-family:"IBM Plex Sans"; font-style:italic; font-weight:100 700;
+  src:url("fonts/plex-italic.woff2") format("woff2"); font-display:swap;
+}
+:root, :root[data-theme] {
+  --font-body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --font-display:var(--font-body); --heading:var(--font-body); --hand:var(--font-body);
+}
+html body, body :is(h1,h2,h3,h4,button,input,select,textarea) {font-family:var(--font-body)}
+body {font-kerning:normal}
+:is(h1,h2,h3,.proj-title,.pub-title) {text-wrap:balance}
+body .nav .nav-links a {font-size:1rem;font-weight:510;letter-spacing:-.008em}
+.home .intro h1 {font-weight:580;line-height:1.06;letter-spacing:-.044em}
+.home .intro>p {font-size:clamp(1.045rem,1.42vw,1.185rem);line-height:1.54;letter-spacing:-.008em}
+.home .intro p.position {font-weight:490;font-size:clamp(1.1rem,1.7vw,1.38rem);line-height:1.32;letter-spacing:-.015em}
+.home .intro .links a {font-size:1rem;font-weight:500}
+.home .feature-copy h3 {font-weight:540;font-size:clamp(1.75rem,3vw,2.52rem);line-height:1.13;letter-spacing:-.033em}
+.home .feature-copy p:not(.section-kicker), .paper .proj-text p {font-size:clamp(1.035rem,1.32vw,1.135rem);line-height:1.55}
+.home .sec-title,.home .about h2,.home .h-section {font-weight:570;letter-spacing:-.029em}
+.home .pub-title {font-weight:535;letter-spacing:-.017em;line-height:1.26}
+.paper .proj-title,.notebook-head h1,.thesis h1,.studio #studio .story-text h1.coupe {
+  font-weight:560;letter-spacing:-.039em;line-height:1.09
+}
+.paper .proj-section h2,.paper .vision h2,.paper .vision h3,.studio .gallery h2,.entry .story-copy h2 {
+  font-weight:535;letter-spacing:-.029em;line-height:1.14
+}
+.paper .wrap.vision {font-size:clamp(1.025rem,1.38vw,1.1rem);line-height:1.57}
+.home #capture img {display:block;width:100%;height:auto}
+.home .archive .feature {padding-top:24px}
+.home .archive .feature:first-of-type {border-top:0}
+@media(max-width:680px) {
+  .home .intro h1 {font-size:clamp(2.15rem,9.75vw,3.6rem)}
+  .home .intro p.position {font-size:1.125rem}
+  .home .intro .links a,body .nav .nav-links a {font-size:.97rem}
+  .home .feature-copy p:not(.section-kicker),.paper .proj-text p {font-size:1.035rem}
+  .paper .proj-title,.notebook-head h1,.thesis h1 {font-size:clamp(2.1rem,8.7vw,3.45rem)}
+}

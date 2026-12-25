@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preload" href="assets/fonts/plex-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>A room seen from 25 cameras &middot; Maryam Kameli</title>
+<meta name="description" content="How well can a photograph tell you which camera took it? Testing image retrieval and camera geometry across five sets of 25 views.">
+<meta name="author" content="Maryam Kameli">
+
+<script>
+  try {
+    var t = localStorage.getItem("theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101820" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="A room seen from 25 cameras">
+<meta property="og:description" content="A reconstruction of a 25-camera rig and a closer look at three mistaken matches.">
+<meta property="og:url" content="https://maryamkameli.github.io/capture.html">
+<meta property="og:image" content="https://maryamkameli.github.io/lab/capture.svg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="canonical" href="https://maryamkameli.github.io/capture.html">
+<link rel="icon" type="image/svg+xml" href="assets/mk-icon.svg">
+
+<!-- EDIT: bump the ?v= number whenever you change style.css or main.js, so browsers load the new file -->
+<link rel="stylesheet" href="style.css?v=20261217blue">
+<link rel="stylesheet" href="maryam.css?v=20261217type">
+<script defer src="maryam.js?v=20261217blue"></script>
+<link rel="stylesheet" href="studies/studies.css?v=1">
+<link rel="stylesheet" href="research/site.css?v=26d">
+<link rel="stylesheet" href="lab/print.css?v=27b">
+<link rel="stylesheet" href="lab/portfolio.css?v=1">
+<link rel="stylesheet" href="assets/type.css?v=1">
+<link rel="stylesheet" href="lab/work.css?v=1">
+<script defer src="lab/capture.js?v=1"></script>
+</head>
+
+<body class="paper">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-name" href="./" aria-label="Maryam Kameli, home"><img class="monogram" src="assets/mk.svg" width="54" height="32" alt="MK"></a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Site">
+      <a href="./#research">Work</a>
+      <a href="./#publications">Publications</a>
+      <a href="projects.html">Projects</a>
+      <a href="studies.html">Studies</a>
+      <a href="./#news">News</a>
+      <a href="assets/cv.pdf?v=20261217academic">CV</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M4.4 12H2M22 12h-2.4M6.0 6.0 4.3 4.3M19.7 19.7 18 18M18 6.0l1.7-1.7M4.3 19.7 6.0 18"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.2A8.2 8.2 0 0 1 9.8 3.8a8.4 8.4 0 1 0 10.4 10.4z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main"><div class="wrap capture-study">
+  <header class="chapter">
+    <a class="read" href="projects.html">← Projects</a>
+    <h1 class="proj-title">A room seen from 25 cameras</h1>
+    <p>I wanted to know how much of a photograph I could throw away and still tell which camera took it. The strips along the sides were enough. The middle was more interesting.</p>
+  </header>
+  <section id="rig" class="observation">
+    <div>
+      <p class="field">Image retrieval</p>
+      <h2>Where were the cameras that CLIP confused?</h2>
+      <p>I kept one reference image from each camera, then asked CLIP to match 100 earlier views to those references. With just the center crop it got 97 right.</p>
+      <p>I plotted the three mistakes on a reconstruction of the room. In every case the wrong camera was one of the two closest to the right one.</p>
+      <div id="mistakes" role="group" aria-label="Choose a mismatched pair">
+        <button type="button" aria-pressed="false">C06 → C15</button><button type="button" aria-pressed="true">C05 → C13</button><button type="button" aria-pressed="false">C07 → C18</button>
+      </div>
+      <p aria-live="polite" id="rig-result">In set B, CLIP matched <b>C05</b> to <strong>C13</strong>, its nearest neighbor in 3D.</p>
+    </div>
+    <figure>
+      <div id="rig-preview"><img src="lab/capture.svg" alt="The estimated camera layout with C05 in blue and C13 in rust"></div>
+      <div class="rig-settings">
+        <label>Rotate <input type="range" min="-180" max="180" value="28" id="rig-spin"><output id="spin-value" for="rig-spin">28°</output></label>
+        <label>Tilt <input type="range" min="4" max="90" value="33" id="rig-tilt"><output id="tilt-value" for="rig-tilt">33°</output></label>
+      </div>
+      <figcaption>Drag to rotate. The labels are shuffled aliases. The dots show relative camera positions rounded for display. The lines follow the estimated viewing directions. The pyramids show orientation at a common drawing scale.</figcaption>
+    </figure>
+  </section>
+  <section class="observation" id="retrieval">
+    <div>
+      <p class="field">A simpler check</p>
+      <h2>What gives the view away?</h2>
+      <p>Even a color histogram found the right camera every time. It throws away the arrangement of the pixels, so it cannot tell where objects are in the room.</p>
+      <p>The cameras stayed in place. Lighting, the fixed background and the darkening at the corners can all leave recognizable patterns. These scores tell me how easy it is to recognize a view within this recording. They say little about how well the method would work in a different room.</p>
+    </div>
+    <figure>
+      <table>
+       <caption>Correct camera matches out of 100</caption>
+       <thead><tr><th scope="col">Input</th><th scope="col">Grayscale</th><th scope="col">Color</th><th scope="col">CLIP</th></tr></thead>
+       <tbody><tr><th scope="row">Full frame</th><td>100</td><td>100</td><td>100</td></tr>
+       <tr><th scope="row">Outer strips</th><td>100</td><td>100</td><td>100</td></tr>
+       <tr><th scope="row">Center crop</th><td>100</td><td>100</td><td><a href="#rig">97</a></td></tr></tbody>
+      </table>
+      <figcaption>Every query had 25 possible answers. One camera was correct. A uniform random choice would average four correct matches per 100.</figcaption>
+      <details><summary>How I compared the images</summary>
+        <p>I used the last of five image sets as the gallery and the other four as queries. I rotated three upside-down views by 180°. At 1024 × 750, I kept either the full image, the outer 171 pixels on each side joined together, or a 250 × 250 crop around the center. I resized each input to 224 × 224.</p>
+        <p>I compared mean-centered 16 × 16 grayscale images, square-rooted RGB histograms with eight bins per channel and <a href="https://proceedings.mlr.press/v139/radford21a.html">CLIP ViT-B/32</a> image features. For each method I used cosine similarity and chose the nearest gallery image with the same crop.</p>
+      </details>
+    </figure>
+  </section>
+  <section class="observation" id="geometry">
+    <div>
+      <p class="field">Structure from motion</p>
+      <h2>How stable was the layout?</h2>
+      <p>I reconstructed all 25 camera positions independently for each of five image sets. To check one camera, I aligned the other 24 to the reference layout and measured how far the remaining camera missed its reference position.</p>
+      <p>Across the 100 comparisons, the median difference was <b>0.079%</b> of the widest camera separation in the reference layout. This measures repeatability. A lens-model error shared by all five reconstructions could still shift the entire layout.</p>
+      <a class="read" href="lab/camera-errors.csv" download>100 measurements (CSV) ↓</a>
+    </div>
+    <figure>
+      <svg role="img" aria-label="A dot for each camera in each reconstruction. All 100 differences fall below 0.16 percent of the maximum distance between cameras." viewBox="0 0 668 338" font-size="19" style="font-variant-numeric:tabular-nums"><rect width="668" height="338" fill="#f3f6fa"/><path d="M88 15v274" stroke="#d0dbe5"/><text x="88" y="319" text-anchor="middle" fill="#374f68">0</text><path d="M241 15v274" stroke="#d0dbe5"/><text x="241" y="319" text-anchor="middle" fill="#374f68">0.05%</text><path d="M394 15v274" stroke="#d0dbe5"/><text x="394" y="319" text-anchor="middle" fill="#374f68">0.10%</text><path d="M547 15v274" stroke="#d0dbe5"/><text x="547" y="319" text-anchor="middle" fill="#374f68">0.15%</text><path d="M330.2 14 v273" stroke="#ad4114" stroke-width="2" stroke-dasharray="5 4"/><text x="66" y="52" text-anchor="end" fill="#374f68">A</text><line x1="88" x2="638" y1="46" y2="46" stroke="#c3d0dc"/><circle cx="145.1" cy="46" r="4.25" fill="#1859ad"><title>C05 · 0.019%</title></circle><circle cx="282.2" cy="46" r="4.25" fill="#1859ad"><title>C12 · 0.063%</title></circle><circle cx="283.8" cy="36" r="4.25" fill="#1859ad"><title>C20 · 0.064%</title></circle><circle cx="326.2" cy="46" r="4.25" fill="#1859ad"><title>C04 · 0.078%</title></circle><circle cx="328.8" cy="36" r="4.25" fill="#1859ad"><title>C01 · 0.079%</title></circle><circle cx="329.5" cy="56" r="4.25" fill="#1859ad"><title>C25 · 0.079%</title></circle><circle cx="355.3" cy="46" r="4.25" fill="#1859ad"><title>C17 · 0.087%</title></circle><circle cx="378.5" cy="46" r="4.25" fill="#1859ad"><title>C16 · 0.095%</title></circle><circle cx="378.7" cy="36" r="4.25" fill="#1859ad"><title>C07 · 0.095%</title></circle><circle cx="382.0" cy="56" r="4.25" fill="#1859ad"><title>C02 · 0.096%</title></circle><circle cx="385.4" cy="26" r="4.25" fill="#1859ad"><title>C22 · 0.097%</title></circle><circle cx="397.8" cy="46" r="4.25" fill="#1859ad"><title>C06 · 0.101%</title></circle><circle cx="423.6" cy="46" r="4.25" fill="#1859ad"><title>C03 · 0.110%</title></circle><circle cx="427.1" cy="36" r="4.25" fill="#1859ad"><title>C23 · 0.111%</title></circle><circle cx="432.2" cy="56" r="4.25" fill="#1859ad"><title>C19 · 0.112%</title></circle><circle cx="453.0" cy="46" r="4.25" fill="#1859ad"><title>C15 · 0.119%</title></circle><circle cx="453.2" cy="36" r="4.25" fill="#1859ad"><title>C08 · 0.119%</title></circle><circle cx="459.0" cy="56" r="4.25" fill="#1859ad"><title>C13 · 0.121%</title></circle><circle cx="466.5" cy="46" r="4.25" fill="#1859ad"><title>C18 · 0.124%</title></circle><circle cx="466.9" cy="36" r="4.25" fill="#1859ad"><title>C09 · 0.124%</title></circle><circle cx="487.2" cy="46" r="4.25" fill="#1859ad"><title>C21 · 0.130%</title></circle><circle cx="545.4" cy="46" r="4.25" fill="#1859ad"><title>C24 · 0.149%</title></circle><circle cx="553.3" cy="36" r="4.25" fill="#1859ad"><title>C10 · 0.152%</title></circle><circle cx="563.1" cy="46" r="4.25" fill="#1859ad"><title>C11 · 0.155%</title></circle><circle cx="572.5" cy="36" r="4.25" fill="#1859ad"><title>C14 · 0.158%</title></circle><text x="66" y="124" text-anchor="end" fill="#374f68">B</text><line x1="88" x2="638" y1="118" y2="118" stroke="#c3d0dc"/><circle cx="137.3" cy="118" r="4.25" fill="#1859ad"><title>C22 · 0.016%</title></circle><circle cx="150.9" cy="118" r="4.25" fill="#1859ad"><title>C24 · 0.021%</title></circle><circle cx="154.2" cy="108" r="4.25" fill="#1859ad"><title>C03 · 0.022%</title></circle><circle cx="155.1" cy="128" r="4.25" fill="#1859ad"><title>C14 · 0.022%</title></circle><circle cx="186.9" cy="118" r="4.25" fill="#1859ad"><title>C10 · 0.032%</title></circle><circle cx="190.5" cy="108" r="4.25" fill="#1859ad"><title>C21 · 0.034%</title></circle><circle cx="193.6" cy="128" r="4.25" fill="#1859ad"><title>C08 · 0.035%</title></circle><circle cx="196.4" cy="98" r="4.25" fill="#1859ad"><title>C20 · 0.035%</title></circle><circle cx="208.3" cy="118" r="4.25" fill="#1859ad"><title>C04 · 0.039%</title></circle><circle cx="219.5" cy="118" r="4.25" fill="#1859ad"><title>C05 · 0.043%</title></circle><circle cx="222.0" cy="108" r="4.25" fill="#1859ad"><title>C16 · 0.044%</title></circle><circle cx="226.7" cy="128" r="4.25" fill="#1859ad"><title>C09 · 0.045%</title></circle><circle cx="248.7" cy="118" r="4.25" fill="#1859ad"><title>C06 · 0.053%</title></circle><circle cx="252.2" cy="108" r="4.25" fill="#1859ad"><title>C01 · 0.054%</title></circle><circle cx="253.3" cy="128" r="4.25" fill="#1859ad"><title>C13 · 0.054%</title></circle><circle cx="258.3" cy="98" r="4.25" fill="#1859ad"><title>C25 · 0.056%</title></circle><circle cx="281.1" cy="118" r="4.25" fill="#1859ad"><title>C23 · 0.063%</title></circle><circle cx="301.6" cy="118" r="4.25" fill="#1859ad"><title>C18 · 0.070%</title></circle><circle cx="306.0" cy="108" r="4.25" fill="#1859ad"><title>C02 · 0.071%</title></circle><circle cx="316.6" cy="118" r="4.25" fill="#1859ad"><title>C12 · 0.075%</title></circle><circle cx="340.8" cy="118" r="4.25" fill="#1859ad"><title>C11 · 0.083%</title></circle><circle cx="368.2" cy="118" r="4.25" fill="#1859ad"><title>C17 · 0.092%</title></circle><circle cx="396.2" cy="118" r="4.25" fill="#1859ad"><title>C07 · 0.101%</title></circle><circle cx="401.5" cy="108" r="4.25" fill="#1859ad"><title>C15 · 0.102%</title></circle><circle cx="531.7" cy="118" r="4.25" fill="#1859ad"><title>C19 · 0.145%</title></circle><text x="66" y="196" text-anchor="end" fill="#374f68">C</text><line x1="88" x2="638" y1="190" y2="190" stroke="#c3d0dc"/><circle cx="135.9" cy="190" r="4.25" fill="#1859ad"><title>C08 · 0.016%</title></circle><circle cx="148.5" cy="190" r="4.25" fill="#1859ad"><title>C21 · 0.020%</title></circle><circle cx="165.8" cy="190" r="4.25" fill="#1859ad"><title>C14 · 0.025%</title></circle><circle cx="166.2" cy="180" r="4.25" fill="#1859ad"><title>C10 · 0.026%</title></circle><circle cx="169.3" cy="200" r="4.25" fill="#1859ad"><title>C20 · 0.027%</title></circle><circle cx="171.0" cy="170" r="4.25" fill="#1859ad"><title>C03 · 0.027%</title></circle><circle cx="173.9" cy="210" r="4.25" fill="#1859ad"><title>C24 · 0.028%</title></circle><circle cx="176.1" cy="190" r="4.25" fill="#1859ad"><title>C13 · 0.029%</title></circle><circle cx="180.4" cy="180" r="4.25" fill="#1859ad"><title>C09 · 0.030%</title></circle><circle cx="219.3" cy="190" r="4.25" fill="#1859ad"><title>C25 · 0.043%</title></circle><circle cx="228.4" cy="180" r="4.25" fill="#1859ad"><title>C18 · 0.046%</title></circle><circle cx="230.0" cy="190" r="4.25" fill="#1859ad"><title>C06 · 0.046%</title></circle><circle cx="231.3" cy="200" r="4.25" fill="#1859ad"><title>C05 · 0.047%</title></circle><circle cx="234.6" cy="170" r="4.25" fill="#1859ad"><title>C11 · 0.048%</title></circle><circle cx="237.0" cy="210" r="4.25" fill="#1859ad"><title>C16 · 0.049%</title></circle><circle cx="242.4" cy="190" r="4.25" fill="#1859ad"><title>C22 · 0.050%</title></circle><circle cx="248.4" cy="180" r="4.25" fill="#1859ad"><title>C01 · 0.052%</title></circle><circle cx="256.9" cy="190" r="4.25" fill="#1859ad"><title>C02 · 0.055%</title></circle><circle cx="262.0" cy="180" r="4.25" fill="#1859ad"><title>C04 · 0.057%</title></circle><circle cx="267.3" cy="190" r="4.25" fill="#1859ad"><title>C23 · 0.059%</title></circle><circle cx="285.0" cy="190" r="4.25" fill="#1859ad"><title>C07 · 0.064%</title></circle><circle cx="340.6" cy="190" r="4.25" fill="#1859ad"><title>C12 · 0.083%</title></circle><circle cx="350.5" cy="180" r="4.25" fill="#1859ad"><title>C15 · 0.086%</title></circle><circle cx="373.5" cy="190" r="4.25" fill="#1859ad"><title>C19 · 0.093%</title></circle><circle cx="413.9" cy="190" r="4.25" fill="#1859ad"><title>C17 · 0.107%</title></circle><text x="66" y="268" text-anchor="end" fill="#374f68">D</text><line x1="88" x2="638" y1="262" y2="262" stroke="#c3d0dc"/><circle cx="269.1" cy="262" r="4.25" fill="#1859ad"><title>C19 · 0.059%</title></circle><circle cx="269.5" cy="252" r="4.25" fill="#1859ad"><title>C22 · 0.059%</title></circle><circle cx="327.5" cy="262" r="4.25" fill="#1859ad"><title>C05 · 0.078%</title></circle><circle cx="330.8" cy="252" r="4.25" fill="#1859ad"><title>C16 · 0.079%</title></circle><circle cx="340.9" cy="262" r="4.25" fill="#1859ad"><title>C03 · 0.083%</title></circle><circle cx="345.5" cy="252" r="4.25" fill="#1859ad"><title>C15 · 0.084%</title></circle><circle cx="359.2" cy="262" r="4.25" fill="#1859ad"><title>C24 · 0.089%</title></circle><circle cx="367.3" cy="252" r="4.25" fill="#1859ad"><title>C04 · 0.091%</title></circle><circle cx="370.7" cy="262" r="4.25" fill="#1859ad"><title>C02 · 0.092%</title></circle><circle cx="395.3" cy="262" r="4.25" fill="#1859ad"><title>C09 · 0.100%</title></circle><circle cx="402.4" cy="252" r="4.25" fill="#1859ad"><title>C23 · 0.103%</title></circle><circle cx="406.2" cy="262" r="4.25" fill="#1859ad"><title>C13 · 0.104%</title></circle><circle cx="433.8" cy="262" r="4.25" fill="#1859ad"><title>C18 · 0.113%</title></circle><circle cx="455.4" cy="262" r="4.25" fill="#1859ad"><title>C12 · 0.120%</title></circle><circle cx="461.2" cy="252" r="4.25" fill="#1859ad"><title>C08 · 0.122%</title></circle><circle cx="468.2" cy="262" r="4.25" fill="#1859ad"><title>C10 · 0.124%</title></circle><circle cx="470.7" cy="272" r="4.25" fill="#1859ad"><title>C14 · 0.125%</title></circle><circle cx="475.7" cy="252" r="4.25" fill="#1859ad"><title>C21 · 0.127%</title></circle><circle cx="481.6" cy="262" r="4.25" fill="#1859ad"><title>C20 · 0.129%</title></circle><circle cx="486.4" cy="252" r="4.25" fill="#1859ad"><title>C25 · 0.130%</title></circle><circle cx="528.2" cy="262" r="4.25" fill="#1859ad"><title>C07 · 0.144%</title></circle><circle cx="528.6" cy="252" r="4.25" fill="#1859ad"><title>C17 · 0.144%</title></circle><circle cx="535.2" cy="272" r="4.25" fill="#1859ad"><title>C06 · 0.146%</title></circle><circle cx="550.1" cy="262" r="4.25" fill="#1859ad"><title>C01 · 0.151%</title></circle><circle cx="557.4" cy="252" r="4.25" fill="#1859ad"><title>C11 · 0.153%</title></circle></svg>
+      <figcaption>Each row represents one image set. Each dot is one camera’s position difference as a percentage of the reference span. The dashed line marks the median. The vertical offsets separate overlapping dots.</figcaption>
+      <details><summary>Reconstruction and timing checks</summary>
+        <p>I matched SIFT features across every pair of 1280 × 938 images in each set and ran incremental reconstruction in COLMAP. I assumed one shared focal length and one radial distortion coefficient per set. I aligned the layouts by fitting rotation, translation and uniform scale to the 24 other camera centers.</p>
+        <table><caption>Fit to the images used for reconstruction</caption><thead><tr><th scope="col">Set</th><th scope="col">3D points</th><th scope="col">Mean error</th></tr></thead><tbody>
+          <tr><th scope="row">A</th><td>8,854</td><td>0.757 px</td></tr>
+<tr><th scope="row">B</th><td>8,901</td><td>0.750 px</td></tr>
+<tr><th scope="row">C</th><td>8,904</td><td>0.779 px</td></tr>
+<tr><th scope="row">D</th><td>8,838</td><td>0.772 px</td></tr>
+<tr><th scope="row">Reference</th><td>8,891</td><td>0.771 px</td></tr>
+        </tbody></table>
+        <p>The error here is the mean reprojection error reported by COLMAP. It measures the fit in the input images. I used the final set as the reference layout.</p>
+        <p>I excluded held images and avoided a timing anomaly in two streams. The camera clocks have different origins, so matching frame numbers alone cannot establish simultaneous exposure.</p>
+      </details>
+    </figure>
+  </section>
+  <p class="follow"><a href="avatars.html#rig">Related work on calibrating a Gaussian avatar →</a></p>
+</div></main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p><a href="#main">Back to the top ↑</a> &nbsp; &nbsp; <a href="mailto:kamel026@umn.edu">kamel026@umn.edu</a></p>
+    <p class="footer-links">
+      <a href="./">Home</a>
+      <a href="https://scholar.google.com/citations?user=oxiSefEAAAAJ">Scholar</a>
+      <a href="https://github.com/maryamkameli">GitHub</a>
+    </p>
+    <p class="footer-note">Last updated December 2026</p>
+  </div>
+</footer>
+
+<script src="main.js?v=20261216c"></script>
+</body>
+</html>

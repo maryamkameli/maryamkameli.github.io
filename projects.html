@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="preload" href="assets/fonts/plex-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Research and visualization portfolio &middot; Maryam Kameli</title>
-<meta name="description" content="Automotive and product visualization in Unreal Engine, with a 360-degree turntable and lighting studies by Maryam Kameli.">
+<meta name="description" content="Virtual reality, 3D capture and rendering projects by Maryam Kameli at the University of Minnesota.">
 <meta name="author" content="Maryam Kameli">
 
 <script>
@@ -22,30 +23,34 @@
 <meta property="og:title" content="Maryam Kameli · Research and visualization">
 <meta property="og:description" content="Interactive experiments in VR, digital humans and machine learning, plus real-time work in Unreal Engine.">
 <meta property="og:url" content="https://maryamkameli.github.io/projects.html">
-<meta property="og:image" content="https://maryamkameli.github.io/automotive/frames/fjord.jpg">
+<meta property="og:image" content="https://maryamkameli.github.io/assets/og-avatars.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://maryamkameli.github.io/projects.html">
 <link rel="icon" type="image/svg+xml" href="assets/mk-icon.svg">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..650;1,6..72,400..650&amp;family=Source+Sans+3:wght@400..700&amp;display=swap" rel="stylesheet">
-
 <!-- EDIT: bump the ?v= number whenever you change style.css or main.js, so browsers load the new file -->
 <link rel="stylesheet" href="style.css?v=20261217blue">
-<link rel="stylesheet" href="automotive/gallery.css?v=20261217blue">
-<script defer src="automotive/gallery.js?v=20261217"></script>
-<script defer src="automotive/rotor-view.js?v=20261217blue"></script>
 <link rel="stylesheet" href="maryam.css?v=20261217type">
 <script defer src="maryam.js?v=20261217blue"></script>
 <link rel="stylesheet" href="studies/studies.css?v=1">
 <link rel="stylesheet" href="research/site.css?v=26d">
 <link rel="stylesheet" href="lab/print.css?v=27b">
 <link rel="stylesheet" href="lab/portfolio.css?v=1">
+<link rel="stylesheet" href="assets/type.css?v=1">
+<link rel="stylesheet" href="lab/work.css?v=1">
+<script>
+/* Honor links previously sent with the product-visualization portfolio. */
+function oldShowcase() {
+  if (/^#(reel|studio|finishes|unreal|wheel|cad|rotor|lighting|viz|tide|sunroom|arc|enlarge)$/.test(location.hash))
+    location.replace("studio.html" + location.hash);
+}
+oldShowcase();
+addEventListener("hashchange",oldShowcase);
+</script>
 </head>
 
-<body class="studio">
+<body class="paper">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
@@ -55,7 +60,7 @@
     <nav class="nav-links" id="navLinks" aria-label="Site">
       <a href="./#research">Work</a>
       <a href="./#publications">Publications</a>
-      <a href="projects.html" aria-current="page">Studio</a>
+      <a href="projects.html" aria-current="page">Projects</a>
       <a href="studies.html">Studies</a>
       <a href="./#news">News</a>
       <a href="assets/cv.pdf?v=20261217academic">CV</a>
@@ -73,190 +78,58 @@
   </div>
 </header>
 
-<main id="main"><div class="wrap">
-<section class="gallery" id="reel">
-  <div class="studio-grid" id="studio">
-    <div class="story-text">
-      <p class="meta">Unreal Engine 5.5.4 · 2026</p>
-      <h1 class="coupe">Light on<br> car paint</h1>
-      <p>I kept the lights fixed and turned the coupe so I could follow one reflection from the front wheel to the rear intake.</p>
-      <a class="go" href="#finishes">Compare the paint <span>↓</span></a>
-    </div>
-    <div>
-  <div class="showroom-player">
-    <video id="showroom-film" controls loop playsinline preload="none" width="1920" height="1080" poster="automotive/frames/fjord.jpg" aria-label="Silent 24-second turntable of a car in carmine paint">
-      <source src="automotive/frames/turntable.mp4" type="video/mp4">
-    </video>
-    <div class="spin-surface" hidden aria-hidden="true"></div>
-    <button type="button" class="play-demo" aria-controls="showroom-film" hidden>
-      <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1 15 8 3 15Z"/></svg>
-      Play demo <span>Carmine · 24 s</span>
-    </button>
-  </div>
-      <label class="turn" hidden>
-        <span>↔ &nbsp;Drag to turn</span>
-        <input aria-label="Turn the car" type="range" min="0" max="360" value="0" step="1">
-        <span class="angle">0°</span>
-      </label>
-    </div>
-  </div>
-  <div class="strip">
-    <span>Fjord blue still &nbsp; / &nbsp; Carmine 360° film</span>
-    <a href="automotive/frames/turntable.mp4" download>Download 1080p film ↓</a>
-  </div>
-  <nav class="studio-index" aria-label="More in the studio"><a href="#arc">Arc &amp; Pace</a><a href="#experiments">Research projects</a><a href="#more">More work</a></nav>
-  <nav class="study-strip" aria-label="Four Unreal Engine studies">
-      <a href="#wheel">
-        <span class="work-media"><img loading="lazy" src="automotive/frames/brake.jpg" width="1920" height="1080" alt=""></span>
-        Wheel &amp; rotor <span aria-hidden="true">↗</span>
-      </a>
-      <a href="#lighting">
-        <span class="work-media"><img loading="lazy" src="automotive/frames/evening-sm.jpg" width="384" height="216" alt=""></span>
-        Wheel lighting <span aria-hidden="true">↗</span>
-      </a>
-      <a href="#tide">
-        <span class="work-media"><img loading="lazy" src="automotive/frames/tide-sm.jpg" width="384" height="216" alt=""></span>
-        Tide 02 watch <span aria-hidden="true">↗</span>
-      </a>
-      <a href="#sunroom">
-        <span class="work-media"><img loading="lazy" src="automotive/frames/angle-sm.jpg" width="384" height="216" alt=""></span>
-        Sunroom <span aria-hidden="true">↗</span>
-      </a>
-    </nav>
-  <div class="compare" id="finishes">
-    <div class="lead"><h2>Same light, different paint</h2>
-    <p class="caption">I put a layer of metallic flakes under a clear coat and made three paint finishes for Epic’s SportsCar model. Watch the strip of light just above the front wheel as you switch colors.</p></div>
-    <figure data-gallery aria-label="coupe finishes and camera angles">
-  <a class="expand" href="automotive/frames/fjord.jpg" aria-label="Enlarge coupe finishes and camera angles"><img class="still" loading="lazy" src="automotive/frames/fjord.jpg" width="1920" height="1080" alt="A strip of cool light follows the shoulder of the blue coupe from the front wheel to the rear intake."></a>
-  <div class="rail long" style="--count:5">
-    <a href="automotive/frames/fjord.jpg" aria-current="true" data-frame="A strip of cool light follows the shoulder of the blue coupe from the front wheel to the rear intake."><img loading="lazy" src="automotive/frames/fjord-sm.jpg" width="384" height="216" alt="">Fjord</a>
-    <a href="automotive/frames/front.jpg" aria-current="false" data-frame="Carmine paint under the same lights. The warm key catches the hood and the front splitter stays dark."><img loading="lazy" src="automotive/frames/front-sm.jpg" width="384" height="216" alt="">Carmine</a>
-    <a href="automotive/frames/pearl.jpg" aria-current="false" data-frame="The pearl finish picks up the blue fill along the door and the lower sill."><img loading="lazy" src="automotive/frames/pearl-sm.jpg" width="384" height="216" alt="">Pearl</a>
-    <a href="automotive/frames/side.jpg" aria-current="false" data-frame="A low side view shows the roofline, the rear wing and the curve above the rocker panel."><img loading="lazy" src="automotive/frames/side-sm.jpg" width="384" height="216" alt="">Profile</a>
-    <a href="automotive/frames/rear.jpg" aria-current="false" data-frame="A rear three-quarter view separates the wing from the reflections on the engine cover."><img loading="lazy" src="automotive/frames/rear-sm.jpg" width="384" height="216" alt="">Rear</a>
-  </div>
-  <figcaption aria-live="polite">A strip of cool light follows the shoulder of the blue coupe from the front wheel to the rear intake.</figcaption>
-</figure>
-  </div>
-</section>
-<section class="gallery" id="unreal">
-  <p class="kicker">Unreal Engine studies</p>
-  <p class="caption">I modeled the wheel, watch and room in Blender, then scripted eight levels and 21 camera sequences in Unreal.</p>
-  <div id="wheel" class="study">
-    <div class="row-title"><h2>The split-spoke wheel</h2><span class="credit">Modeling · Materials</span></div>
-    <div class="film-pair">
-  <figure class="short-film">
-    <video controls playsinline preload="none" width="1920" height="1080" poster="automotive/frames/dolly.jpg" aria-label="A slow push from the whole wheel to the hub, silent">
-      <source src="automotive/frames/dolly.mp4" type="video/mp4">
-    </video>
-    <figcaption>The camera moves from the full wheel toward the hub. &nbsp; · &nbsp; 12 s</figcaption>
-  </figure>
-  <figure data-gallery aria-label="brake detail">
-  <a class="expand" href="automotive/frames/brake.jpg" aria-label="Enlarge brake detail"><img class="still" loading="lazy" src="automotive/frames/brake.jpg" width="1920" height="1080" alt="A red caliper framed by the split spokes, with the drilled disc just behind it."></a>
-  <figcaption aria-live="polite">A red caliper framed by the split spokes, with the drilled disc just behind it.</figcaption>
-</figure>
-</div>
-    <div class="story compare" id="cad">
-      <div><h3>Inside the assembly</h3>
-        <p class="caption">I spaced the spokes to keep the brake visible. For a lighter version of the wheel, I simplified bevels and removed hidden inserts. The two meshes share the same outer dimensions.</p>
-        <p class="credit">329,524 → 97,652 triangles</p>
-        <p class="caption">I modeled a separate two-piece rotor in STEP. Assemble the rotor to see where the mounting holes meet, then separate the carrier and ring.</p>
-        <p class="credit">CAD viewer &nbsp; / &nbsp; 19,324 triangles</p>
+<main id="main"><div class="wrap project-index">
+  <h1 class="proj-title">Projects</h1>
+  <section id="experiments" aria-label="Selected projects">
+    <article class="showcase">
+      <a class="plate split-museum" href="npr.html"><img fetchpriority="high" src="assets/video/npr-compare-poster.jpg" alt="A view across the museum, with the left half in color and the right half rendered as a sketch"><img src="assets/video/npr-compare-poster.jpg" alt=""></a>
+      <div>
+        <p class="field">VR locomotion · IEEE TVCG</p>
+        <h2><a href="npr.html">Walking through a sketch</a></h2>
+        <p>How much detail do you need to keep your bearings as you move? I built a shader that turns a museum into a line drawing during travel. We compared it with teleportation and full-color travel in a study with 36 participants.</p>
+        <a class="read" href="npr.html#findings">Compare pointing error and sickness →</a>
       </div>
-      <div class="viewer" id="rotor" data-rotor-view><img src="automotive/exploded.svg" width="1320" height="720" alt="Exploded drawing of the rotor carrier and perforated friction ring."></div>
+    </article>
+    <div class="shelf">
+      <article id="humans">
+        <a class="plate portraits" href="avatars.html"><img src="assets/img/realism-captured.jpg" alt="Gaussian avatar of Maryam"><img src="assets/img/realism-crafted.jpg" alt="MetaHuman"><img src="assets/img/realism-stylized.jpg" alt="Stylized avatar"></a>
+        <p class="field">Digital humans · Hype-XR</p>
+        <h2><a href="avatars.html">One face, three avatars</a></h2>
+        <p>I built three versions of myself for a proposed social presence study. Cropping the input around my face shifted the principal point, which left me with a blank first render.</p>
+        <a class="read" href="avatars.html#rig">How I fixed the projection →</a>
+      </article>
+      <article>
+        <a class="plate layout-plate" href="capture.html#geometry" aria-label="Compare the five reconstructions"><svg style="display:block;width:100%;height:100%" xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 840 550" aria-label="Diagram of a camera array, showing a pair of nearby views."><rect width="840" height="550" fill="#f3f6fa"/><g fill="none" stroke="#cfdae6" stroke-width="1"><polyline points="52.0,576.4 212.7,622.9"/><polyline points="-115.6,277.8 -30.2,190.3"/><polyline points="-84.1,485.9 426.4,633.8"/><polyline points="-135.6,394.2 135.9,116.2"/><polyline points="-126.4,422.7 546.4,617.5"/><polyline points="-105.7,459.6 252.1,93.1"/><polyline points="-139.1,367.9 636.8,592.6"/><polyline points="-60.0,508.8 352.5,86.2"/><polyline points="-133.2,318.6 708.7,562.4"/><polyline points="-4.5,547.9 443.1,89.4"/><polyline points="-113.0,273.4 766.1,528.0"/><polyline points="58.6,579.2 526.1,100.4"/><polyline points="-80.2,231.9 811.0,490.0"/><polyline points="128.5,603.6 602.3,118.3"/><polyline points="-35.3,193.9 843.8,448.4"/><polyline points="204.7,621.5 672.2,142.7"/><polyline points="22.1,159.5 864.0,403.3"/><polyline points="287.7,632.5 735.3,174.0"/><polyline points="93.9,129.2 869.9,353.9"/><polyline points="378.2,635.7 790.8,213.1"/><polyline points="184.3,104.4 857.2,299.2"/><polyline points="478.7,628.8 836.5,262.3"/><polyline points="304.3,88.1 814.8,235.9"/><polyline points="594.9,605.7 866.3,327.7"/><polyline points="518.1,99.0 678.8,145.5"/><polyline points="760.9,531.6 846.4,444.1"/></g><polyline fill="none" points="98.8,186.8 450.1,283.4" stroke="#3a526b" stroke-width="1.35" opacity="0.29" stroke-dasharray="5 5"/><polyline fill="none" points="95.4,159.9 485.5,211.3" stroke="#3a526b" stroke-width="1.35" opacity="0.29" stroke-dasharray="5 5"/><polyline fill="none" points="95.4,97.5 467.9,210.1" stroke="#3a526b" stroke-width="1.35" opacity="0.29" stroke-dasharray="5 5"/><polyline fill="none" points="94.9,128.4 461.9,236.1" stroke="#3a526b" stroke-width="1.35" opacity="0.29" stroke-dasharray="5 5"/><polyline fill="none" points="702.3,99.7 370.0,315.1" stroke="#3a526b" stroke-width="1.35" opacity="0.29" stroke-dasharray="5 5"/><polyline fill="none" points="94.5,117.6 459.5,200.4" stroke="#3a526b" stroke-width="1.35" opacity="0.29" stroke-dasharray="5 5"/><polyline fill="none" points="768.0,111.8 347.7,280.5" stroke="#3a526b" stroke-width="1.35" opacity="0.29" stroke-dasharray="5 5"/><polyline fill="none" points="770.5,138.0 318.1,209.2" stroke="#3a526b" stroke-width="1.35" opacity="0.29" stroke-dasharray="5 5"/><polyline fill="none" points="90.8,260.6 394.3,252.4" stroke="#3a526b" stroke-width="1.35" opacity="0.29" stroke-dasharray="5 5"/><polyline fill="none" points="745.8,261.5 343.5,270.3" stroke="#3a526b" stroke-width="1.35" opacity="0.29" stroke-dasharray="5 5"/><polyline fill="none" points="753.6,191.1 345.8,229.0" stroke="#3a526b" stroke-width="1.35" opacity="0.29" stroke-dasharray="5 5"/><polyline fill="none" points="749.4,344.2 390.8,208.7" stroke="#3a526b" stroke-width="1.35" opacity="0.29" stroke-dasharray="5 5"/><polyline fill="none" points="69.5,258.4 362.5,269.2" stroke="#3a526b" stroke-width="1.35" opacity="0.29" stroke-dasharray="5 5"/><polyline fill="none" points="736.4,379.4 428.0,197.6" stroke="#3a526b" stroke-width="1.35" opacity="0.29" stroke-dasharray="5 5"/><polyline fill="none" points="73.6,331.0 363.2,323.5" stroke="#3a526b" stroke-width="1.35" opacity="0.29" stroke-dasharray="5 5"/><polyline fill="none" points="79.5,425.8 377.8,298.4" stroke="#3a526b" stroke-width="1.35" opacity="0.29" stroke-dasharray="5 5"/><polyline fill="none" points="119.0,452.5 388.6,293.7" stroke="#3a526b" stroke-width="1.35" opacity="0.29" stroke-dasharray="5 5"/><polyline fill="none" points="656.7,367.2 458.7,265.5" stroke="#3a526b" stroke-width="1.35" opacity="0.29" stroke-dasharray="5 5"/><polyline fill="none" points="145.2,382.4 383.7,274.8" stroke="#3a526b" stroke-width="1.35" opacity="0.29" stroke-dasharray="5 5"/><polyline fill="none" points="385.6,385.7 431.1,291.7" stroke="#3a526b" stroke-width="1.35" opacity="0.29" stroke-dasharray="5 5"/><polyline fill="none" points="485.4,389.0 467.3,248.2" stroke="#1459c2" stroke-width="2" opacity="0.84" /><polyline fill="none" points="259.1,420.9 387.8,284.4" stroke="#3a526b" stroke-width="1.35" opacity="0.29" stroke-dasharray="5 5"/><polyline fill="none" points="244.5,395.8 401.1,282.9" stroke="#3a526b" stroke-width="1.35" opacity="0.29" stroke-dasharray="5 5"/><polyline fill="none" points="288.4,408.5 419.9,285.5" stroke="#3a526b" stroke-width="1.35" opacity="0.29" stroke-dasharray="5 5"/><polyline fill="none" points="543.8,399.0 461.4,228.4" stroke="#ac4114" stroke-width="2" opacity="0.84" /><g stroke="#3a526b" stroke-width="1.7" stroke-linejoin="round"><polygon points="125.6,191.7 146.7,175.5 145.8,202.2 124.7,218.4" fill="#d1dfed" fill-opacity="0.84"/><path fill="none" d="M125.6,191.7L98.8,186.8M146.7,175.5L98.8,186.8M145.8,202.2L98.8,186.8M124.7,218.4L98.8,186.8"/><circle cx="98.8" cy="186.8" r="3.8" fill="#3a526b"/></g><g stroke="#3a526b" stroke-width="1.7" stroke-linejoin="round"><polygon points="128.7,164.3 141.2,141.3 142.7,166.1 130.1,189.2" fill="#d1dfed" fill-opacity="0.84"/><path fill="none" d="M128.7,164.3L95.4,159.9M141.2,141.3L95.4,159.9M142.7,166.1L95.4,159.9M130.1,189.2L95.4,159.9"/><circle cx="95.4" cy="159.9" r="3.8" fill="#3a526b"/></g><g stroke="#3a526b" stroke-width="1.7" stroke-linejoin="round"><polygon points="126.9,107.2 143.7,86.3 141.2,111.1 124.4,132.0" fill="#d1dfed" fill-opacity="0.84"/><path fill="none" d="M126.9,107.2L95.4,97.5M143.7,86.3L95.4,97.5M141.2,111.1L95.4,97.5M124.4,132.0L95.4,97.5"/><circle cx="95.4" cy="97.5" r="3.8" fill="#3a526b"/></g><g stroke="#3a526b" stroke-width="1.7" stroke-linejoin="round"><polygon points="128.5,138.1 143.5,117.3 140.3,141.8 125.3,162.6" fill="#d1dfed" fill-opacity="0.84"/><path fill="none" d="M128.5,138.1L94.9,128.4M143.5,117.3L94.9,128.4M140.3,141.8L94.9,128.4M125.3,162.6L94.9,128.4"/><circle cx="94.9" cy="128.4" r="3.8" fill="#3a526b"/></g><g stroke="#3a526b" stroke-width="1.7" stroke-linejoin="round"><polygon points="655.2,99.6 683.8,116.8 687.2,140.1 658.6,122.9" fill="#d1dfed" fill-opacity="0.84"/><path fill="none" d="M655.2,99.6L702.3,99.7M683.8,116.8L702.3,99.7M687.2,140.1L702.3,99.7M658.6,122.9L702.3,99.7"/><circle cx="702.3" cy="99.7" r="3.8" fill="#3a526b"/></g><g stroke="#3a526b" stroke-width="1.7" stroke-linejoin="round"><polygon points="130.7,125.8 141.9,103.3 139.3,127.9 128.0,150.3" fill="#d1dfed" fill-opacity="0.84"/><path fill="none" d="M130.7,125.8L94.5,117.6M141.9,103.3L94.5,117.6M139.3,127.9L94.5,117.6M128.0,150.3L94.5,117.6"/><circle cx="94.5" cy="117.6" r="3.8" fill="#3a526b"/></g><g stroke="#3a526b" stroke-width="1.7" stroke-linejoin="round"><polygon points="719.7,104.1 740.7,125.6 742.8,149.1 721.8,127.6" fill="#d1dfed" fill-opacity="0.84"/><path fill="none" d="M719.7,104.1L768.0,111.8M740.7,125.6L768.0,111.8M742.8,149.1L768.0,111.8M721.8,127.6L768.0,111.8"/><circle cx="768.0" cy="111.8" r="3.8" fill="#3a526b"/></g><g stroke="#3a526b" stroke-width="1.7" stroke-linejoin="round"><polygon points="724.6,120.7 730.8,143.4 733.5,168.4 727.2,145.7" fill="#d1dfed" fill-opacity="0.84"/><path fill="none" d="M724.6,120.7L770.5,138.0M730.8,143.4L770.5,138.0M733.5,168.4L770.5,138.0M727.2,145.7L770.5,138.0"/><circle cx="770.5" cy="138.0" r="3.8" fill="#3a526b"/></g><g stroke="#3a526b" stroke-width="1.7" stroke-linejoin="round"><polygon points="132.0,257.9 132.9,235.6 134.1,261.1 133.2,283.4" fill="#d1dfed" fill-opacity="0.84"/><path fill="none" d="M132.0,257.9L90.8,260.6M132.9,235.6L90.8,260.6M134.1,261.1L90.8,260.6M133.2,283.4L90.8,260.6"/><circle cx="90.8" cy="260.6" r="3.8" fill="#3a526b"/></g><g stroke="#3a526b" stroke-width="1.7" stroke-linejoin="round"><polygon points="702.4,238.4 704.8,261.2 704.5,286.5 702.1,263.7" fill="#d1dfed" fill-opacity="0.84"/><path fill="none" d="M702.4,238.4L745.8,261.5M704.8,261.2L745.8,261.5M704.5,286.5L745.8,261.5M702.1,263.7L745.8,261.5"/><circle cx="745.8" cy="261.5" r="3.8" fill="#3a526b"/></g><g stroke="#3a526b" stroke-width="1.7" stroke-linejoin="round"><polygon points="709.6,170.8 710.6,194.9 713.7,219.2 712.7,195.1" fill="#d1dfed" fill-opacity="0.84"/><path fill="none" d="M709.6,170.8L753.6,191.1M710.6,194.9L753.6,191.1M713.7,219.2L753.6,191.1M712.7,195.1L753.6,191.1"/><circle cx="753.6" cy="191.1" r="3.8" fill="#3a526b"/></g><g stroke="#3a526b" stroke-width="1.7" stroke-linejoin="round"><polygon points="720.4,306.4 705.7,329.8 700.6,352.6 715.3,329.2" fill="#d1dfed" fill-opacity="0.84"/><path fill="none" d="M720.4,306.4L749.4,344.2M705.7,329.8L749.4,344.2M700.6,352.6L749.4,344.2M715.3,329.2L749.4,344.2"/><circle cx="749.4" cy="344.2" r="3.8" fill="#3a526b"/></g><g stroke="#3a526b" stroke-width="1.7" stroke-linejoin="round"><polygon points="114.6,259.0 110.6,235.6 107.7,260.8 111.6,284.2" fill="#d1dfed" fill-opacity="0.84"/><path fill="none" d="M114.6,259.0L69.5,258.4M110.6,235.6L69.5,258.4M107.7,260.8L69.5,258.4M111.6,284.2L69.5,258.4"/><circle cx="69.5" cy="258.4" r="3.8" fill="#3a526b"/></g><g stroke="#3a526b" stroke-width="1.7" stroke-linejoin="round"><polygon points="716.9,337.5 690.8,361.5 689.1,382.0 715.2,358.0" fill="#d1dfed" fill-opacity="0.84"/><path fill="none" d="M716.9,337.5L736.4,379.4M690.8,361.5L736.4,379.4M689.1,382.0L736.4,379.4M715.2,358.0L736.4,379.4"/><circle cx="736.4" cy="379.4" r="3.8" fill="#3a526b"/></g><g stroke="#3a526b" stroke-width="1.7" stroke-linejoin="round"><polygon points="122.9,327.0 106.4,306.6 100.9,333.0 117.4,353.4" fill="#d1dfed" fill-opacity="0.84"/><path fill="none" d="M122.9,327.0L73.6,331.0M106.4,306.6L73.6,331.0M100.9,333.0L73.6,331.0M117.4,353.4L73.6,331.0"/><circle cx="73.6" cy="331.0" r="3.8" fill="#3a526b"/></g><g stroke="#3a526b" stroke-width="1.7" stroke-linejoin="round"><polygon points="124.7,407.5 103.7,388.5 107.4,412.9 128.4,431.8" fill="#d1dfed" fill-opacity="0.84"/><path fill="none" d="M124.7,407.5L79.5,425.8M103.7,388.5L79.5,425.8M107.4,412.9L79.5,425.8M128.4,431.8L79.5,425.8"/><circle cx="79.5" cy="425.8" r="3.8" fill="#3a526b"/></g><g stroke="#3a526b" stroke-width="1.7" stroke-linejoin="round"><polygon points="163.6,431.4 137.3,411.9 140.6,434.6 166.8,454.2" fill="#d1dfed" fill-opacity="0.84"/><path fill="none" d="M163.6,431.4L119.0,452.5M137.3,411.9L119.0,452.5M140.6,434.6L119.0,452.5M166.8,454.2L119.0,452.5"/><circle cx="119.0" cy="452.5" r="3.8" fill="#3a526b"/></g><g stroke="#3a526b" stroke-width="1.7" stroke-linejoin="round"><polygon points="649.2,335.1 613.8,347.7 616.3,374.8 651.8,362.1" fill="#d1dfed" fill-opacity="0.84"/><path fill="none" d="M649.2,335.1L656.7,367.2M613.8,347.7L656.7,367.2M616.3,374.8L656.7,367.2M651.8,362.1L656.7,367.2"/><circle cx="656.7" cy="367.2" r="3.8" fill="#3a526b"/></g><g stroke="#3a526b" stroke-width="1.7" stroke-linejoin="round"><polygon points="191.4,363.8 163.5,346.6 163.5,371.9 191.3,389.1" fill="#d1dfed" fill-opacity="0.84"/><path fill="none" d="M191.4,363.8L145.2,382.4M163.5,346.6L145.2,382.4M163.5,371.9L145.2,382.4M191.3,389.1L145.2,382.4"/><circle cx="145.2" cy="382.4" r="3.8" fill="#3a526b"/></g><g stroke="#3a526b" stroke-width="1.7" stroke-linejoin="round"><polygon points="415.3,356.7 373.0,352.9 372.7,379.9 415.1,383.8" fill="#d1dfed" fill-opacity="0.84"/><path fill="none" d="M415.3,356.7L385.6,385.7M373.0,352.9L385.6,385.7M372.7,379.9L385.6,385.7M415.1,383.8L385.6,385.7"/><circle cx="385.6" cy="385.7" r="3.8" fill="#3a526b"/></g><g stroke="#3a526b" stroke-width="1.7" stroke-linejoin="round"><polygon points="296.9,391.5 258.9,383.0 261.0,408.2 299.0,416.7" fill="#d1dfed" fill-opacity="0.84"/><path fill="none" d="M296.9,391.5L259.1,420.9M258.9,383.0L259.1,420.9M261.0,408.2L259.1,420.9M299.0,416.7L259.1,420.9"/><circle cx="259.1" cy="420.9" r="3.8" fill="#3a526b"/></g><g stroke="#3a526b" stroke-width="1.7" stroke-linejoin="round"><polygon points="286.7,372.6 251.6,358.9 250.5,384.3 285.7,398.0" fill="#d1dfed" fill-opacity="0.84"/><path fill="none" d="M286.7,372.6L244.5,395.8M251.6,358.9L244.5,395.8M250.5,384.3L244.5,395.8M285.7,398.0L244.5,395.8"/><circle cx="244.5" cy="395.8" r="3.8" fill="#3a526b"/></g><g stroke="#3a526b" stroke-width="1.7" stroke-linejoin="round"><polygon points="327.0,381.8 289.0,372.2 289.3,398.2 327.3,407.8" fill="#d1dfed" fill-opacity="0.84"/><path fill="none" d="M327.0,381.8L288.4,408.5M289.0,372.2L288.4,408.5M289.3,398.2L288.4,408.5M327.3,407.8L288.4,408.5"/><circle cx="288.4" cy="408.5" r="3.8" fill="#3a526b"/></g><g stroke="#1459c2" stroke-width="2.5" stroke-linejoin="round"><polygon points="503.9,353.1 460.9,354.7 461.1,379.8 504.1,378.1" fill="#1459c2" fill-opacity="0.38"/><path fill="none" d="M503.9,353.1L485.4,389.0M460.9,354.7L485.4,389.0M461.1,379.8L485.4,389.0M504.1,378.1L485.4,389.0"/><circle cx="485.4" cy="389.0" r="6.3" fill="#1459c2"/><circle cx="485.4" cy="389.0" r="11" stroke-width="2" fill="none"/></g><g stroke="#ac4114" stroke-width="2.5" stroke-linejoin="round"><polygon points="554.0,361.4 512.5,366.8 512.0,391.6 553.4,386.3" fill="#ac4114" fill-opacity="0.38"/><path fill="none" d="M554.0,361.4L543.8,399.0M512.5,366.8L543.8,399.0M512.0,391.6L543.8,399.0M553.4,386.3L543.8,399.0"/><circle cx="543.8" cy="399.0" r="6.3" fill="#ac4114"/><circle cx="543.8" cy="399.0" r="11" stroke-width="2" fill="none"/></g></svg></a>
+        <p class="field">Multi-view geometry · Retrieval</p>
+        <h2><a href="capture.html">A room seen from 25 cameras</a></h2>
+        <p>CLIP confused three pairs of views. I reconstructed the camera positions from five sets of photographs to find out how close those pairs were in the room.</p>
+        <a class="read" href="capture.html#rig">Inspect the rig →</a>
+      </article>
+      <article id="rendering">
+        <a class="plate" href="demos/raytracer/"><img loading="lazy" src="assets/projects/gpu-raytracer.jpg" alt="A scene rendered in the browser with ray tracing"></a>
+        <p class="field">Rendering · WebGL</p>
+        <h2><a href="demos/raytracer/">Interactive ray tracer</a></h2>
+        <p>Click to focus on an object, then toggle depth of field and soft shadows. The image refines as long as you keep the camera still.</p>
+        <a class="read" href="demos/raytracer/">Open the renderer →</a>
+      </article>
+      <article>
+        <a class="plate" href="studies.html#reconstruction"><img loading="lazy" src="assets/studies/sunroom.jpg" alt="Sunlight on the sofa in a rendered living room"></a>
+        <p class="field">3D vision · Unreal Engine</p>
+        <h2><a href="studies.html#reconstruction">Reconstructing the sunroom</a></h2>
+        <p>I tracked points through a camera move and used the two end views to estimate their depth. The middle view gave me a way to check where the points landed.</p>
+        <a class="read" href="studies.html#reconstruction">Inspect the projection errors →</a>
+      </article>
     </div>
-  </div>
-</section>
-<section class="gallery" id="lighting">
-  <p class="kicker">Lighting study</p>
-  <div class="lead"><h2>One wheel, six lights</h2><p class="caption">I kept the 85 mm camera fixed. Switch lights to follow the reflection across a spoke and the shadow beneath the tire.</p></div>
-  <figure data-gallery aria-label="wheel lighting">
-  <a class="expand" href="automotive/frames/evening.jpg" aria-label="Enlarge wheel lighting"><img class="still" loading="lazy" src="automotive/frames/evening.jpg" width="1920" height="1080" alt="A thin amber edge outlines the tire. Blue fill separates the spokes from the brake disc."></a>
-  <div class="rail long" style="--count:6">
-    <a href="automotive/frames/evening.jpg" aria-current="true" data-frame="A thin amber edge outlines the tire. Blue fill separates the spokes from the brake disc."><img loading="lazy" src="automotive/frames/evening-sm.jpg" width="384" height="216" alt="">Evening</a>
-    <a href="automotive/frames/original.jpg" aria-current="false" data-frame="The broad studio key brings out the brushed edges and the tread on the upper right."><img loading="lazy" src="automotive/frames/original-sm.jpg" width="384" height="216" alt="">Studio</a>
-    <a href="automotive/frames/overcast.jpg" aria-current="false" data-frame="Diffuse light softens the contact shadow and reveals the shape of the sidewall."><img loading="lazy" src="automotive/frames/overcast-sm.jpg" width="384" height="216" alt="">Overcast</a>
-    <a href="automotive/frames/dusk.jpg" aria-current="false" data-frame="Warm light grazes the tread and leaves the hub in shadow."><img loading="lazy" src="automotive/frames/dusk-sm.jpg" width="384" height="216" alt="">Dusk</a>
-    <a href="automotive/frames/caliper.jpg" aria-current="false" data-frame="A narrow light through the spokes draws attention to the red caliper."><img loading="lazy" src="automotive/frames/caliper-sm.jpg" width="384" height="216" alt="">Brake fill</a>
-    <a href="automotive/frames/daylight.jpg" aria-current="false" data-frame="Thin highlights trace the spoke edges while the tread and sidewall fall into shadow."><img loading="lazy" src="automotive/frames/daylight-sm.jpg" width="384" height="216" alt="">Low key</a>
-  </div>
-  <figcaption aria-live="polite">A thin amber edge outlines the tire. Blue fill separates the spokes from the brake disc.</figcaption>
-</figure>
-</section>
-<div id="viz">
-<section class="gallery" id="tide">
-  <p class="kicker">Product visualization</p>
-  <div class="lead"><h2>Tide 02</h2><p class="caption">I paired a brushed 40 mm case with a polished bezel. The narrow band of reflected light around the crystal keeps the hands legible against the dark dial.</p></div>
-  <div class="film-pair">
-  <figure data-gallery aria-label="Tide 02 wristwatch">
-  <a class="expand" href="automotive/frames/tide.jpg" aria-label="Enlarge Tide 02 wristwatch"><img class="still" loading="lazy" src="automotive/frames/tide.jpg" width="1920" height="1080" alt="Alternating cool and warm reflections separate the links of the steel bracelet."></a>
-  <div class="rail two" style="--count:2">
-    <a href="automotive/frames/tide.jpg" aria-current="true" data-frame="Alternating cool and warm reflections separate the links of the steel bracelet."><img loading="lazy" src="automotive/frames/tide-sm.jpg" width="384" height="216" alt="">Case &amp; bracelet</a>
-    <a href="automotive/frames/dial.jpg" aria-current="false" data-frame="A top view of the teal dial shows the red seconds hand and the raised hour markers."><img loading="lazy" src="automotive/frames/dial-sm.jpg" width="384" height="216" alt="">Dial detail</a>
-  </div>
-  <figcaption aria-live="polite">Alternating cool and warm reflections separate the links of the steel bracelet.</figcaption>
-</figure>
-  <figure class="short-film">
-    <video controls playsinline preload="none" width="1920" height="1080" poster="automotive/frames/orbit.jpg" aria-label="An arc around the watch follows reflections across the crystal, silent">
-      <source src="automotive/frames/orbit.mp4" type="video/mp4">
-    </video>
-    <figcaption>The camera follows a reflection across the crystal. &nbsp; · &nbsp; 8 s</figcaption>
-  </figure>
-</div>
-</section>
-<section class="gallery" id="sunroom">
-  <p class="kicker">Architectural visualization</p>
-  <div class="lead"><h2>Sunroom</h2><p class="caption">I arranged this 42 m² lounge around a west-facing window. The circle in the print repeats in the pendants, table and reading lamp.</p></div>
-  <div class="film-pair">
-  <figure data-gallery aria-label="Sunroom interior">
-  <a class="expand" href="automotive/frames/angle.jpg" aria-label="Enlarge Sunroom interior"><img class="still" loading="lazy" src="automotive/frames/angle.jpg" width="1920" height="1080" alt="Light from the west picks out the linen cushions, green sofa and round coffee table."></a>
-  <div class="rail room" style="--count:4">
-    <a href="automotive/frames/angle.jpg" aria-current="true" data-frame="Light from the west picks out the linen cushions, green sofa and round coffee table."><img loading="lazy" src="automotive/frames/angle-sm.jpg" width="384" height="216" alt="">Seating area</a>
-    <a href="automotive/frames/west.jpg" aria-current="false" data-frame="A diffusing screen softens the west window while sunlight reaches across the coffee table."><img loading="lazy" src="automotive/frames/west-sm.jpg" width="384" height="216" alt="">Window</a>
-    <a href="automotive/frames/detail.jpg" aria-current="false" data-frame="A spherical lamp casts a narrow shadow across the timber slats."><img loading="lazy" src="automotive/frames/detail-sm.jpg" width="384" height="216" alt="">Lamp detail</a>
-    <a href="automotive/frames/sunroom-plan.svg" aria-current="false" data-frame="The 6 × 7 m room has a 4.6 m opening on the west wall and an entrance to the south."><img loading="lazy" src="automotive/frames/sunroom-plan.svg" width="384" height="216" alt="">Floor plan</a>
-  </div>
-  <figcaption aria-live="polite">Light from the west picks out the linen cushions, green sofa and round coffee table.</figcaption>
-</figure>
-  <figure class="short-film">
-    <video controls playsinline preload="none" width="1920" height="1080" poster="automotive/frames/walkthrough.jpg" aria-label="A walk from the entrance toward the seating area, silent">
-      <source src="automotive/frames/walkthrough.mp4" type="video/mp4">
-    </video>
-    <figcaption>The camera moves from the entrance toward the seating area. &nbsp; · &nbsp; 20 s</figcaption>
-  </figure>
-</div>
-</section>
-</div>
-<section class="gallery" id="arc">
-  <p class="kicker">C++17 &nbsp; / &nbsp; WebGL 2</p>
-  <div class="lead"><h2>Arc &amp; Pace</h2><p class="caption">I built a wheel and pocket timer from parametric profiles in Python and wrote a multithreaded software rasterizer to render this film. Each interactive model uses nine draw calls.</p></div>
-  <video controls playsinline preload="none" width="1920" height="1080" poster="arc-pace/bronze-detail-web.jpg" aria-label="Silent reel of a silver and bronze wheel followed by a pocket timer"><source src="arc-pace/reel.mp4" type="video/mp4"></video>
-  <div class="strip"><span>C++ rasterizer &nbsp; · &nbsp; 24 seconds</span><div class="actions"><a href="arc-pace/index.html#wheel">Rotate the wheel</a><a href="arc-pace/index.html#timer">Inspect the timer</a></div></div>
-</section>
-<section id="experiments" class="gallery" aria-labelledby="exp-title">
-  <div class="row-title"><h2 id="exp-title">Research projects</h2><a href="./#research">All research</a></div>
-  <div class="project-strip">
-    <a href="avatars.html#rig"><div class="preview"><svg viewBox="429 0 265 262" aria-hidden="true" focusable="false" style="aspect-ratio:265/262"><image href="assets/img/avatar-heldout.jpg" width="2000" height="603"/></svg><svg viewBox="429 270 265 262" aria-hidden="true" focusable="false" style="aspect-ratio:265/262"><image href="assets/img/avatar-heldout.jpg" width="2000" height="603"/></svg></div><b>My 25-camera avatar</b><span>Rotate the capture rig and inspect seven held-out views.</span></a>
-    <a href="npr.html#findings"><div class="preview walk-print"><img loading="lazy" src="assets/video/npr-poster.jpg" alt="A line drawing of the museum during travel"></div><b>Walking through a sketch</b><span>Explore 8,905 pointing judgments across three ways of moving.</span></a>
-    <a href="vision.html"><div class="preview"><img src="vision/three.svg" loading="lazy" alt="The same three, with a different prediction after shifting the ink" style="object-fit:contain;background:#101e31;width:100%;height:100%"></div><b>Computer vision experiments</b><span>Move the ink, compare camera views and measure parallax.</span></a>
-    <a href="eeg.html"><div class="preview"><img loading="lazy" src="lab/chb01-preictal.svg" alt="Six EEG channels from CHB01"></div><b>EEG before a seizure</b><span>Compare shuffled clips with each child’s last event.</span></a>
-  </div>
-</section>
-
-<p class="more-tests"><a href="studies.html">Seven smaller studies in rendering, motion and robotics →</a></p>
-<section class="gallery" id="more">
-  <div class="row-title"><h2>More work</h2><a href="automotive/files.html">Technical notes &amp; source files</a></div>
-  <div class="list">
-    <a id="humans" href="avatars.html">Digital humans</a><a id="rendering" href="demos/raytracer/index.html">Interactive ray tracer</a>
-    <a id="realtime" href="assets/video/maze-full.mp4">OpenGL maze film</a><a href="index.html#quest-room">Quest Pro environment</a>
-    <a id="coursework" href="graphics-archive.html">Graphics archive</a><a href="index.html#reasoning">Math reasoning with RL</a>
-  </div>
-</section>
+  </section>
+  <section id="more" class="further">
+    <h2>More experiments</h2>
+    <p><a href="studies.html#motion">Motion prediction</a> · <a href="studies.html#fovea">Peripheral vision</a> · <a href="vision.html">Image recognition</a> · <a href="eeg.html">EEG forecasting</a> · <a href="./#reasoning">Math reasoning</a></p>
+    <p><a id="realtime" href="assets/video/maze-full.mp4">OpenGL maze</a> · <a href="./#quest-room">Quest Pro environment</a> · <a href="studies.html#drive">Robot teleoperation</a> · <a id="coursework" href="graphics-archive.html">Graphics archive</a></p>
+  </section>
 </div></main>
-<dialog id="enlarge" aria-label="Expanded image"><img alt=""><div><p aria-live="polite"></p><button type="button" data-step="-1" aria-label="Previous view">←</button><button type="button" data-step="1" aria-label="Next view">→</button><button type="button" data-close>Close</button></div></dialog>
 <footer class="footer">
   <div class="wrap footer-inner">
-    <p><a href="#reel">Back to the film ↑</a> &nbsp; &nbsp; <a href="mailto:kamel026@umn.edu">kamel026@umn.edu</a></p>
+    <p><a href="#main">Back to the top ↑</a> &nbsp; &nbsp; <a href="mailto:kamel026@umn.edu">kamel026@umn.edu</a></p>
     <p class="footer-links">
       <a href="./">Home</a>
       <a href="https://scholar.google.com/citations?user=oxiSefEAAAAJ">Scholar</a>

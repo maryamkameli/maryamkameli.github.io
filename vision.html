@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="preload" href="assets/fonts/plex-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Computer vision experiments &middot; Maryam Kameli</title>
@@ -29,10 +30,6 @@
 <link rel="canonical" href="https://maryamkameli.github.io/vision.html">
 <link rel="icon" type="image/svg+xml" href="assets/mk-icon.svg">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..650;1,6..72,400..650&amp;family=Source+Sans+3:wght@400..700&amp;display=swap" rel="stylesheet">
-
 <!-- EDIT: bump the ?v= number whenever you change style.css or main.js, so browsers load the new file -->
 <link rel="stylesheet" href="style.css?v=20261217blue">
 <link rel="stylesheet" href="maryam.css?v=20261217type">
@@ -44,6 +41,7 @@
 <link rel="stylesheet" href="vision/vision.css?v=3">
 <script defer src="vision/digit-model.js?v=1"></script>
 <script defer src="vision/experience.js?v=3"></script>
+<link rel="stylesheet" href="assets/type.css?v=1">
 </head>
 
 <body class="paper">
@@ -56,7 +54,7 @@
     <nav class="nav-links" id="navLinks" aria-label="Site">
       <a href="./#research">Work</a>
       <a href="./#publications">Publications</a>
-      <a href="projects.html">Studio</a>
+      <a href="projects.html">Projects</a>
       <a href="studies.html">Studies</a>
       <a href="./#news">News</a>
       <a href="assets/cv.pdf?v=20261217academic">CV</a>
@@ -76,9 +74,9 @@
 
 <main id="main"><div class="wrap vision">
 <header class="vintro">
-<a class="back" href="./#confidence">← Selected work</a>
+<a class="back" href="./#research">← Selected work</a>
 <h1 class="proj-title">Computer vision experiments</h1>
-<nav aria-label="Experiments"><a href="#position">Digit recognition</a><a href="#draw">Draw a digit</a><a href="#ink">Moving the ink</a><a href="#retrieval">Image search</a><a href="#parallax">Parallax</a></nav>
+<nav aria-label="Experiments"><a href="#position">Digit recognition</a><a href="#draw">Draw a digit</a><a href="#ink">Moving the ink</a><a href="#retrieval">Image search</a><a href="#parallax">Parallax</a><a href="capture.html">25-camera capture ↗</a></nav>
 </header>
 <section id="position" class="vrow">
 <div>
@@ -163,7 +161,7 @@
 <p>For the third comparison I used <a href="https://huggingface.co/openai/clip-vit-base-patch32">CLIP ViT-B/32</a> with its pretrained weights. I resized the long side to 1,280 pixels before the model’s standard preprocessing and ranked images by cosine similarity between normalized image embeddings. The same 20 stills and grouping rules apply throughout. The CLIP ranks are precomputed.</p>
 <table><thead><tr><th>Search rule</th><th>All other views</th><th>Other setups only</th></tr></thead><tbody><tr><th>Color</th><td>17 / 20</td><td>10 / 20</td></tr><tr><th>Edge directions</th><td>18 / 20</td><td>8 / 20</td></tr><tr><th>CLIP ViT-B/32</th><td>20 / 20</td><td>20 / 20</td></tr></tbody></table>
 <p>CLIP matched all 20 queries on these four subjects. The gallery is small and uneven, and the wheel has just one eligible brake close-up when the similar shots are removed. Removing similar setups changes both the number of candidates and the number of correct options left for each query.</p>
-<p class="links"><a href="vision/gallery.csv" download>Color and edge rankings</a><a href="vision/gallery.cjs" download>Color and edge code</a><a href="vision/clip-gallery.csv" download>CLIP rankings</a><a href="https://proceedings.mlr.press/v139/radford21a.html">CLIP paper</a><a href="projects.html">Unreal gallery</a></p>
+<p class="links"><a href="vision/gallery.csv" download>Color and edge rankings</a><a href="vision/gallery.cjs" download>Color and edge code</a><a href="vision/clip-gallery.csv" download>CLIP rankings</a><a href="https://proceedings.mlr.press/v139/radford21a.html">CLIP paper</a><a href="studio.html">Unreal gallery</a></p>
 </details>
 </section>
 

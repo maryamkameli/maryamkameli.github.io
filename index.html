@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="preload" href="assets/fonts/plex-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <!-- ============ EDIT: page title and description ============ -->
@@ -33,10 +34,6 @@
 
 <link rel="canonical" href="https://maryamkameli.github.io/">
 <link rel="icon" type="image/svg+xml" href="assets/mk-icon.svg">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..650;1,6..72,400..650&amp;family=Source+Sans+3:wght@400..700&amp;display=swap" rel="stylesheet">
 
 <!-- EDIT: bump the ?v= number whenever you change style.css or main.js, so browsers load the new file -->
 <link rel="stylesheet" href="style.css?v=20261217blue">
@@ -73,6 +70,7 @@
 <script defer src="research/graphs.js?v=27b"></script>
 <link rel="stylesheet" href="lab/print.css?v=27b">
 <link rel="stylesheet" href="lab/portfolio.css?v=1">
+<link rel="stylesheet" href="assets/type.css?v=1">
 </head>
 
 <body class="home">
@@ -86,7 +84,7 @@
     <nav class="nav-links" id="navLinks" aria-label="Site">
       <a href="#research">Work</a>
       <a href="#publications">Publications</a>
-      <a href="projects.html">Studio</a>
+      <a href="projects.html">Projects</a>
       <a href="studies.html">Studies</a>
       <a href="#news">News</a>
       <a href="assets/cv.pdf?v=20261217academic">CV</a>
@@ -144,7 +142,7 @@
 <section class="section" id="research" aria-labelledby="research-h">
   <div class="wrap">
     <div class="work-index"><h2 class="sec-title" id="research-h">Selected work</h2>
-    <nav aria-label="Jump to a project"><a href="#npr">VR locomotion</a><a href="#avatars">Avatars</a><a href="#confidence">Computer vision</a><a href="#eeg">EEG</a><a href="#reasoning">Reasoning</a></nav></div>
+    <nav aria-label="Jump to a project"><a href="#npr">VR locomotion</a><a href="#avatars">Avatars</a><a href="#capture">Multi-camera capture</a></nav></div>
     <article class="feature" id="npr">
       <figure class="wipe" data-wipe>
         <div class="wipe-stage" style="--pos:50%">
@@ -213,19 +211,26 @@
         <div class="reading"><a href="avatars.html#views">Inspect seven views</a><a href="avatars.html#rig">Camera geometry</a><a href="avatars.html#sequence">Study design</a><a href="assets/papers/kameli2026avatar-photorealism.pdf">PDF</a></div>
       </div>
     </article>
-    <article class="feature" id="confidence">
+    <article class="feature" id="capture">
       <figure>
-        <a href="vision.html#position"><img src="vision/three.svg" loading="lazy" width="870" height="426" style="display:block;width:100%;height:auto" alt="A handwritten three turns into a prediction of two when shifted right. Centering it restores the correct answer."></a>
-        <figcaption>One handwritten three, three predictions. <a href="vision.html#position">Try a different digit</a> or move the slider a pixel at a time.</figcaption>
+        <a href="capture.html"><img src="lab/capture.svg" width="840" height="550" loading="lazy" alt="The 25 reconstructed cameras around the capture space. The two highlighted views were confused by the image matcher."></a>
+        <figcaption>Each small pyramid shows where a camera was pointing. <a href="capture.html#rig">Rotate the rig</a> to see which views CLIP mixed up.</figcaption>
       </figure>
       <div class="feature-copy">
-        <p class="section-kicker">Computer vision · Complementary projects</p>
-        <h3><a href="vision.html">Can four pixels change the answer?</a></h3>
-        <p>A digit classifier read 984 of 1,000 handwritten numbers correctly. I moved each image four pixels to the right and it got 749 right. Centering the ink brought the count back to 985.</p>
-        <p>I also used my Unreal scenes to see how camera position affects image search and the geometry of a room.</p>
-        <div class="reading"><a href="vision.html">Try the experiments</a><a href="vision.html#retrieval">Image search</a><a href="confidence.html#result">Medical imaging</a></div>
+        <p class="section-kicker">Multi-view geometry · Image retrieval</p>
+        <h3><a href="capture.html">A room seen from 25 cameras</a></h3>
+        <p>Could I tell which camera took a photograph just from the edges of the image? I tried it with 100 frames from my capture session. Even a color histogram matched every one.</p>
+        <p>When I cropped to the center, CLIP made three mistakes. I reconstructed the rig to see where those cameras sat. Each time, it picked one of the two nearest cameras.</p>
+        <div class="reading"><a href="capture.html#rig">Explore the three errors</a><a href="capture.html#geometry">Check the geometry</a></div>
       </div>
     </article>
+    <section class="sampler"><h2 class="sec-title"><a href="studies.html">Small studies</a></h2>
+    <div class="cuttings"><a href="studies.html#fovea"><img src="assets/video/npr-poster.jpg" alt="Museum" loading="lazy">Rendering in peripheral vision</a>
+    <a href="studies.html#reconstruction"><img src="assets/studies/sunroom.jpg" alt="Sunroom" loading="lazy">Reconstructing a room</a>
+    <a href="studies.html#motion"><img src="assets/video/mocap-smoothing-poster.jpg" alt="Pose tracks" loading="lazy">Predicting a dancer’s pose</a></div>
+    <p><a href="studies.html">See all seven experiments →</a></p></section>
+    <nav class="reading related" aria-label="Other projects"><a href="#quest-room">Quest Pro experiment</a><a href="demos/raytracer/">Interactive ray tracer</a><a id="confidence" href="vision.html">Image recognition</a><a id="graphics" href="projects.html">All projects</a><a href="#engineering">Robotics &amp; engineering</a></nav>
+    <details class="archive"><summary>Machine learning and EEG</summary>
     <article class="feature" id="eeg">
       <figure class="signal">
         <a href="eeg.html"><img src="lab/chb01-preictal.svg" width="1450" height="645" loading="lazy" alt="Six EEG channels from the same five seconds, about 30 minutes before seizure onset"></a>
@@ -255,12 +260,7 @@
         <p>I set up multi-GPU training at the Minnesota Supercomputing Institute so an interrupted run can resume from its last checkpoint. I’m evaluating the models on five math benchmarks.</p>
       </div>
     </article>
-    <section class="sampler"><h2 class="sec-title"><a href="studies.html">Small studies</a></h2>
-    <div class="cuttings"><a href="studies.html#wheel"><img src="lab/wheel-128.jpg" alt="Wheel and caliper" loading="lazy">Path tracing a wheel</a>
-    <a href="studies.html#reconstruction"><img src="assets/studies/sunroom.jpg" alt="Sunroom" loading="lazy">Reconstructing a room</a>
-    <a href="studies.html#motion"><img src="assets/video/mocap-smoothing-poster.jpg" alt="Pose tracks" loading="lazy">Predicting a dancer’s pose</a></div>
-    <p><a href="studies.html">See all seven experiments →</a></p></section>
-    <nav class="reading related" aria-label="Other projects"><a href="#quest-room">Quest Pro experiment</a><a href="demos/raytracer/">Interactive ray tracer</a><a href="#graphics">Unreal Engine studio</a><a href="#engineering">Robotics &amp; engineering</a></nav>
+    </details>
     <details class="archive"><summary>Other work in progress</summary>
     <div class="rows">
 
@@ -270,7 +270,7 @@
           <p class="row-meta">2026 &ndash; present &middot; with Jean-Paul Noel's lab, University of Minnesota</p>
         </div>
         <div class="row-body">
-          <p>I built the VR environment for the lab's affordance study in Unreal Engine 5: a 20 by 50 ft room for Meta Quest Pro in three realism levels, from basic to photoreal, with PBR texture sets, area lights and Lumen global illumination. It was IRB approved in November 2026 and is ready for data collection.</p>
+          <p>I built the VR environment for the lab's affordance study in Unreal Engine 5: a 20 by 50 ft room for Meta Quest Pro in three realism levels, from basic to photoreal, with PBR texture sets, area lights and Lumen global illumination. </p>
           <p class="tags"><span>Unreal Engine 5</span><span>Lumen</span><span>PBR materials</span><span>Virtual reality</span><span>Neuroscience</span></p>
         </div>
       </article>
@@ -430,7 +430,7 @@
 
       <li class="news-item">
         <div class="news-date">Dec 2026</div>
-        <div class="news-body">My <a href="projects.html">visualization portfolio</a> now includes a 360° car turntable, a wheel lighting study and a two-part STEP brake rotor.</div>
+        <div class="news-body">I used 125 photographs from one recording session to <a href="capture.html">reconstruct the camera layout</a> at five points in time.</div>
       </li>
 
       <li class="news-item">
@@ -440,7 +440,7 @@
 
       <li class="news-item">
         <div class="news-date">Nov 2026</div>
-        <div class="news-body">The VR affordance study I built the environment for, led by <strong>Jean-Paul Noel's lab</strong>, is IRB approved and ready for data collection.</div>
+        <div class="news-body">I built a <a href="#quest-room">Quest Pro environment</a> for an affordance study with <strong>Jean-Paul Noel’s lab</strong>.</div>
       </li>
 
       <li class="news-item">
@@ -491,52 +491,7 @@
 
 <!-- ============================ TEACHING ============================ -->
 <!-- ============================ ENGINEERING ============================ -->
-<section id="graphics" aria-labelledby="graphics-h">
-  <div class="wrap">
-    <div class="studio-grid">
-      <div class="story-text">
-        <p class="meta">Unreal Engine 5</p>
-        <h2 id="graphics-h">In the studio</h2>
-        <p>Watch the reflection slide from the hood to the rear wing. I built the lights, paint and camera setup around Epic’s sports car.</p>
-        <div class="paint" role="group" aria-label="Preview a paint finish" hidden>
-          <button type="button" aria-pressed="false" data-src="front"><i></i>Carmine</button>
-          <button type="button" aria-pressed="true" data-src="fjord"><i></i>Fjord</button>
-          <button type="button" aria-pressed="false" data-src="pearl"><i></i>Pearl</button>
-        </div>
-        <a class="go" href="projects.html">Explore the portfolio <span>↗</span></a>
-      </div>
-  <div class="showroom-player">
-    <video id="showroom-film" controls loop playsinline preload="none" width="1920" height="1080" poster="automotive/frames/fjord.jpg" aria-label="Silent 24-second turntable of a car in carmine paint">
-      <source src="automotive/frames/turntable.mp4" type="video/mp4">
-    </video>
-    <img class="still-paint" hidden alt="" width="1920" height="1080">
-    <button type="button" class="play-demo" aria-controls="showroom-film" hidden>
-      <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1 15 8 3 15Z"/></svg>
-      Play demo <span>Carmine · 24 s</span>
-    </button>
-  </div>
 
-    </div>
-    <nav class="study-strip" aria-label="Four Unreal Engine studies">
-      <a href="projects.html#wheel">
-        <span class="work-media"><img loading="lazy" src="automotive/frames/brake.jpg" width="1920" height="1080" alt=""></span>
-        Wheel &amp; rotor <span aria-hidden="true">↗</span>
-      </a>
-      <a href="projects.html#lighting">
-        <span class="work-media"><img loading="lazy" src="automotive/frames/evening-sm.jpg" width="384" height="216" alt=""></span>
-        Wheel lighting <span aria-hidden="true">↗</span>
-      </a>
-      <a href="projects.html#tide">
-        <span class="work-media"><img loading="lazy" src="automotive/frames/tide-sm.jpg" width="384" height="216" alt=""></span>
-        Tide 02 watch <span aria-hidden="true">↗</span>
-      </a>
-      <a href="projects.html#sunroom">
-        <span class="work-media"><img loading="lazy" src="automotive/frames/angle-sm.jpg" width="384" height="216" alt=""></span>
-        Sunroom <span aria-hidden="true">↗</span>
-      </a>
-    </nav>
-  </div>
-</section>
 
 <section class="section alt" id="engineering" aria-labelledby="engineering-h">
   <div class="wrap">
@@ -650,7 +605,7 @@
             <img src="assets/projects/rt-implicit.jpg" width="800" height="450" loading="lazy" decoding="async" alt="A gold Mandelbulb fractal between a glass torus and a white blob on a reflective floor.">
             <img src="assets/projects/rt-ibl.jpg" width="800" height="450" loading="lazy" decoding="async" alt="A gold dragon beside mirror, glass and red spheres, lit only by an HDR sky.">
           </div>
-          <p class="row-links"><a href="projects.html#rendering">Studio</a><a href="demos/raytracer/index.html">Live GPU version</a><a href="https://github.com/maryamkameli/FullRayTracer">Code</a></p>
+          <p class="row-links"><a href="graphics-archive.html">Graphics archive</a><a href="demos/raytracer/index.html">Live GPU version</a><a href="https://github.com/maryamkameli/FullRayTracer">Code</a></p>
         </div>
       </article>
 
@@ -673,7 +628,7 @@
             </div>
             <figcaption>The game playing itself through two levels.</figcaption>
           </figure>
-          <p class="row-links"><a href="projects.html#realtime">Project</a><a href="https://github.com/maryamkameli/MazeGame">Code</a></p>
+          <p class="row-links"><a href="assets/video/maze-full.mp4">Project</a><a href="https://github.com/maryamkameli/MazeGame">Code</a></p>
         </div>
       </article>
 
@@ -869,7 +824,7 @@
 <section id="about" class="wrap about" aria-labelledby="about-h">
   <h2 id="about-h">About me</h2>
   <div>
-    <p>I’m in the Graphics and Visualization Lab at the <a href="https://cse.umn.edu/cs">University of Minnesota, Twin Cities</a>, where I work with <a href="https://www-users.cse.umn.edu/~interran/">Prof. Victoria Interrante</a>. Lately I’ve been building a <a href="#quest-room">room for the Quest Pro</a>. I also write <a href="projects.html#arc">rendering software in C++</a>.</p>
+    <p>I’m in the Graphics and Visualization Lab at the <a href="https://cse.umn.edu/cs">University of Minnesota, Twin Cities</a>, where I work with <a href="https://www-users.cse.umn.edu/~interran/">Prof. Victoria Interrante</a>. Lately I’ve been building a <a href="#quest-room">room for the Quest Pro</a>. I also write <a href="arc-pace/">rendering software in C++</a>.</p>
     <p>I graduate in December 2027 and I’m looking for internships, co-ops and student researcher roles for 2027.</p>
     <a class="go" href="mailto:kamel026@umn.edu">kamel026@umn.edu <span>↗</span></a>
   </div>

@@ -34,6 +34,64 @@ samples.forEach(({input,truth},i)=>{
 });
 $("dx").oninput=redraw;
 redraw();
+// Handwriting pad. All samples and strokes remain in this tab.
+function startPad(){
+  const canvas=$("pad"),g=canvas.getContext("2d"),prior=[];
+  let pixels=new Uint8Array(784), active=null, last=null,queued=false;
+  function display(){
+    queued=false;
+    const ink=$("auto").checked?recenter(pixels):pixels;
+    g.fillStyle="#0b1624";g.fillRect(0,0,280,280);
+    for(let i=0;i<784;i++)if(ink[i]){
+      g.globalAlpha=ink[i]/255;g.fillStyle="#fbf9f3";g.fillRect(i%28*10,Math.floor(i/28)*10,10,10);
+    }
+    g.globalAlpha=1;
+    g.setLineDash([3,5]);g.strokeStyle="#7894b4";g.lineWidth=1;
+    g.strokeRect(40.5,40.5,199,199);
+    const bars=$("bars");bars.replaceChildren();
+    if(!ink.some(x=>x>0)){
+      const hint=document.createElement("p");hint.textContent="Draw or choose a sample to see the top three predictions.";bars.append(hint);
+      return;
+    }
+    const pred=predict(ink);
+    const best=Array.from(pred.scores,(score,c)=>[score,c]).sort((a,b)=>b[0]-a[0]).slice(0,3);
+    for(const [score,c] of best){
+      const row=document.createElement("div"),num=document.createElement("b"),track=document.createElement("span"),bar=document.createElement("i"),out=document.createElement("span");
+      num.textContent=c;bar.style.width=(100*score)+"%";track.append(bar);
+      out.textContent=score>.999?">99.9%":score<.001?"<0.1%":(score*100).toFixed(1)+"%";
+      row.append(num,track,out);bars.append(row);
+    }
+  }
+  function remember(){prior.push(pixels.slice());if(prior.length>24)prior.shift()}
+  function stroke(e){
+    const box=canvas.getBoundingClientRect();
+    const x=28*(e.clientX-box.left)/box.width,y=28*(e.clientY-box.top)/box.height;
+    const [a,b]=last||[x,y],dx=x-a,dy=y-b,den=dx*dx+dy*dy;
+    for(let j=0;j<28;j++)for(let i=0;i<28;i++){
+      const u=i+.5-a,v=j+.5-b;
+      const t=den?Math.min(1,Math.max(0,(u*dx+v*dy)/den)):0;
+      const value=255*Math.min(1,Math.max(0,1.82-Math.hypot(u-t*dx,v-t*dy)));
+      pixels[j*28+i]=Math.max(pixels[j*28+i],Math.round(value));
+    }
+    last=[x,y];
+    if(!queued){queued=true;requestAnimationFrame(display)}
+  }
+  canvas.onpointerdown=e=>{
+    if(active!==null||e.button!==0)return;
+    canvas.setPointerCapture(e.pointerId);active=e.pointerId;
+    remember();last=null;stroke(e);
+  };
+  canvas.onpointermove=e=>{if(e.pointerId===active)stroke(e)};
+  canvas.onpointerup=canvas.onlostpointercapture=canvas.onpointercancel=e=>{
+    if(e.pointerId===active){active=null;last=null}
+  };
+  $("auto").onchange=display;
+  $("erase").onclick=()=>{remember();pixels.fill(0);display()};
+  $("undo").onclick=()=>{if(prior.length)pixels=prior.pop();display()};
+  $("prefill").onclick=()=>{remember();pixels=move(samples[selected].input,+$("dx").value);display()};
+  display();
+}
+startPad();
 // Uniform samples of ink mass in scan order. Match two equal-sized sets
 // by minimum sum of squared distances (Hungarian algorithm, dual potentials).
 function ink(x,n=300){

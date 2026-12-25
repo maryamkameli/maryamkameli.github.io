@@ -80,3 +80,19 @@
 .vision .inkbox{padding:12px}
 }
 @media print{.vision .inkbox,.vision .map{print-color-adjust:exact}.vision figure{break-inside:avoid}}
+
+.vision .penlab{display:grid;grid-template-columns:minmax(245px,308px) minmax(0,1fr);align-items:center;gap:clamp(24px,6vw,88px);border-top:1px solid var(--line);padding:40px 0;scroll-margin-top:78px}
+.vision .penlab h3{margin-bottom:12px}
+.vision .sheet{background:#101e31;padding:14px;max-width:340px;width:100%;justify-self:center}
+.vision #pad{touch-action:none;cursor:crosshair;aspect-ratio:1;user-select:none}
+.vision .sheet>div{display:flex;justify-content:space-between;margin-top:12px}
+.vision .sheet button{border:0;background:transparent;color:#ecf5ff;cursor:pointer;text-decoration:underline;text-underline-offset:.25em;font:500 1rem var(--font-body);padding:5px 4px}
+.vision .sheet button:focus-visible{outline:2px solid white}
+.vision .selfcheck{display:flex;align-items:center;gap:8px;font-size:1rem;cursor:pointer}
+.vision #bars{min-height:92px;display:flex;flex-direction:column;justify-content:center;max-width:450px;font:500 1.04rem/1.6 var(--font-body);font-variant-numeric:tabular-nums;margin:10px 0}
+.vision #bars>div{display:grid;grid-template-columns:1.4rem 1fr 4.8rem;align-items:center;text-align:right;gap:9px}
+.vision #bars b{text-align:left}
+.vision #bars span:nth-child(2){background:var(--paper-alt);height:10px}
+.vision #bars i{display:block;height:100%;background:var(--line-a)}
+.vision #bars p{font-size:1rem;color:var(--muted);margin:0}
+@media(max-width:690px){.vision .penlab{grid-template-columns:1fr;gap:23px}}

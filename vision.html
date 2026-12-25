@@ -41,9 +41,9 @@
 <link rel="stylesheet" href="research/site.css?v=26d">
 <link rel="stylesheet" href="lab/print.css?v=27b">
 <link rel="stylesheet" href="lab/portfolio.css?v=1">
-<link rel="stylesheet" href="vision/vision.css?v=1">
+<link rel="stylesheet" href="vision/vision.css?v=2">
 <script defer src="vision/digit-model.js?v=1"></script>
-<script defer src="vision/experience.js?v=1"></script>
+<script defer src="vision/experience.js?v=2"></script>
 </head>
 
 <body class="paper">
@@ -78,7 +78,7 @@
 <header class="vintro">
 <a class="back" href="./#confidence">← Selected work</a>
 <h1 class="proj-title">Computer vision experiments</h1>
-<nav aria-label="Experiments"><a href="#position">Digit recognition</a><a href="#ink">Moving the ink</a><a href="#retrieval">Image search</a><a href="#parallax">Parallax</a></nav>
+<nav aria-label="Experiments"><a href="#position">Digit recognition</a><a href="#draw">Draw a digit</a><a href="#ink">Moving the ink</a><a href="#retrieval">Image search</a><a href="#parallax">Parallax</a></nav>
 </header>
 <section id="position" class="vrow">
 <div>
@@ -97,6 +97,15 @@
 <figcaption id="example-id" aria-live="polite"></figcaption>
 <noscript><img src="vision/three.svg" alt="A three read as a two after a shift. Centering it restores the correct prediction."></noscript>
 </figure>
+</section>
+<section class="penlab" id="draw">
+<div class="sheet"><canvas id="pad" width="280" height="280" aria-label="Draw a handwritten digit with a pen, mouse or finger"></canvas>
+<div><button id="prefill" type="button">Use sample</button><button id="undo" type="button">Undo</button><button id="erase" type="button">Clear</button></div></div>
+<div><h3>Try your handwriting</h3>
+<p>Draw a single digit inside the guides. The network sees your drawing on a 28 × 28 grid. Try writing near an edge, then center the ink to see how the scores change.</p>
+<label class="selfcheck"><input type="checkbox" id="auto"> Center horizontally</label>
+<div id="bars" aria-live="polite" aria-atomic="true"></div>
+<p class="hint">Your drawing stays in this tab. It has no reference label, so it doesn’t count toward test accuracy.</p></div>
 </section>
 <section class="vrow results">
 <figure>

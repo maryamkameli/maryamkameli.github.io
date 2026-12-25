@@ -31,6 +31,16 @@
 <script src="lab/thesis.js" defer></script>
 <link rel="stylesheet" href="lab/portfolio.css?v=1">
 <link rel="stylesheet" href="assets/type.css?v=1">
+<style>
+.thesis .cohort-graph {margin:25px 0}
+.thesis .cohort-graph .pair-key{display:flex;gap:5px 26px;flex-wrap:wrap;justify-content:space-between;font:500 1rem/1.4 var(--font-body);margin:17px 0 11px}
+.thesis .cohort-graph b{font-weight:560}
+.thesis .cohort-graph figcaption{margin-top:11px}
+.thesis .thesis-section .cohort-link,.thesis .thesis-intro .cohort-link{font:520 1rem/1.4 var(--font-body);margin:18px 0 0}
+.thesis .thesis-section{scroll-margin-top:73px}
+.thesis .thesis-section h2 {font-weight:540;line-height:1.16;letter-spacing:-.025em}
+@media(max-width:580px){.thesis .all-scores :is(td,th),.thesis #expanded :is(td,th){padding:9px 3px;font-size:clamp(.8rem,3.67vw,.98rem)}.thesis .cohort-graph .pair-key{font-size:.9rem}}
+</style>
 </head>
 
 <body class="paper thesis">
@@ -67,6 +77,7 @@
   <h1>EEG before a seizure</h1>
   <p>Can five seconds of brain activity tell us whether a seizure is less than an hour away?</p>
   <div class="byline">Maryam Kameli · Electrical Engineering<br>K. N. Toosi University of Technology<span class="advisor">Advised by Ali Khadem</span></div>
+  <div class="cohort-link"><a href="#cohort">Forecasts for 19 children</a> &nbsp; · &nbsp; <a href="#expanded">Compare test splits</a></div>
 </header>
 <figure class="traces" data-picker>
   <div class="selectors" role="group" aria-label="Choose a recording" hidden><button type="button" aria-pressed="true" data-show="pre">30 min before onset</button><button type="button" aria-pressed="false" data-show="base">90 min before onset</button></div>
@@ -84,8 +95,114 @@
     <p>That last detail mattered. A clip that ended just seconds before a seizure counted as a positive example. Classifying it correctly would tell us very little about whether we could have given an hour’s warning.</p>
   </div>
 </section>
+<section class="thesis-section" id="cohort">
+  <h2>Forecasting for all 19 children</h2>
+  <div>
+    <p>What would happen on the first day, before the model had seen any seizures from a child? My earlier analysis left out those decisions. I went back to the recordings and included them.</p>
+    <p>Every half hour, I used three minutes of EEG to ask whether a seizure would start 60 to 90 minutes later. Until there was enough history to fit a personal classifier, I used a model trained on the other 18 children.</p>
+    <table class="all-scores"><caption>822 decisions across 19 children</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">Balanced<br>accuracy</th><th scope="col">Caught<br>of 44</th><th scope="col">False alerts<br>of 778</th></tr></thead>
+      <tbody><tr><th scope="row">TCN</th><td>54.3%</td><td>24</td><td>357</td></tr>
+<tr><th scope="row">BiLSTM</th><td>53.3%</td><td>20</td><td>303</td></tr>
+<tr><th scope="row">LSTM</th><td>51.4%</td><td>17</td><td>279</td></tr>
+      <tr><th scope="row">No alerts</th><td>50.0%</td><td>0</td><td>0</td></tr></tbody>
+    </table>
+    <p>Only 44 target windows contained a seizure onset. A rule that never warned would be right <strong>94.6%</strong> of the time and miss every one. Balanced accuracy gives equal weight to catching an onset and correctly leaving a negative window alone.</p>
+    <p>The temporal convolutional network (TCN) caught 24 of the 44 positive windows. It also raised 357 false alerts. Only 6.3% of its alerts were correct. All three uncertainty intervals include 50%, so I don’t have evidence of reliable advance warning.</p>
+    <details><summary>Who counted, and when did the model personalize?</summary>
+      <p>PhysioNet lists 20 recording sets with an age under 18. The same child appears twice. I used the first recording for the cohort and kept the second separate. Three other cases had a reported age of 18 or older, and one had no listed age.</p>
+      <p>I checked coverage from an hour before each decision to 90 minutes afterward and excluded gaps over a minute and seizures in the preceding hour. A positive means any annotated onset in the target half hour. An onset sooner than that does not cancel a later one.</p>
+      <p>Before fitting the personal readout, I required one positive window and four negative windows from the same child. Each outcome entered the history two hours after its decision. This left 444 predictions from the other-child model and 378 personalized predictions across 14 children. Four children had no positive target windows. I pooled counts across decisions, so longer recordings carry more weight.</p>
+      <p>I resampled children 10,000 times with predictions fixed. The 95% intervals for balanced accuracy were 46.8–60.8% for TCN, 45.6–61.2% for BiLSTM, and 45.8–56.9% for LSTM. The threshold was 0.5 for every model.</p>
+    </details>
+    <p class="cohort-link"><a href="lab/pediatric-forecast.csv" download>Forecast counts and intervals (CSV)</a></p>
+  </div>
+</section>
+<section class="thesis-section" id="expanded">
+  <h2>Does the split still matter across more children?</h2>
+  <div>
+    <p>I extended the five-second test to every child with a reported age under 18. Eighteen had enough recordings for the earlier-hour comparison. I couldn’t pair the remaining child’s seizures with an earlier control hour because of recording gaps.</p>
+    <p>For all 18 children, the BiLSTM scored lower on a later seizure than on shuffled clips. The average dropped from <strong>88.1% to 58.2%</strong>. On the later events it identified 77.9% of the positive clips but only 38.5% of controls. The simpler frame MLP averaged 58.6%.</p>
+    <figure data-picker class="cohort-graph">
+<div class="selectors" role="group" aria-label="Choose the clip classifier" hidden><button type="button" data-show="BiLSTM" aria-pressed="true">BiLSTM</button><button type="button" data-show="LSTM" aria-pressed="false">LSTM</button><button type="button" data-show="FrameMLP" aria-pressed="false">Frame MLP</button></div><div aria-live="polite"><div data-view="BiLSTM">
+<p class="pair-key"><b style="color:var(--line-b)">● Later seizure 58.2%</b><b style="color:var(--line-a)">■ Shuffled 88.1%</b></p>
+<svg viewBox="0 0 610 384" role="img" style="display:block;width:100%;height:auto" aria-label="BiLSTM accuracy. 18 of 18 children had lower scores on a later seizure than on shuffled clips.">
+<text x="27" y="24" font-size="20" text-anchor="middle" fill="var(--muted)">0%</text><path d="M27 38V378" stroke="var(--line)"/><text x="163.25" y="24" font-size="20" text-anchor="middle" fill="var(--muted)">25%</text><path d="M163.25 38V378" stroke="var(--line)"/><text x="299.5" y="24" font-size="20" text-anchor="middle" fill="var(--muted)">50%</text><path d="M299.5 38V378" stroke="var(--muted)" stroke-dasharray="5 5"/><text x="435.75" y="24" font-size="20" text-anchor="middle" fill="var(--muted)">75%</text><path d="M435.75 38V378" stroke="var(--line)"/><text x="572" y="24" font-size="20" text-anchor="middle" fill="var(--muted)">100%</text><path d="M572 38V378" stroke="var(--line)"/>
+<g><title>Later 38.0%, shuffled 79.3%</title><path stroke="var(--line)" stroke-width="2" d="M233.8 55H459.2"/><circle cx="233.8" cy="55" r="5.7" fill="var(--line-b)"/><rect x="454.2" y="50" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 39.2%, shuffled 91.5%</title><path stroke="var(--line)" stroke-width="2" d="M240.4 73H525.9"/><circle cx="240.4" cy="73" r="5.7" fill="var(--line-b)"/><rect x="520.9" y="68" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 39.7%, shuffled 79.6%</title><path stroke="var(--line)" stroke-width="2" d="M243.6 91H461.0"/><circle cx="243.6" cy="91" r="5.7" fill="var(--line-b)"/><rect x="456.0" y="86" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 43.2%, shuffled 93.4%</title><path stroke="var(--line)" stroke-width="2" d="M262.7 109H536.0"/><circle cx="262.7" cy="109" r="5.7" fill="var(--line-b)"/><rect x="531.0" y="104" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 48.4%, shuffled 97.3%</title><path stroke="var(--line)" stroke-width="2" d="M291.0 127H557.0"/><circle cx="291.0" cy="127" r="5.7" fill="var(--line-b)"/><rect x="552.0" y="122" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 49.1%, shuffled 81.1%</title><path stroke="var(--line)" stroke-width="2" d="M294.6 145H469.2"/><circle cx="294.6" cy="145" r="5.7" fill="var(--line-b)"/><rect x="464.2" y="140" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 49.3%, shuffled 86.5%</title><path stroke="var(--line)" stroke-width="2" d="M295.5 163H498.5"/><circle cx="295.5" cy="163" r="5.7" fill="var(--line-b)"/><rect x="493.5" y="158" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 49.8%, shuffled 97.1%</title><path stroke="var(--line)" stroke-width="2" d="M298.2 181H556.4"/><circle cx="298.2" cy="181" r="5.7" fill="var(--line-b)"/><rect x="551.4" y="176" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 50.0%, shuffled 96.0%</title><path stroke="var(--line)" stroke-width="2" d="M299.5 199H550.4"/><circle cx="299.5" cy="199" r="5.7" fill="var(--line-b)"/><rect x="545.4" y="194" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 50.3%, shuffled 94.9%</title><path stroke="var(--line)" stroke-width="2" d="M301.4 217H544.3"/><circle cx="301.4" cy="217" r="5.7" fill="var(--line-b)"/><rect x="539.3" y="212" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 64.8%, shuffled 85.7%</title><path stroke="var(--line)" stroke-width="2" d="M380.2 235H494.3"/><circle cx="380.2" cy="235" r="5.7" fill="var(--line-b)"/><rect x="489.3" y="230" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 65.2%, shuffled 82.0%</title><path stroke="var(--line)" stroke-width="2" d="M382.2 253H474.1"/><circle cx="382.2" cy="253" r="5.7" fill="var(--line-b)"/><rect x="469.1" y="248" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 66.9%, shuffled 83.2%</title><path stroke="var(--line)" stroke-width="2" d="M391.8 271H480.3"/><circle cx="391.8" cy="271" r="5.7" fill="var(--line-b)"/><rect x="475.3" y="266" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 70.2%, shuffled 90.9%</title><path stroke="var(--line)" stroke-width="2" d="M409.3 289H522.3"/><circle cx="409.3" cy="289" r="5.7" fill="var(--line-b)"/><rect x="517.3" y="284" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 75.1%, shuffled 76.2%</title><path stroke="var(--line)" stroke-width="2" d="M436.3 307H442.2"/><circle cx="436.3" cy="307" r="5.7" fill="var(--line-b)"/><rect x="437.2" y="302" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 76.8%, shuffled 88.6%</title><path stroke="var(--line)" stroke-width="2" d="M445.7 325H510.0"/><circle cx="445.7" cy="325" r="5.7" fill="var(--line-b)"/><rect x="505.0" y="320" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 85.6%, shuffled 88.6%</title><path stroke="var(--line)" stroke-width="2" d="M493.4 343H509.6"/><circle cx="493.4" cy="343" r="5.7" fill="var(--line-b)"/><rect x="504.6" y="338" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 86.1%, shuffled 93.6%</title><path stroke="var(--line)" stroke-width="2" d="M496.2 361H537.4"/><circle cx="496.2" cy="361" r="5.7" fill="var(--line-b)"/><rect x="532.4" y="356" width="10" height="10" fill="var(--line-a)"/></g></svg></div><div data-view="LSTM" hidden>
+<p class="pair-key"><b style="color:var(--line-b)">● Later seizure 58.1%</b><b style="color:var(--line-a)">■ Shuffled 87.5%</b></p>
+<svg viewBox="0 0 610 384" role="img" style="display:block;width:100%;height:auto" aria-label="LSTM accuracy. 18 of 18 children had lower scores on a later seizure than on shuffled clips.">
+<text x="27" y="24" font-size="20" text-anchor="middle" fill="var(--muted)">0%</text><path d="M27 38V378" stroke="var(--line)"/><text x="163.25" y="24" font-size="20" text-anchor="middle" fill="var(--muted)">25%</text><path d="M163.25 38V378" stroke="var(--line)"/><text x="299.5" y="24" font-size="20" text-anchor="middle" fill="var(--muted)">50%</text><path d="M299.5 38V378" stroke="var(--muted)" stroke-dasharray="5 5"/><text x="435.75" y="24" font-size="20" text-anchor="middle" fill="var(--muted)">75%</text><path d="M435.75 38V378" stroke="var(--line)"/><text x="572" y="24" font-size="20" text-anchor="middle" fill="var(--muted)">100%</text><path d="M572 38V378" stroke="var(--line)"/>
+<g><title>Later 38.1%, shuffled 79.6%</title><path stroke="var(--line)" stroke-width="2" d="M234.5 55H461.0"/><circle cx="234.5" cy="55" r="5.7" fill="var(--line-b)"/><rect x="456.0" y="50" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 38.1%, shuffled 78.3%</title><path stroke="var(--line)" stroke-width="2" d="M234.6 73H453.5"/><circle cx="234.6" cy="73" r="5.7" fill="var(--line-b)"/><rect x="448.5" y="68" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 40.8%, shuffled 90.5%</title><path stroke="var(--line)" stroke-width="2" d="M249.1 91H520.2"/><circle cx="249.1" cy="91" r="5.7" fill="var(--line-b)"/><rect x="515.2" y="86" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 43.2%, shuffled 92.5%</title><path stroke="var(--line)" stroke-width="2" d="M262.3 109H531.3"/><circle cx="262.3" cy="109" r="5.7" fill="var(--line-b)"/><rect x="526.3" y="104" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 47.7%, shuffled 94.5%</title><path stroke="var(--line)" stroke-width="2" d="M286.7 127H542.1"/><circle cx="286.7" cy="127" r="5.7" fill="var(--line-b)"/><rect x="537.1" y="122" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 47.8%, shuffled 86.5%</title><path stroke="var(--line)" stroke-width="2" d="M287.4 145H498.5"/><circle cx="287.4" cy="145" r="5.7" fill="var(--line-b)"/><rect x="493.5" y="140" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 47.9%, shuffled 80.7%</title><path stroke="var(--line)" stroke-width="2" d="M288.1 163H466.9"/><circle cx="288.1" cy="163" r="5.7" fill="var(--line-b)"/><rect x="461.9" y="158" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 49.8%, shuffled 95.7%</title><path stroke="var(--line)" stroke-width="2" d="M298.2 181H548.6"/><circle cx="298.2" cy="181" r="5.7" fill="var(--line-b)"/><rect x="543.6" y="176" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 50.0%, shuffled 95.5%</title><path stroke="var(--line)" stroke-width="2" d="M299.5 199H547.4"/><circle cx="299.5" cy="199" r="5.7" fill="var(--line-b)"/><rect x="542.4" y="194" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 50.7%, shuffled 93.1%</title><path stroke="var(--line)" stroke-width="2" d="M303.3 217H534.5"/><circle cx="303.3" cy="217" r="5.7" fill="var(--line-b)"/><rect x="529.5" y="212" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 64.1%, shuffled 85.6%</title><path stroke="var(--line)" stroke-width="2" d="M376.4 235H493.3"/><circle cx="376.4" cy="235" r="5.7" fill="var(--line-b)"/><rect x="488.3" y="230" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 65.0%, shuffled 81.9%</title><path stroke="var(--line)" stroke-width="2" d="M381.5 253H473.3"/><circle cx="381.5" cy="253" r="5.7" fill="var(--line-b)"/><rect x="468.3" y="248" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 65.3%, shuffled 83.5%</title><path stroke="var(--line)" stroke-width="2" d="M383.0 271H482.0"/><circle cx="383.0" cy="271" r="5.7" fill="var(--line-b)"/><rect x="477.0" y="266" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 72.2%, shuffled 91.0%</title><path stroke="var(--line)" stroke-width="2" d="M420.5 289H523.0"/><circle cx="420.5" cy="289" r="5.7" fill="var(--line-b)"/><rect x="518.0" y="284" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 73.4%, shuffled 76.5%</title><path stroke="var(--line)" stroke-width="2" d="M427.2 307H443.9"/><circle cx="427.2" cy="307" r="5.7" fill="var(--line-b)"/><rect x="438.9" y="302" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 79.3%, shuffled 86.6%</title><path stroke="var(--line)" stroke-width="2" d="M459.0 325H499.0"/><circle cx="459.0" cy="325" r="5.7" fill="var(--line-b)"/><rect x="494.0" y="320" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 85.2%, shuffled 88.2%</title><path stroke="var(--line)" stroke-width="2" d="M491.2 343H507.5"/><circle cx="491.2" cy="343" r="5.7" fill="var(--line-b)"/><rect x="502.5" y="338" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 87.2%, shuffled 94.6%</title><path stroke="var(--line)" stroke-width="2" d="M502.3 361H542.5"/><circle cx="502.3" cy="361" r="5.7" fill="var(--line-b)"/><rect x="537.5" y="356" width="10" height="10" fill="var(--line-a)"/></g></svg></div><div data-view="FrameMLP" hidden>
+<p class="pair-key"><b style="color:var(--line-b)">● Later seizure 58.6%</b><b style="color:var(--line-a)">■ Shuffled 87.8%</b></p>
+<svg viewBox="0 0 610 384" role="img" style="display:block;width:100%;height:auto" aria-label="Frame MLP accuracy. 18 of 18 children had lower scores on a later seizure than on shuffled clips.">
+<text x="27" y="24" font-size="20" text-anchor="middle" fill="var(--muted)">0%</text><path d="M27 38V378" stroke="var(--line)"/><text x="163.25" y="24" font-size="20" text-anchor="middle" fill="var(--muted)">25%</text><path d="M163.25 38V378" stroke="var(--line)"/><text x="299.5" y="24" font-size="20" text-anchor="middle" fill="var(--muted)">50%</text><path d="M299.5 38V378" stroke="var(--muted)" stroke-dasharray="5 5"/><text x="435.75" y="24" font-size="20" text-anchor="middle" fill="var(--muted)">75%</text><path d="M435.75 38V378" stroke="var(--line)"/><text x="572" y="24" font-size="20" text-anchor="middle" fill="var(--muted)">100%</text><path d="M572 38V378" stroke="var(--line)"/>
+<g><title>Later 38.0%, shuffled 79.8%</title><path stroke="var(--line)" stroke-width="2" d="M234.2 55H462.1"/><circle cx="234.2" cy="55" r="5.7" fill="var(--line-b)"/><rect x="457.1" y="50" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 38.2%, shuffled 90.8%</title><path stroke="var(--line)" stroke-width="2" d="M235.4 73H522.1"/><circle cx="235.4" cy="73" r="5.7" fill="var(--line-b)"/><rect x="517.1" y="68" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 42.0%, shuffled 93.1%</title><path stroke="var(--line)" stroke-width="2" d="M255.9 91H534.1"/><circle cx="255.9" cy="91" r="5.7" fill="var(--line-b)"/><rect x="529.1" y="86" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 42.4%, shuffled 79.7%</title><path stroke="var(--line)" stroke-width="2" d="M258.0 109H461.6"/><circle cx="258.0" cy="109" r="5.7" fill="var(--line-b)"/><rect x="456.6" y="104" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 48.4%, shuffled 97.3%</title><path stroke="var(--line)" stroke-width="2" d="M291.0 127H557.0"/><circle cx="291.0" cy="127" r="5.7" fill="var(--line-b)"/><rect x="552.0" y="122" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 49.0%, shuffled 85.4%</title><path stroke="var(--line)" stroke-width="2" d="M294.1 145H492.2"/><circle cx="294.1" cy="145" r="5.7" fill="var(--line-b)"/><rect x="487.2" y="140" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 49.7%, shuffled 97.9%</title><path stroke="var(--line)" stroke-width="2" d="M297.8 163H560.3"/><circle cx="297.8" cy="163" r="5.7" fill="var(--line-b)"/><rect x="555.3" y="158" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 50.0%, shuffled 95.3%</title><path stroke="var(--line)" stroke-width="2" d="M299.5 181H546.4"/><circle cx="299.5" cy="181" r="5.7" fill="var(--line-b)"/><rect x="541.4" y="176" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 51.0%, shuffled 93.6%</title><path stroke="var(--line)" stroke-width="2" d="M304.8 199H537.2"/><circle cx="304.8" cy="199" r="5.7" fill="var(--line-b)"/><rect x="532.2" y="194" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 51.0%, shuffled 80.7%</title><path stroke="var(--line)" stroke-width="2" d="M304.8 217H466.9"/><circle cx="304.8" cy="217" r="5.7" fill="var(--line-b)"/><rect x="461.9" y="212" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 63.4%, shuffled 82.7%</title><path stroke="var(--line)" stroke-width="2" d="M372.4 235H477.5"/><circle cx="372.4" cy="235" r="5.7" fill="var(--line-b)"/><rect x="472.5" y="230" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 63.7%, shuffled 80.7%</title><path stroke="var(--line)" stroke-width="2" d="M374.2 253H467.0"/><circle cx="374.2" cy="253" r="5.7" fill="var(--line-b)"/><rect x="462.0" y="248" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 64.1%, shuffled 86.3%</title><path stroke="var(--line)" stroke-width="2" d="M376.4 271H497.1"/><circle cx="376.4" cy="271" r="5.7" fill="var(--line-b)"/><rect x="492.1" y="266" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 71.7%, shuffled 89.8%</title><path stroke="var(--line)" stroke-width="2" d="M417.7 289H516.4"/><circle cx="417.7" cy="289" r="5.7" fill="var(--line-b)"/><rect x="511.4" y="284" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 72.9%, shuffled 76.7%</title><path stroke="var(--line)" stroke-width="2" d="M424.6 307H445.3"/><circle cx="424.6" cy="307" r="5.7" fill="var(--line-b)"/><rect x="440.3" y="302" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 81.7%, shuffled 87.2%</title><path stroke="var(--line)" stroke-width="2" d="M472.3 325H502.5"/><circle cx="472.3" cy="325" r="5.7" fill="var(--line-b)"/><rect x="497.5" y="320" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 83.5%, shuffled 88.5%</title><path stroke="var(--line)" stroke-width="2" d="M482.1 343H509.1"/><circle cx="482.1" cy="343" r="5.7" fill="var(--line-b)"/><rect x="504.1" y="338" width="10" height="10" fill="var(--line-a)"/></g>
+<g><title>Later 93.2%, shuffled 94.2%</title><path stroke="var(--line)" stroke-width="2" d="M535.1 361H540.4"/><circle cx="535.1" cy="361" r="5.7" fill="var(--line-b)"/><rect x="535.4" y="356" width="10" height="10" fill="var(--line-a)"/></g></svg></div></div><figcaption>Each line connects two scores for one child. The rows are sorted by accuracy on a later seizure. The dashed line marks 50%. The labels above the plot give the mean across children.</figcaption></figure>
+    <details><summary>Which recordings could I compare?</summary>
+      <p>I used 18 bipolar channels shared across recordings and left out pairs involving three files with a different electrode montage. Each five-second clip contains nine frames with 108 band-power and 153 pairwise features each. I trained each model for one child at a time and averaged three runs.</p>
+      <p>I required 30 or more clips in each class for an event, held out the latest eligible pair and dropped earlier pairs whose onset came after the test period began. For 13 of the 18 children the test event was the last annotated seizure. I reserved 20% of the development clips for validation. The shuffled comparison uses the same pool of clips, split 60/20/20.</p>
+      <p>Across 16,088 later-event test clips, the BiLSTM’s mean accuracy by child had a 95% bootstrap interval of 51.1% to 65.5%. A five-second clip could end just before onset. This test doesn’t establish advance warning.</p>
+    </details>
+    <details><summary>A shorter comparison that included all 19</summary>
+      <p>I also compared two periods before the same seizure, 5–10 minutes and 15–20 minutes before onset. I required both to be in one file, trained on earlier seizures and held out one event per child. Each child contributed 120 test clips.</p>
+      <table><caption>Accuracy on the two pre-seizure periods</caption><thead><tr><th scope="col">Model</th><th scope="col">Mean</th><th scope="col">95% interval</th></tr></thead>
+      <tbody><tr><th scope="row">LSTM</th><td>54.7%</td><td>49.5–59.9%</td></tr><tr><th scope="row">BiLSTM</th><td>52.7%</td><td>46.1–59.4%</td></tr><tr><th scope="row">Frame MLP</th><td>53.3%</td><td>46.8–59.5%</td></tr></tbody></table>
+      <p>Both periods lead up to a seizure. This comparison can’t tell me how often the model would raise a false alarm on a seizure-free day.</p>
+    </details>
+  </div>
+</section>
 <section class="thesis-section" id="results">
-  <h2>Testing on a later seizure</h2>
+  <h2>The original four cases</h2>
   <div>
     <p>In a follow-up experiment, I gave the networks a sequence of short measurements of frequency content and activity across channels. I tested the same design twice, first with shuffled clips and then with each child’s last seizure and its comparison clips held out.</p>
     <table><caption>Mean clip accuracy across four children</caption><thead><tr><th scope="col">Model</th><th scope="col">Shuffled</th><th scope="col">Last event</th><th scope="col">Last event<br>shared</th></tr></thead><tbody>
@@ -102,7 +219,7 @@
   </div>
 </section>
 <section class="thesis-section" id="by-child">
-  <h2>Four different outcomes</h2>
+  <h2>How the four cases differed</h2>
   <div>
     <figure data-picker class="case-chart">
       <div class="selectors" role="group" aria-label="Patient-specific model" hidden><button type="button" aria-pressed="true" data-show="BiLSTM">BiLSTM</button><button type="button" aria-pressed="false" data-show="LSTM">LSTM</button><button type="button" aria-pressed="false" data-show="FrameMLP">Frame MLP</button></div>
@@ -114,10 +231,10 @@
   </div>
 </section>
 <section class="thesis-section" id="one-hour">
-  <h2>An hour’s warning</h2>
+  <h2>Once personal history was available</h2>
   <div>
-    <p>For a separate forecasting test, I made a prediction every half hour. At 8:00, for example, the model could see EEG from 7:57 to 8:00. I asked whether a seizure would start between 9:00 and 9:30, even if another seizure occurred in the meantime.</p>
-    <table><caption>Forecasts across 378 eligible time windows</caption><thead><tr><th scope="col">Model</th><th scope="col">Balanced<br>accuracy</th><th scope="col">Caught<br>of 23</th><th scope="col">False alarms<br>of 355</th></tr></thead><tbody>
+    <p>Here I kept only the 378 decisions where a personal classifier was available. At 8:00, for example, the model could see EEG from 7:57 to 8:00. I asked whether a seizure would start between 9:00 and 9:30, even if another seizure occurred in the meantime.</p>
+    <table><caption>Personalized forecasts for 14 children</caption><thead><tr><th scope="col">Model</th><th scope="col">Balanced<br>accuracy</th><th scope="col">Caught<br>of 23</th><th scope="col">False alarms<br>of 355</th></tr></thead><tbody>
 <tr><th scope="row">TCN</th><td>59.59%</td><td>14</td><td>148</td></tr>
 <tr><th scope="row">LSTM</th><td>54.62%</td><td>11</td><td>137</td></tr>
 <tr><th scope="row">BiLSTM</th><td>55.60%</td><td>11</td><td>130</td></tr>
@@ -130,7 +247,8 @@
 <section class="thesis-section" id="data">
   <h2 id="reproduce">Data and results</h2>
   <div>
-    <p><a href="lab/eeg-classification.csv" download>Classification by case (CSV)</a> · <a href="lab/eeg-forecast.csv" download>Forecast scores and intervals (CSV)</a></p>
+    <p><a href="lab/pediatric-clips.csv" download>Expanded clip comparisons (CSV)</a> · <a href="lab/pediatric-forecast.csv" download>Full-cohort forecasts (CSV)</a></p>
+    <p><a href="lab/eeg-classification.csv" download>Four-case results (CSV)</a> · <a href="lab/eeg-forecast.csv" download>Personalized subset (CSV)</a></p>
     <p>The study design comes from my bachelor’s thesis (K. N. Toosi University of Technology, 2021, pp. 60–65). The tables and downloadable scores cover the follow-up experiments.</p>
     <p>J. Guttag (2010). <a href="https://physionet.org/content/chbmit/1.0.0/">CHB-MIT Scalp EEG Database</a>, version 1.0.0. PhysioNet. <a href="https://doi.org/10.13026/C2K01R">DOI 10.13026/C2K01R</a>. The two five-second excerpts are drawn from this database under the <a href="https://opendatacommons.org/licenses/by/1-0/">Open Data Commons Attribution License</a>.</p>
     <p><a href="eeg-transfer.html">What happens when I test on a child outside the training set? →</a></p>

@@ -17,8 +17,8 @@
   } catch (e) {}
 </script>
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fcfaf5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#201e1a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101820" media="(prefers-color-scheme: dark)">
 
 
 <meta property="og:type" content="website">
@@ -73,6 +73,7 @@
 <script defer src="research/digits.js?v=26d"></script>
 <script defer src="research/graphs.js?v=27b"></script>
 <link rel="stylesheet" href="lab/print.css?v=27b">
+<link rel="stylesheet" href="lab/portfolio.css?v=1">
 </head>
 
 <body class="home">
@@ -112,42 +113,39 @@
     <div class="prints">
       <div class="print">
         <img id="portrait" src="assets/photo.jpg" fetchpriority="high" width="480" height="480" alt="Maryam Kameli in a white jacket, smiling outdoors">
-        <div class="written" aria-live="polite" aria-atomic="true">Photo</div>
+        <div class="written" aria-live="polite" aria-atomic="true">Photograph</div>
         <button type="button" class="next-face" hidden aria-label="Show next portrait"></button>
       </div>
     </div>
     <div class="choices" hidden>
-      <div class="thumbs" role="group" aria-label="Choose a portrait"><button type="button" aria-pressed="true" aria-label="Photo" data-caption="Photo" data-alt="Maryam Kameli in a white jacket, smiling outdoors"><img src="assets/photo.jpg" alt="" width="56" height="56"></button>
+      <div class="thumbs" role="group" aria-label="Choose a portrait"><button type="button" aria-pressed="true" aria-label="Photo" data-caption="Photograph" data-alt="Maryam Kameli in a white jacket, smiling outdoors"><img src="assets/photo.jpg" alt="" width="56" height="56"></button>
 <button type="button" aria-pressed="false" aria-label="Meta avatar" data-caption="Meta avatar" data-alt="Maryam’s stylized Meta avatar with curly hair"><img src="assets/img/realism-stylized.jpg" alt="" width="56" height="56"></button>
-<button type="button" aria-pressed="false" aria-label="MetaHuman" data-caption="MetaHuman" data-alt="Maryam’s MetaHuman in Unreal Engine"><img src="assets/img/realism-crafted.jpg" alt="" width="56" height="56"></button>
-<button type="button" aria-pressed="false" aria-label="Gaussian avatar" data-caption="Gaussian avatar" data-alt="A Gaussian splat of Maryam in a denim shirt"><img src="assets/img/realism-captured.jpg" alt="" width="56" height="56"></button>
+<button type="button" aria-pressed="false" aria-label="MetaHuman" data-caption="MetaHuman · Unreal Engine" data-alt="Maryam’s MetaHuman in Unreal Engine"><img src="assets/img/realism-crafted.jpg" alt="" width="56" height="56"></button>
+<button type="button" aria-pressed="false" aria-label="Gaussian avatar" data-caption="3D Gaussian Splatting" data-alt="A Gaussian splat of Maryam in a denim shirt"><img src="assets/img/realism-captured.jpg" alt="" width="56" height="56"></button>
 </div>
     </div>
-    <noscript><a href="#avatars">See the three avatars I built →</a></noscript>
+    <a class="face-link" href="#avatars">About the avatars ↘</a>
+
   </div>
 
   <div class="intro">
     <h1 id="name">Maryam Kameli</h1>
-    <p>I’m a PhD candidate in computer science at the <a href="https://cse.umn.edu/cs">University of Minnesota</a>. I work with <a href="https://www-users.cse.umn.edu/~interran/">Victoria Interrante</a> in the Graphics and Visualization Lab.</p>
-    <p>I study how people find their way in virtual environments. In one experiment, I turned a museum into a line drawing as visitors moved through it. Now I’m interested in how much detail we need to recognize a familiar face in VR.</p>
-    <p>I also work on <a href="#confidence">machine learning</a> and <a href="projects.html">rendering</a>. My <a href="studies.html">small studies</a> are short experiments you can try in the browser.</p>
-        <ul class="links">
-        <li><a href="mailto:kamel026@umn.edu">
-          Email</a></li>
-        <li><a href="assets/cv.pdf?v=20261217academic">
-          CV</a></li>
-        <li><a href="https://scholar.google.com/citations?user=oxiSefEAAAAJ">
-          Google Scholar</a></li>
-        <li><a href="https://github.com/maryamkameli">
-          GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/maryam-kameli/">
-          LinkedIn</a></li>
-      </ul>
+    <p class="position">Computer Science PhD candidate<br><a href="https://cse.umn.edu/cs">University of Minnesota</a></p>
+    <p>I study how people find their way in VR. I built a <a href="npr.html">museum that turns into a sketch</a> as you move. I also made <a href="avatars.html">three avatars of myself</a> to study how realism affects social presence.</p>
+    <p>I work with <a href="https://www-users.cse.umn.edu/~interran/">Victoria Interrante</a> in the Graphics and Visualization Lab.</p>
+    <ul class="links">
+      <li><a href="assets/cv.pdf?v=20261217academic">CV</a></li>
+      <li><a href="mailto:kamel026@umn.edu">Email</a></li>
+      <li><a href="https://scholar.google.com/citations?user=oxiSefEAAAAJ">Google Scholar</a></li>
+      <li><a href="https://github.com/maryamkameli">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/maryam-kameli/">LinkedIn</a></li>
+    </ul>
   </div>
 </section>
 <section class="section" id="research" aria-labelledby="research-h">
   <div class="wrap">
-    <h2 class="sec-title" id="research-h"><span>Selected work</span></h2>
+    <div class="work-index"><h2 class="sec-title" id="research-h">Selected work</h2>
+    <nav aria-label="Jump to a project"><a href="#npr">VR locomotion</a><a href="#avatars">Avatars</a><a href="#confidence">Classification</a><a href="#eeg">EEG</a><a href="#reasoning">Reasoning</a></nav></div>
     <article class="feature" id="npr">
       <figure class="wipe" data-wipe>
         <div class="wipe-stage" style="--pos:50%">
@@ -175,8 +173,8 @@
       <div class="feature-copy">
         <p class="section-kicker">IEEE TVCG · ISMAR 2026</p>
         <h3><a href="npr.html">Walking through a sketch</a></h3>
-        <p>I wrote a shader that turns a museum into a line drawing while you move. When you stop, the color returns.</p>
-        <p>In our 36-person study, people pointed back to previous stops more accurately than after teleporting. They also reported less post-tour sickness than after moving in full color.</p>
+        <p>I wanted to keep the visual cues that help you find your way without making you feel sick. My shader draws only the edges of the museum during travel and restores color at each stop.</p>
+        <p>In our study of 36 people, visitors pointed back to previous stops more accurately than after teleporting. They reported less sickness than after traveling in full color.</p>
         <div class="result-pair"><div><b>11.59°</b>Sketch</div><div><b>15.10°</b>Teleport</div><span>Mean pointing error<br>34 participants</span></div>
         <div class="reading"><a href="npr.html#findings">Explore results</a><a href="npr.html#conditions">Compare walks</a><a href="https://ieeexplore.ieee.org/document/11755551">Paper</a></div>
       </div>
@@ -225,23 +223,24 @@
         <figcaption>The 12 most confident errors at noise σ = 0.4. Switch to the originals to check the labels. <a href="confidence.html#reproduce">Data credits</a></figcaption>
       </figure>
       <div class="feature-copy">
-        <p class="section-kicker">Machine learning · Reproducible experiment</p>
-        <h3><a href="confidence.html">When confidence fails</a></h3>
+        <p class="section-kicker">Selective classification · Machine learning</p>
+        <h3><a href="confidence.html">Which mistakes look convincing?</a></h3>
         <p>I built the evaluation pipeline for a study of medical image classifiers. To see how well confidence holds up under noise, I ran a separate experiment on handwritten digits.</p>
         <p>I kept the 80% of predictions the model was most confident about. It misread 3 clean digits and 206 noisy ones at σ = 0.4.</p>
         <div class="reading"><a href="confidence.html#example">Compare scores</a><a href="confidence.html#result">Medical images</a><a href="research/digits.py" download>Python</a></div>
       </div>
     </article>
     <article class="feature" id="eeg">
-      <figure class="mini-eeg"><a href="eeg.html#one-hour" aria-label="Explore one-hour EEG results"><svg viewBox="0 0 515 283" role="img" aria-label="Correct clips from 31 pre-seizure recordings and 31 controls per model, trained with all eligible pairs"><text x="0" y="22">Model</text><text x="115" y="22">Pre-seizure</text><text x="325" y="22">Control</text><path class="gridline" d="M0 34H510"/><g><title>BiLSTM classified 15 pre-seizure and 14 control clips correctly</title><text x="0" y="61">BiLSTM</text><g class="series0"><line x1="115" x2="266.9" y1="55" y2="55" stroke="var(--line)" stroke-width="16" stroke-dasharray="3.6 1.3"/><line x1="115" x2="188.5" y1="55" y2="55" stroke="currentColor" stroke-width="16" stroke-dasharray="3.6 1.3"/></g><text x="299" y="61" text-anchor="end">15</text><g class="series1"><line x1="325" x2="476.9" y1="55" y2="55" stroke="var(--line)" stroke-width="16" stroke-dasharray="3.6 1.3"/><line x1="325" x2="393.6" y1="55" y2="55" stroke="currentColor" stroke-width="16" stroke-dasharray="3.6 1.3"/></g><text x="509" y="61" text-anchor="end">14</text></g><g><title>Temporal classified 19 pre-seizure and 12 control clips correctly</title><text x="0" y="100">Temporal</text><g class="series0"><line x1="115" x2="266.9" y1="94" y2="94" stroke="var(--line)" stroke-width="16" stroke-dasharray="3.6 1.3"/><line x1="115" x2="208.1" y1="94" y2="94" stroke="currentColor" stroke-width="16" stroke-dasharray="3.6 1.3"/></g><text x="299" y="100" text-anchor="end">19</text><g class="series1"><line x1="325" x2="476.9" y1="94" y2="94" stroke="var(--line)" stroke-width="16" stroke-dasharray="3.6 1.3"/><line x1="325" x2="383.8" y1="94" y2="94" stroke="currentColor" stroke-width="16" stroke-dasharray="3.6 1.3"/></g><text x="509" y="100" text-anchor="end">12</text></g><g><title>Bilateral classified 21 pre-seizure and 12 control clips correctly</title><text x="0" y="139">Bilateral</text><g class="series0"><line x1="115" x2="266.9" y1="133" y2="133" stroke="var(--line)" stroke-width="16" stroke-dasharray="3.6 1.3"/><line x1="115" x2="217.9" y1="133" y2="133" stroke="currentColor" stroke-width="16" stroke-dasharray="3.6 1.3"/></g><text x="299" y="139" text-anchor="end">21</text><g class="series1"><line x1="325" x2="476.9" y1="133" y2="133" stroke="var(--line)" stroke-width="16" stroke-dasharray="3.6 1.3"/><line x1="325" x2="383.8" y1="133" y2="133" stroke="currentColor" stroke-width="16" stroke-dasharray="3.6 1.3"/></g><text x="509" y="139" text-anchor="end">12</text></g><g><title>Waveform classified 17 pre-seizure and 15 control clips correctly</title><text x="0" y="178">Waveform</text><g class="series0"><line x1="115" x2="266.9" y1="172" y2="172" stroke="var(--line)" stroke-width="16" stroke-dasharray="3.6 1.3"/><line x1="115" x2="198.3" y1="172" y2="172" stroke="currentColor" stroke-width="16" stroke-dasharray="3.6 1.3"/></g><text x="299" y="178" text-anchor="end">17</text><g class="series1"><line x1="325" x2="476.9" y1="172" y2="172" stroke="var(--line)" stroke-width="16" stroke-dasharray="3.6 1.3"/><line x1="325" x2="398.5" y1="172" y2="172" stroke="currentColor" stroke-width="16" stroke-dasharray="3.6 1.3"/></g><text x="509" y="178" text-anchor="end">15</text></g><g><title>Change classified 14 pre-seizure and 15 control clips correctly</title><text x="0" y="217">Change</text><g class="series0"><line x1="115" x2="266.9" y1="211" y2="211" stroke="var(--line)" stroke-width="16" stroke-dasharray="3.6 1.3"/><line x1="115" x2="183.6" y1="211" y2="211" stroke="currentColor" stroke-width="16" stroke-dasharray="3.6 1.3"/></g><text x="299" y="217" text-anchor="end">14</text><g class="series1"><line x1="325" x2="476.9" y1="211" y2="211" stroke="var(--line)" stroke-width="16" stroke-dasharray="3.6 1.3"/><line x1="325" x2="398.5" y1="211" y2="211" stroke="currentColor" stroke-width="16" stroke-dasharray="3.6 1.3"/></g><text x="509" y="217" text-anchor="end">15</text></g><g><title>History classified 15 pre-seizure and 17 control clips correctly</title><text x="0" y="256">History</text><g class="series0"><line x1="115" x2="266.9" y1="250" y2="250" stroke="var(--line)" stroke-width="16" stroke-dasharray="3.6 1.3"/><line x1="115" x2="188.5" y1="250" y2="250" stroke="currentColor" stroke-width="16" stroke-dasharray="3.6 1.3"/></g><text x="299" y="256" text-anchor="end">15</text><g class="series1"><line x1="325" x2="476.9" y1="250" y2="250" stroke="var(--line)" stroke-width="16" stroke-dasharray="3.6 1.3"/><line x1="325" x2="408.3" y1="250" y2="250" stroke="currentColor" stroke-width="16" stroke-dasharray="3.6 1.3"/></g><text x="509" y="256" text-anchor="end">17</text></g></svg></a>
-      <figcaption>Correct calls out of 31 in each group. Each mark represents one three-minute clip. I held out one child at a time.</figcaption>
+      <figure class="signal">
+        <a href="eeg.html"><img src="lab/chb01-preictal.svg" width="1450" height="645" loading="lazy" alt="Six EEG channels from the same five seconds, about 30 minutes before seizure onset"></a>
+        <figcaption>Five seconds from <a href="eeg.html#data">CHB-MIT, PhysioNet</a> · CHB01 · 256 Hz</figcaption>
       </figure>
       <div class="feature-copy">
-        <p class="section-kicker">EEG · Reanalysis, 2026</p>
-        <h3><a href="eeg.html">An hour before a seizure</a></h3>
-        <p>I revisited my undergraduate thesis with 31 seizures from 12 children in the CHB-MIT dataset. I tested six ways to read the EEG, including two that compare each clip with an earlier recording from the same child.</p>
-        <p>The bilateral model flagged 21 of the 31 pre-seizure clips, but it also flagged 19 of the 31 controls. I plotted the two counts side by side so you can see where each model went wrong.</p>
-        <div class="reading"><a href="eeg.html">Compare the models</a><a href="eeg.html#reproduce">Code and data</a></div>
+        <p class="section-kicker">Bachelor’s thesis · 2021</p>
+        <h3><a href="eeg.html">EEG before a seizure</a></h3>
+        <p>For my thesis, I trained four networks to recognize EEG clips from the hour before a seizure. How much did the results depend on which clips I used for testing?</p>
+        <p>In a follow-up test, the BiLSTM averaged 92.67% accuracy on shuffled clips. When I held out each child’s last seizure, the average fell to 55.48%.</p>
+        <div class="reading"><a href="eeg.html">Read the study</a><a href="eeg.html#by-child">Compare cases</a><a href="eeg.html#one-hour">Forecasts</a></div>
       </div>
     </article>
     <article class="feature" id="reasoning">
@@ -588,7 +587,7 @@
           <p class="row-meta">2020 &ndash; 2023 &middot; UMN Duluth and K. N. Toosi University of Technology</p>
         </div>
         <div class="row-body">
-          <p>At UMN Duluth I trained an LSTM to predict falls up to 15 minutes ahead from the EDA and heart rate an Empatica wristband records. My undergraduate thesis compared three neural networks on EEG before seizure onset. I later <a href="eeg.html">revisited that question on CHB-MIT recordings</a>.</p>
+          <p>At UMN Duluth I trained an LSTM to predict falls up to 15 minutes ahead from the EDA and heart rate an Empatica wristband records. For my <a href="eeg.html">bachelor’s thesis</a>, I compared four neural networks on EEG clips from the CHB-MIT database.</p>
           <p class="tags"><span>LSTM</span><span>Bi-LSTM</span><span>EEG</span><span>Wearables</span><span>Time series</span></p>
         </div>
       </article>

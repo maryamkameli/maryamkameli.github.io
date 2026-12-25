@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Research and visualization portfolio &middot; Maryam Kameli</title>
-<meta name="description" content="Explore my research on digital avatars, VR travel and classifier confidence, followed by my automotive and product visualization work in Unreal Engine.">
+<meta name="description" content="Automotive and product visualization in Unreal Engine, with a 360-degree turntable and lighting studies by Maryam Kameli.">
 <meta name="author" content="Maryam Kameli">
 
 <script>
@@ -15,8 +15,8 @@
   } catch (e) {}
 </script>
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fcfaf5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#201e1a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101820" media="(prefers-color-scheme: dark)">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Maryam Kameli · Research and visualization">
@@ -42,6 +42,7 @@
 <link rel="stylesheet" href="studies/studies.css?v=1">
 <link rel="stylesheet" href="research/site.css?v=26d">
 <link rel="stylesheet" href="lab/print.css?v=27b">
+<link rel="stylesheet" href="lab/portfolio.css?v=1">
 </head>
 
 <body class="studio">
@@ -52,12 +53,12 @@
     <a class="nav-name" href="./" aria-label="Maryam Kameli, home"><img class="monogram" src="assets/mk.svg" width="54" height="32" alt="MK"></a>
 
     <nav class="nav-links" id="navLinks" aria-label="Site">
-      <a href="./">Home</a>
-      <a href="#experiments">Research</a>
-      <a href="#reel">Studio</a>
+      <a href="./#research">Work</a>
+      <a href="./#publications">Publications</a>
+      <a href="projects.html" aria-current="page">Studio</a>
       <a href="studies.html">Studies</a>
-      <a href="#arc">Arc &amp; Pace</a>
-      <a href="#more">More work</a>
+      <a href="./#news">News</a>
+      <a href="assets/cv.pdf?v=20261217academic">CV</a>
     </nav>
 
     <div class="nav-actions">
@@ -73,22 +74,12 @@
 </header>
 
 <main id="main"><div class="wrap">
-<section id="experiments" class="gallery" aria-labelledby="exp-title">
-  <div class="row-title"><h1 id="exp-title">Research projects</h1><a href="./#research">All research</a></div>
-  <div class="project-strip">
-    <a href="avatars.html#rig"><div class="preview"><svg viewBox="429 0 265 262" aria-hidden="true" focusable="false" style="aspect-ratio:265/262"><image href="assets/img/avatar-heldout.jpg" width="2000" height="603"/></svg><svg viewBox="429 270 265 262" aria-hidden="true" focusable="false" style="aspect-ratio:265/262"><image href="assets/img/avatar-heldout.jpg" width="2000" height="603"/></svg></div><b>My 25-camera avatar</b><span>Rotate the capture rig and inspect seven held-out views.</span></a>
-    <a href="npr.html#findings"><div class="preview walk-print"><img loading="lazy" src="assets/video/npr-poster.jpg" alt="A line drawing of the museum during travel"></div><b>Walking through a sketch</b><span>Explore 8,905 pointing judgments across three ways of moving.</span></a>
-    <a href="confidence.html"><div class="preview"><svg viewBox="1070 33 514 355" aria-hidden="true" focusable="false" style="aspect-ratio:514/355"><image href="assets/img/sc-tsne.jpg" width="1600" height="408"/></svg></div><b>When the model is wrong</b><span>Test three confidence scores on 1,797 digits.</span></a>
-  </div>
-</section>
-
-<p class="more-tests"><a href="studies.html">Seven smaller studies in rendering, motion and robotics →</a> &nbsp; <a href="eeg.html">EEG reanalysis →</a></p>
 <section class="gallery" id="reel">
   <div class="studio-grid" id="studio">
     <div class="story-text">
       <p class="meta">Unreal Engine 5.5.4 · 2026</p>
-      <h2 class="coupe">The <br><em>coupe.</em></h2>
-      <p>I wanted a reflection you could follow all the way along the car. I kept the lights still and turned the coupe underneath them.</p>
+      <h1 class="coupe">Light on<br> car paint</h1>
+      <p>I kept the lights fixed and turned the coupe so I could follow one reflection from the front wheel to the rear intake.</p>
       <a class="go" href="#finishes">Compare the paint <span>↓</span></a>
     </div>
     <div>
@@ -113,6 +104,7 @@
     <span>Fjord blue still &nbsp; / &nbsp; Carmine 360° film</span>
     <a href="automotive/frames/turntable.mp4" download>Download 1080p film ↓</a>
   </div>
+  <nav class="studio-index" aria-label="More in the studio"><a href="#arc">Arc &amp; Pace</a><a href="#experiments">Research projects</a><a href="#more">More work</a></nav>
   <nav class="study-strip" aria-label="Four Unreal Engine studies">
       <a href="#wheel">
         <span class="work-media"><img loading="lazy" src="automotive/frames/brake.jpg" width="1920" height="1080" alt=""></span>
@@ -241,6 +233,17 @@
   <video controls playsinline preload="none" width="1920" height="1080" poster="arc-pace/bronze-detail-web.jpg" aria-label="Silent reel of a silver and bronze wheel followed by a pocket timer"><source src="arc-pace/reel.mp4" type="video/mp4"></video>
   <div class="strip"><span>C++ rasterizer &nbsp; · &nbsp; 24 seconds</span><div class="actions"><a href="arc-pace/index.html#wheel">Rotate the wheel</a><a href="arc-pace/index.html#timer">Inspect the timer</a></div></div>
 </section>
+<section id="experiments" class="gallery" aria-labelledby="exp-title">
+  <div class="row-title"><h2 id="exp-title">Research projects</h2><a href="./#research">All research</a></div>
+  <div class="project-strip">
+    <a href="avatars.html#rig"><div class="preview"><svg viewBox="429 0 265 262" aria-hidden="true" focusable="false" style="aspect-ratio:265/262"><image href="assets/img/avatar-heldout.jpg" width="2000" height="603"/></svg><svg viewBox="429 270 265 262" aria-hidden="true" focusable="false" style="aspect-ratio:265/262"><image href="assets/img/avatar-heldout.jpg" width="2000" height="603"/></svg></div><b>My 25-camera avatar</b><span>Rotate the capture rig and inspect seven held-out views.</span></a>
+    <a href="npr.html#findings"><div class="preview walk-print"><img loading="lazy" src="assets/video/npr-poster.jpg" alt="A line drawing of the museum during travel"></div><b>Walking through a sketch</b><span>Explore 8,905 pointing judgments across three ways of moving.</span></a>
+    <a href="confidence.html"><div class="preview"><svg viewBox="1070 33 514 355" aria-hidden="true" focusable="false" style="aspect-ratio:514/355"><image href="assets/img/sc-tsne.jpg" width="1600" height="408"/></svg></div><b>When the model is wrong</b><span>Test three confidence scores on 1,797 digits.</span></a>
+    <a href="eeg.html"><div class="preview"><img loading="lazy" src="lab/chb01-preictal.svg" alt="Six EEG channels from CHB01"></div><b>EEG before a seizure</b><span>Compare shuffled clips with each child’s last event.</span></a>
+  </div>
+</section>
+
+<p class="more-tests"><a href="studies.html">Seven smaller studies in rendering, motion and robotics →</a></p>
 <section class="gallery" id="more">
   <div class="row-title"><h2>More work</h2><a href="automotive/files.html">Technical notes &amp; source files</a></div>
   <div class="list">

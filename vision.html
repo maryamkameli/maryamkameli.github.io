@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Computer vision experiments &middot; Maryam Kameli</title>
+<meta name="description" content="Move the ink in a handwritten digit, compare camera angles in an Unreal gallery and measure parallax in a sunroom.">
+<meta name="author" content="Maryam Kameli">
+
+<script>
+  try {
+    var t = localStorage.getItem("theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101820" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Computer vision experiments">
+<meta property="og:description" content="Move the ink in a handwritten digit, compare camera angles in an Unreal gallery and measure parallax in a sunroom.">
+<meta property="og:url" content="https://maryamkameli.github.io/vision.html">
+<meta property="og:image" content="https://maryamkameli.github.io/automotive/frames/west.jpg">
+<meta property="og:image:alt" content="A view into the sunroom in Unreal Engine.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="canonical" href="https://maryamkameli.github.io/vision.html">
+<link rel="icon" type="image/svg+xml" href="assets/mk-icon.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..650;1,6..72,400..650&amp;family=Source+Sans+3:wght@400..700&amp;display=swap" rel="stylesheet">
+
+<!-- EDIT: bump the ?v= number whenever you change style.css or main.js, so browsers load the new file -->
+<link rel="stylesheet" href="style.css?v=20261217blue">
+<link rel="stylesheet" href="maryam.css?v=20261217type">
+<script defer src="maryam.js?v=20261217blue"></script>
+<link rel="stylesheet" href="studies/studies.css?v=1">
+<link rel="stylesheet" href="research/site.css?v=26d">
+<link rel="stylesheet" href="lab/print.css?v=27b">
+<link rel="stylesheet" href="lab/portfolio.css?v=1">
+<link rel="stylesheet" href="vision/vision.css?v=1">
+<script defer src="vision/digit-model.js?v=1"></script>
+<script defer src="vision/experience.js?v=1"></script>
+</head>
+
+<body class="paper">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-name" href="./" aria-label="Maryam Kameli, home"><img class="monogram" src="assets/mk.svg" width="54" height="32" alt="MK"></a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Site">
+      <a href="./#research">Work</a>
+      <a href="./#publications">Publications</a>
+      <a href="projects.html">Studio</a>
+      <a href="studies.html">Studies</a>
+      <a href="./#news">News</a>
+      <a href="assets/cv.pdf?v=20261217academic">CV</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M4.4 12H2M22 12h-2.4M6.0 6.0 4.3 4.3M19.7 19.7 18 18M18 6.0l1.7-1.7M4.3 19.7 6.0 18"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.2A8.2 8.2 0 0 1 9.8 3.8a8.4 8.4 0 1 0 10.4 10.4z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main"><div class="wrap vision">
+<header class="vintro">
+<a class="back" href="./#confidence">← Selected work</a>
+<h1 class="proj-title">Computer vision experiments</h1>
+<nav aria-label="Experiments"><a href="#position">Digit recognition</a><a href="#ink">Moving the ink</a><a href="#retrieval">Image search</a><a href="#parallax">Parallax</a></nav>
+</header>
+<section id="position" class="vrow">
+<div>
+<p class="tag">01 &nbsp; / &nbsp; Handwriting</p>
+<h2>How does a three become a two?</h2>
+<p>Move this three four pixels to the right. Every bit of ink in this example still fits inside the frame, yet the network calls it a two with a score above 99%.</p>
+<p>To see whether the position was enough to explain the mistake, I moved the center of the ink back to the middle of the image and ran the same network again.</p>
+<p class="hint">Try the other nine digits below the image. I chose one example per class that the network gets right at first and misses four pixels to the right.</p>
+</div>
+<figure>
+<div class="inkbox">
+<div class="trio"><div><span>Original</span><canvas id="ink0" width="28" height="28" aria-label="Original digit"></canvas><b id="guess0"></b><small id="prob0"></small></div><div><span>Shifted</span><canvas id="ink1" width="28" height="28" aria-label="Shifted digit"></canvas><b id="guess1"></b><small id="prob1"></small></div><div><span>Recentered</span><canvas id="ink2" width="28" height="28" aria-label="Recentered digit"></canvas><b id="guess2"></b><small id="prob2"></small></div></div>
+<label class="knob">Shift <input type="range" min="-6" max="6" step="1" value="4" id="dx"><output id="dxval" for="dx">+4 px</output></label>
+<div id="digits" aria-label="Choose a handwritten digit" role="group"></div>
+</div>
+<figcaption id="example-id" aria-live="polite"></figcaption>
+<noscript><img src="vision/three.svg" alt="A three read as a two after a shift. Centering it restores the correct prediction."></noscript>
+</figure>
+</section>
+<section class="vrow results">
+<figure>
+<div class="legend"><span>● &nbsp;As positioned</span><span>┄ &nbsp;After centering</span></div>
+<svg class="scoreline" viewBox="0 0 550 266" role="img" aria-label="Accuracy goes down at the two extremes. Centering the ink keeps accuracy between 98.4 and 98.5 percent."><path d="M62 25h455" stroke="var(--line)"/><text x="51" text-anchor="end" y="30">100%</text><path d="M62 90h455" stroke="var(--line)"/><text x="51" text-anchor="end" y="95">90%</text><path d="M62 155h455" stroke="var(--line)"/><text x="51" text-anchor="end" y="160">80%</text><path d="M62 220h455" stroke="var(--line)"/><text x="51" text-anchor="end" y="225">70%</text><g fill="var(--line-a)"><polyline fill="none" stroke="var(--line-a)" stroke-width="3" points="70,201.15 180,49.7 290,35.4 400,44.5 510,188.15" /><circle cx="70" cy="201.15" r="6"/><circle cx="180" cy="49.7" r="6"/><circle cx="290" cy="35.4" r="6"/><circle cx="400" cy="44.5" r="6"/><circle cx="510" cy="188.15" r="6"/></g><g fill="var(--line-b)"><polyline fill="none" stroke="var(--line-b)" stroke-width="3" points="70,34.75 180,35.4 290,35.4 400,34.75 510,34.75" stroke-dasharray="8 4"/><circle cx="70" cy="34.75" r="4"/><circle cx="180" cy="35.4" r="4"/><circle cx="290" cy="35.4" r="4"/><circle cx="400" cy="34.75" r="4"/><circle cx="510" cy="34.75" r="4"/></g><text x="70" y="253" text-anchor="middle">4 left</text><text x="180" y="253" text-anchor="middle">2 left</text><text x="290" y="253" text-anchor="middle">Original</text><text x="400" y="253" text-anchor="middle">2 right</text><text x="510" y="253" text-anchor="middle">4 right</text></svg>
+<figcaption>Accuracy on the same 1,000 MNIST test images at five horizontal offsets, in pixels. The vertical scale begins at 70%.</figcaption>
+</figure>
+<div>
+<h3>How often did this happen?</h3>
+<p>At the original positions the network missed 16 digits. Four pixels to the right, it missed 251. In 54 of those mistakes, its top score still exceeded 99%. Centering the shifted images brought the error count down to 15.</p>
+<table><thead><tr><th>Position</th><th>As positioned</th><th>Centered</th></tr></thead><tbody><tr><th scope="row">4 left</th><td>72.9%</td><td>98.5%</td></tr><tr><th scope="row">2 left</th><td>96.2%</td><td>98.4%</td></tr><tr><th scope="row">Original</th><td>98.4%</td><td>98.4%</td></tr><tr><th scope="row">2 right</th><td>97.0%</td><td>98.5%</td></tr><tr><th scope="row">4 right</th><td>74.9%</td><td>98.5%</td></tr></tbody></table>
+</div>
+</section>
+<details class="methods"><summary>How I measured it &nbsp; / &nbsp; Data and code</summary>
+<p>I used the first 1,000 samples in test-file order. Shifts fill exposed pixels with zero and discard ink outside the 28 × 28 frame. Centering uses the horizontal mean weighted by pixel intensity, rounded to the nearest whole-pixel shift toward column 13.5. It cannot restore clipped strokes. MNIST digits already tend to sit near the center, so this is a controlled test of position sensitivity. It says little about new handwriting in photographs.</p>
+<p>The browser runs a pretrained convolutional network with two convolution and pooling stages. I implemented its forward pass in JavaScript and divided pixel values by 255. The scores are softmax outputs. A high score alone cannot establish that the prediction is reliable.</p>
+<p>MNIST by Y. LeCun, C. Cortes and C. J. C. Burges. Zero-based test indices are shown above. The classifier weights come from <a href="https://github.com/microsoft/onnxruntime/blob/main/onnxruntime/test/testdata/mnist.onnx">Microsoft ONNX Runtime</a>. The ten examples are selected for illustration only. All 1,000 test cases contribute to each row.</p>
+<p class="links"><a href="vision/positions.csv" download>5,000 predictions</a><a href="vision/digit-model.js" download>Model and inference</a><a href="vision/benchmark.cjs" download>Run with Node</a><a href="https://github.com/fgnt/mnist/blob/master/t10k-images-idx3-ubyte.gz">Test images</a><a href="https://github.com/aimacode/aima-data/blob/master/MNIST/Digits/t10k-labels-idx1-ubyte">Labels</a><a href="confidence.html">Earlier work on confidence</a></p>
+</details>
+
+<section class="vrow" id="ink">
+<div>
+<p class="tag">02 &nbsp; / &nbsp; Correspondence</p>
+<h2>Where does the loop go?</h2>
+<p>Halfway through a fade from six to nine, I can see two loops. What happens if each speck of ink has to find a place in the other digit?</p>
+<p>I sampled 300 points from each digit in proportion to the ink at each pixel. I paired the two sets to minimize the sum of squared travel distances. The points move along straight lines. Follow the loop as you drag the slider.</p>
+<p class="hint">This is a discrete optimal transport example with two known endpoints. There is no learned generator.</p>
+</div>
+<figure>
+<div class="inkbox">
+<div class="inkpair"><div><span>Crossfade</span><canvas width="336" height="336" id="fade" aria-label="Fading between two point sets"></canvas></div><div><span>Transport</span><canvas width="336" height="336" id="flow" aria-label="Matched ink points moving along straight paths"></canvas></div></div>
+<label class="knob">Blend<input type="range" min="0" max="100" id="blend" value="50"><output for="blend" id="blendval">50%</output></label>
+<div class="choices" id="pairs" role="group" aria-label="Choose endpoints"></div></div>
+<figcaption id="travel"></figcaption>
+</figure>
+</section>
+
+<section class="wide" id="retrieval">
+<p class="tag">03 &nbsp; / &nbsp; Image search</p>
+<div class="twocol"><h2>Is it finding the wheel or remembering the shot?</h2>
+<div><p>I used 20 stills from my Unreal gallery as search queries. Some show the same model from nearly the same angle with different lighting. An edge-based search found the right subject 18 times. When I took similar camera setups out of the results, that fell to eight.</p>
+<p>Start with the evening wheel. Hide the other shots from that setup and look at what takes first place.</p></div></div>
+<div class="pickers">
+<label>Query <select id="query"></select></label>
+<label>Compare <select id="metric"><option value="1">Edge directions</option><option value="0">Color</option></select></label>
+<label><input type="checkbox" id="omit"> Hide similar setups</label>
+</div>
+<div id="stills" class="stills"></div>
+<p class="verdict" id="neighbors" aria-live="polite"></p>
+<details class="methods"><summary>How the gallery is grouped &nbsp; / &nbsp; Results</summary>
+<p>I labeled the subject of each image as car, wheel assembly, watch or sunroom. The setup labels group similar camera views. For instance, the three front views of the car form one group. The rear and side views each have their own. These are judgment calls, so I included every grouping in the data.</p>
+<p>Each query excludes itself. For color, I count the 8 × 8 JPEG block means in six bins per RGB channel. For shape, I count unsigned brightness gradients in eight directions across a 6 × 4 grid, weighted by strength. I compare the square roots of normalized histograms by dot product. The score measures similarity. The hit count uses only the first match.</p>
+<table><thead><tr><th>Search rule</th><th>All other views</th><th>Other setups only</th></tr></thead><tbody><tr><th>Color</th><td>17 / 20</td><td>10 / 20</td></tr><tr><th>Edge directions</th><td>18 / 20</td><td>8 / 20</td></tr></tbody></table>
+<p>This is a small, uneven gallery. Removing similar setups changes both the number of candidates and the number of correct options left for each query.</p>
+<p class="links"><a href="vision/gallery.csv" download>All rankings and groups</a><a href="vision/gallery.cjs" download>Recompute rankings</a><a href="projects.html">Unreal gallery</a></p>
+</details>
+</section>
+
+<section class="vrow" id="parallax">
+<div>
+<p class="tag">04 &nbsp; / &nbsp; Camera motion</p>
+<h2>What if the whole sunroom were flat?</h2>
+<p>At the first camera position I can put every point on a single plane and still get exactly the same image coordinates. Once I walk into the room, that shortcut breaks down.</p>
+<p>I placed the plane at the median starting depth of 6.23 m. At the end of the walk the two projections disagree by a median of 12.1 pixels. The largest differences are easier to see along the longer lines.</p>
+<p class="hint">I used 715 estimated 3D points from the <a href="studies.html#reconstruction">Unreal walkthrough</a>. This measures the difference between two geometric models. The separate middle-frame check uses observed image positions.</p>
+</div>
+<figure>
+<div class="map"><canvas id="room" width="1920" height="1080" aria-label="Projected estimates and their displacements when the scene is flattened"></canvas>
+<label class="knob">Walk<input type="range" min="0" max="100" value="100" id="walk"><output id="walkval" for="walk">100%</output></label></div>
+<figcaption id="drift"></figcaption>
+<p class="links"><a href="automotive/frames/walkthrough.mp4">Watch the original</a><a download href="lab/tracks.csv">3D tracks</a><a href="vision/experience.js" download>Interactive figure code</a></p>
+</figure>
+</section>
+<footer class="vnote">These complementary experiments grew out of topics I studied in CSCI 5561 at the University of Minnesota. The examples use public handwriting data and my own rendered scenes.</footer>
+</div></main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p><a href="mailto:kamel026@umn.edu">kamel026@umn.edu</a></p>
+    <p class="footer-links">
+      <a href="./">Home</a>
+      <a href="https://scholar.google.com/citations?user=oxiSefEAAAAJ">Scholar</a>
+      <a href="https://github.com/maryamkameli">GitHub</a>
+    </p>
+    <p class="footer-note">Last updated December 2026</p>
+  </div>
+</footer>
+
+<p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
+<script src="main.js?v=20261216c"></script>
+</body>
+</html>

@@ -82,8 +82,9 @@
     <p class="eyebrow">Selective classification · Machine learning</p>
     <h1 class="proj-title">When should a classifier pass?</h1>
     <p class="standfirst">I asked a classifier to keep the 80% of handwritten digits it was most confident about. It misread three. When I added noise and repeated the test, it misread 206.</p>
-    <p class="proj-links"><a href="#example">Compare scores</a><a href="#cutoff">Fixed cutoff</a><a href="#reproduce">Data &amp; code</a><a href="#result">Medical imaging project</a><a href="#dropout">PyTorch check</a></p>
+    <p class="proj-links"><a href="vision.html">Try the 28 × 28 MNIST experiment</a><a href="#example">Compare scores</a><a href="#cutoff">Fixed cutoff</a><a href="#reproduce">Data &amp; code</a><a href="#result">Medical imaging project</a><a href="#dropout">PyTorch check</a></p>
   </header>
+  <aside style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:34px"><a href="vision.html#position" style="flex:1 1 340px"><img src="vision/three.svg" width="870" height="426" style="display:block;width:100%;height:auto" alt="A shifted three is misclassified as a two."></a><div style="flex:1 1 310px"><h2>Moving the ink</h2><p>The noise test below uses 8 × 8 digits. In a second experiment I kept the handwriting intact and shifted a three across a 28 × 28 frame.</p><a href="vision.html#position">Move the digit and check the prediction →</a></div></aside>
   <section class="proj-section" id="example">
     <h2>Which mistakes survive the cutoff?</h2>
     <div class="case-grid lab">

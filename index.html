@@ -70,7 +70,6 @@
 <link rel="stylesheet" href="research/site.css?v=26d">
 
 
-<script defer src="research/digits.js?v=26d"></script>
 <script defer src="research/graphs.js?v=27b"></script>
 <link rel="stylesheet" href="lab/print.css?v=27b">
 <link rel="stylesheet" href="lab/portfolio.css?v=1">
@@ -145,7 +144,7 @@
 <section class="section" id="research" aria-labelledby="research-h">
   <div class="wrap">
     <div class="work-index"><h2 class="sec-title" id="research-h">Selected work</h2>
-    <nav aria-label="Jump to a project"><a href="#npr">VR locomotion</a><a href="#avatars">Avatars</a><a href="#confidence">Classification</a><a href="#eeg">EEG</a><a href="#reasoning">Reasoning</a></nav></div>
+    <nav aria-label="Jump to a project"><a href="#npr">VR locomotion</a><a href="#avatars">Avatars</a><a href="#confidence">Computer vision</a><a href="#eeg">EEG</a><a href="#reasoning">Reasoning</a></nav></div>
     <article class="feature" id="npr">
       <figure class="wipe" data-wipe>
         <div class="wipe-stage" style="--pos:50%">
@@ -215,19 +214,16 @@
       </div>
     </article>
     <article class="feature" id="confidence">
-      <figure class="digit-figure">
-        <div class="blue-panel">
-          <div class="tabset" role="group" aria-label="Inspect misclassified digits" id="look"><button type="button" aria-pressed="true">What the model saw</button><button type="button" aria-pressed="false">Original digits</button></div>
-          <div id="digit-tray"></div>
-        </div>
-        <figcaption>The 12 most confident errors at noise σ = 0.4. Switch to the originals to check the labels. <a href="confidence.html#reproduce">Data credits</a></figcaption>
+      <figure>
+        <a href="vision.html#position"><img src="vision/three.svg" loading="lazy" width="870" height="426" style="display:block;width:100%;height:auto" alt="A handwritten three turns into a prediction of two when shifted right. Centering it restores the correct answer."></a>
+        <figcaption>One handwritten three, three predictions. <a href="vision.html#position">Try a different digit</a> or move the slider a pixel at a time.</figcaption>
       </figure>
       <div class="feature-copy">
-        <p class="section-kicker">Selective classification · Machine learning</p>
-        <h3><a href="confidence.html">Which mistakes look convincing?</a></h3>
-        <p>I built the evaluation pipeline for a study of medical image classifiers. To see how well confidence holds up under noise, I ran a separate experiment on handwritten digits.</p>
-        <p>I kept the 80% of predictions the model was most confident about. It misread 3 clean digits and 206 noisy ones at σ = 0.4.</p>
-        <div class="reading"><a href="confidence.html#example">Compare scores</a><a href="confidence.html#result">Medical images</a><a href="research/digits.py" download>Python</a></div>
+        <p class="section-kicker">Computer vision · Complementary projects</p>
+        <h3><a href="vision.html">Can four pixels change the answer?</a></h3>
+        <p>A digit classifier read 984 of 1,000 handwritten numbers correctly. I moved each image four pixels to the right and it got 749 right. Centering the ink brought the count back to 985.</p>
+        <p>I also used my Unreal scenes to see how camera position affects image search and the geometry of a room.</p>
+        <div class="reading"><a href="vision.html">Try the experiments</a><a href="vision.html#retrieval">Image search</a><a href="confidence.html#result">Medical imaging</a></div>
       </div>
     </article>
     <article class="feature" id="eeg">

@@ -41,6 +41,8 @@
 .thesis .thesis-section h2 {font-weight:540;line-height:1.16;letter-spacing:-.025em}
 @media(max-width:580px){.thesis .all-scores :is(td,th),.thesis #expanded :is(td,th){padding:9px 3px;font-size:clamp(.8rem,3.67vw,.98rem)}.thesis .cohort-graph .pair-key{font-size:.9rem}}
 </style>
+<link rel="stylesheet" href="lab/forecast.css?v=1">
+<script defer src="lab/forecast.js?v=1"></script>
 </head>
 
 <body class="paper thesis">
@@ -73,12 +75,41 @@
 
 <main id="main"><div class="wrap">
 <header class="thesis-intro">
-  <p class="thesis-label">Bachelor’s thesis · 2021</p>
+  <p class="thesis-label">Bachelor’s thesis · 2021 &nbsp; / &nbsp; Extended analysis</p>
   <h1>EEG before a seizure</h1>
-  <p>Can five seconds of brain activity tell us whether a seizure is less than an hour away?</p>
+  <p class="question">Can an EEG recording warn us an hour ahead? I tested when a personal model helps and how often it raises a false alarm.</p>
   <div class="byline">Maryam Kameli · Electrical Engineering<br>K. N. Toosi University of Technology<span class="advisor">Advised by Ali Khadem</span></div>
-  <div class="cohort-link"><a href="#cohort">Forecasts for 19 children</a> &nbsp; · &nbsp; <a href="#expanded">Compare test splits</a></div>
+  <div class="cohort-link"><a href="#forecast">Explore the forecasts</a> &nbsp; · &nbsp; <a href="#expanded">Compare test splits</a></div>
 </header>
+<section id="forecast" aria-label="Patient-specific forecasting">
+<div id="raster" hidden>
+<div class="chooser"><label>Model <select id="experiment"></select></label><label>Period <select id="subset"><option value="personal">With personal training data</option><option value="all">All 19 children</option><option value="initial">Before personalization</option></select></label></div>
+<div id="numbers" aria-live="polite"></div>
+<p id="sample-size"></p>
+<div class="decision-key"><span>Caught</span><span>Missed</span><span>False alert</span><span>Correctly quiet</span></div>
+<div class="cols"><span>Case</span><span>Eligible decisions in order →</span><span>Caught</span></div>
+<div id="person-rows"></div><p id="case-detail" aria-live="polite"></p>
+</div>
+<p class="forecast-caption">Each mark represents one prediction. Gaps between recordings are omitted. Select a row for the counts. A dash means that no positive window was available in that period.</p>
+<div class="story">
+<div><h2>What changed with personal history?</h2>
+<p>For 14 of the 19 children, I could train a personal classifier on earlier outcomes. The LSTM caught 11 of 23 positive windows from EEG alone. When I added prior seizure timing and time of day, it caught 16 and raised 103 false alerts. Just 16 of its 119 alerts were correct.</p>
+<p>Across all 822 decisions, including those before I could fit a personal classifier, the same approach caught 23 of 44 positive windows and gave 173 false alerts. Its balanced accuracy was 65.0%.</p></div>
+<div><h2>Can the clock explain it?</h2>
+<p>I also ran the timing model without EEG. It caught 14 of the 23 positive windows but gave 137 false alerts.</p><h2>Did it help every child?</h2><p>Only nine children had both kinds of outcome after personalization. Giving each of them equal weight, the LSTM with history averaged 58.8% balanced accuracy, close to the earlier LSTM’s 58.4%. A single positive window determined sensitivity for three of the nine.</p>
+<p>These results are exploratory. I compared several models on the same recordings. A separate cohort would be needed to test whether the improvements hold up.</p></div></div>
+<details><summary>Compare models and inspect the forecasting rules</summary>
+<table><caption>378 decisions with enough prior training data</caption>
+<thead><tr><th>Input and model</th><th>Balanced<br>accuracy</th><th>Caught<br>of 23</th><th>False<br>alerts</th></tr></thead>
+<tbody><tr><th scope="row">LSTM + history</th><td>70.3%</td><td>16</td><td>103</td></tr><tr><th scope="row">BiLSTM + history</th><td>68.7%</td><td>15</td><td>99</td></tr><tr><th scope="row">History only</th><td>61.1%</td><td>14</td><td>137</td></tr><tr><th scope="row">LSTM · EEG</th><td>59.0%</td><td>11</td><td>106</td></tr><tr><th scope="row">BiLSTM · EEG</th><td>50.1%</td><td>6</td><td>92</td></tr><tr><th scope="row">Two-scale LSTM</th><td>52.1%</td><td>6</td><td>78</td></tr><tr><th scope="row">Two-scale BiLSTM</th><td>52.9%</td><td>6</td><td>72</td></tr><tr><th scope="row">Earlier LSTM</th><td>54.6%</td><td>11</td><td>137</td></tr><tr><th scope="row">Earlier BiLSTM</th><td>55.6%</td><td>11</td><td>130</td></tr></tbody></table>
+<p><strong>Target.</strong> At each eligible half hour, the model predicts whether an annotated seizure will start from 60 to under 90 minutes later. A positive window can contain more than one onset. An onset during the intervening hour does not cancel it. Eligibility includes a retrospective check that the recording covers the outcome period.</p>
+<p><strong>Training.</strong> I left each child out in turn, trained on the other 18 and combined three seeds. I used only the child’s earlier decisions whose outcomes were at least 30 minutes past the end of the target window. I required one positive and four negatives for a personal classifier. The BiLSTM reads only the observed EEG in both directions.</p>
+<p><strong>EEG.</strong> I compared an attention model using two time scales with one that learns shared features for eight leads and compares the two hemispheres. For the latter, I masked short segments during pretraining and fitted a regularized logistic classifier to earlier personal examples. Both models use the last three minutes of EEG. The two-scale model also uses up to five earlier snapshots.</p>
+<p><strong>Timing.</strong> A separate logistic model uses earlier annotated seizures that ended at least an hour ago, their frequency and recency, and the time of day. I added its score to half the hyperbolic tangent of the EEG score and issued an alert at zero or above. This assumes earlier seizures were known. The comparison with earlier networks changes both the model and the information available.</p>
+<p><strong>Uncertainty.</strong> Balanced accuracy averages sensitivity and specificity across pooled decisions. The mean by child averages the same score computed separately for each child with both outcomes. For the intervals I resampled children 10,000 times with predictions fixed. These intervals leave out training variation and model selection. The study has no clinical validation.</p>
+</details>
+<div class="sources"><a href="https://colab.research.google.com/github/maryamkameli/maryamkameli.github.io/blob/main/lab/forecasting.ipynb">Run in Colab</a><a href="lab/comparison.csv">Model comparison (CSV)</a><a href="lab/children.csv">Results by case (CSV)</a><a href="#cohort">Earlier models ↓</a><a href="#data">Data source ↓</a></div>
+</section>
 <figure class="traces" data-picker>
   <div class="selectors" role="group" aria-label="Choose a recording" hidden><button type="button" aria-pressed="true" data-show="pre">30 min before onset</button><button type="button" aria-pressed="false" data-show="base">90 min before onset</button></div>
   <div aria-live="polite">
@@ -96,9 +127,9 @@
   </div>
 </section>
 <section class="thesis-section" id="cohort">
-  <h2>Forecasting for all 19 children</h2>
+  <h2>Earlier models across all 19 children</h2>
   <div>
-    <p>What would happen on the first day, before the model had seen any seizures from a child? My earlier analysis left out those decisions. I went back to the recordings and included them.</p>
+    <p>What would happen on the first day, before the model had seen any seizures from a child? To establish a baseline, I kept all eligible decisions, including those made before I could fit a personal classifier.</p>
     <p>Every half hour, I used three minutes of EEG to ask whether a seizure would start 60 to 90 minutes later. Until there was enough history to fit a personal classifier, I used a model trained on the other 18 children.</p>
     <table class="all-scores"><caption>822 decisions across 19 children</caption>
       <thead><tr><th scope="col">Model</th><th scope="col">Balanced<br>accuracy</th><th scope="col">Caught<br>of 44</th><th scope="col">False alerts<br>of 778</th></tr></thead>
@@ -231,7 +262,7 @@
   </div>
 </section>
 <section class="thesis-section" id="one-hour">
-  <h2>Once personal history was available</h2>
+  <h2>Earlier personalized models</h2>
   <div>
     <p>Here I kept only the 378 decisions where a personal classifier was available. At 8:00, for example, the model could see EEG from 7:57 to 8:00. I asked whether a seizure would start between 9:00 and 9:30, even if another seizure occurred in the meantime.</p>
     <table><caption>Personalized forecasts for 14 children</caption><thead><tr><th scope="col">Model</th><th scope="col">Balanced<br>accuracy</th><th scope="col">Caught<br>of 23</th><th scope="col">False alarms<br>of 355</th></tr></thead><tbody>
@@ -271,3 +302,4 @@
 <script src="main.js?v=20261216c"></script>
 </body>
 </html>
+

@@ -1,0 +1,573 @@
+model,group,case,TP,FN,TN,FP,balanced_accuracy
+LSTM + history,personal,chb01,2,1,22,19,0.6016260162601625
+LSTM + history,personal,chb02,0,0,21,1,
+LSTM + history,personal,chb05,3,1,33,17,0.7050000000000001
+LSTM + history,personal,chb06,2,2,48,23,0.5880281690140845
+LSTM + history,personal,chb07,1,0,34,7,0.9146341463414633
+LSTM + history,personal,chb08,0,0,0,1,
+LSTM + history,personal,chb09,0,1,48,19,0.3582089552238806
+LSTM + history,personal,chb12,2,0,0,1,0.5
+LSTM + history,personal,chb14,0,0,1,2,
+LSTM + history,personal,chb15,3,1,9,9,0.625
+LSTM + history,personal,chb16,3,0,0,3,0.5
+LSTM + history,personal,chb20,0,0,9,0,
+LSTM + history,personal,chb22,0,1,12,0,0.5
+LSTM + history,personal,chb23,0,0,15,1,
+BiLSTM + history,personal,chb01,2,1,23,18,0.6138211382113821
+BiLSTM + history,personal,chb02,0,0,21,1,
+BiLSTM + history,personal,chb05,3,1,30,20,0.675
+BiLSTM + history,personal,chb06,2,2,50,21,0.602112676056338
+BiLSTM + history,personal,chb07,1,0,34,7,0.9146341463414633
+BiLSTM + history,personal,chb08,0,0,0,1,
+BiLSTM + history,personal,chb09,0,1,54,13,0.40298507462686567
+BiLSTM + history,personal,chb12,2,0,0,1,0.5
+BiLSTM + history,personal,chb14,0,0,0,3,
+BiLSTM + history,personal,chb15,2,2,8,10,0.4722222222222222
+BiLSTM + history,personal,chb16,3,0,0,3,0.5
+BiLSTM + history,personal,chb20,0,0,9,0,
+BiLSTM + history,personal,chb22,0,1,12,0,0.5
+BiLSTM + history,personal,chb23,0,0,15,1,
+History alone,personal,chb01,1,2,23,18,0.44715447154471544
+History alone,personal,chb02,0,0,21,1,
+History alone,personal,chb05,3,1,34,16,0.7150000000000001
+History alone,personal,chb06,2,2,41,30,0.5387323943661972
+History alone,personal,chb07,1,0,27,14,0.8292682926829269
+History alone,personal,chb08,0,0,0,1,
+History alone,personal,chb09,0,1,33,34,0.2462686567164179
+History alone,personal,chb12,2,0,0,1,0.5
+History alone,personal,chb14,0,0,0,3,
+History alone,personal,chb15,2,2,8,10,0.4722222222222222
+History alone,personal,chb16,3,0,0,3,0.5
+History alone,personal,chb20,0,0,6,3,
+History alone,personal,chb22,0,1,10,2,0.4166666666666667
+History alone,personal,chb23,0,0,15,1,
+LSTM · EEG only,personal,chb01,2,1,20,21,0.5772357723577235
+LSTM · EEG only,personal,chb02,0,0,21,1,
+LSTM · EEG only,personal,chb05,2,2,40,10,0.65
+LSTM · EEG only,personal,chb06,1,3,47,24,0.45598591549295775
+LSTM · EEG only,personal,chb07,1,0,35,6,0.9268292682926829
+LSTM · EEG only,personal,chb08,0,0,1,0,
+LSTM · EEG only,personal,chb09,0,1,36,31,0.26865671641791045
+LSTM · EEG only,personal,chb12,1,1,0,1,0.25
+LSTM · EEG only,personal,chb14,0,0,2,1,
+LSTM · EEG only,personal,chb15,3,1,11,7,0.6805555555555556
+LSTM · EEG only,personal,chb16,1,2,3,0,0.6666666666666666
+LSTM · EEG only,personal,chb20,0,0,9,0,
+LSTM · EEG only,personal,chb22,0,1,10,2,0.4166666666666667
+LSTM · EEG only,personal,chb23,0,0,14,2,
+BiLSTM · EEG only,personal,chb01,2,1,27,14,0.6626016260162602
+BiLSTM · EEG only,personal,chb02,0,0,21,1,
+BiLSTM · EEG only,personal,chb05,1,3,35,15,0.475
+BiLSTM · EEG only,personal,chb06,1,3,55,16,0.5123239436619718
+BiLSTM · EEG only,personal,chb07,0,1,32,9,0.3902439024390244
+BiLSTM · EEG only,personal,chb08,0,0,1,0,
+BiLSTM · EEG only,personal,chb09,0,1,47,20,0.35074626865671643
+BiLSTM · EEG only,personal,chb12,0,2,1,0,0.5
+BiLSTM · EEG only,personal,chb14,0,0,1,2,
+BiLSTM · EEG only,personal,chb15,1,3,7,11,0.3194444444444444
+BiLSTM · EEG only,personal,chb16,1,2,2,1,0.5
+BiLSTM · EEG only,personal,chb20,0,0,9,0,
+BiLSTM · EEG only,personal,chb22,0,1,10,2,0.4166666666666667
+BiLSTM · EEG only,personal,chb23,0,0,15,1,
+Two-scale LSTM,personal,chb01,1,2,26,15,0.483739837398374
+Two-scale LSTM,personal,chb02,0,0,22,0,
+Two-scale LSTM,personal,chb05,0,4,46,4,0.46
+Two-scale LSTM,personal,chb06,2,2,55,16,0.6373239436619718
+Two-scale LSTM,personal,chb07,0,1,32,9,0.3902439024390244
+Two-scale LSTM,personal,chb08,0,0,1,0,
+Two-scale LSTM,personal,chb09,0,1,44,23,0.3283582089552239
+Two-scale LSTM,personal,chb12,1,1,0,1,0.25
+Two-scale LSTM,personal,chb14,0,0,2,1,
+Two-scale LSTM,personal,chb15,1,3,13,5,0.4861111111111111
+Two-scale LSTM,personal,chb16,1,2,0,3,0.16666666666666666
+Two-scale LSTM,personal,chb20,0,0,9,0,
+Two-scale LSTM,personal,chb22,0,1,12,0,0.5
+Two-scale LSTM,personal,chb23,0,0,15,1,
+Two-scale BiLSTM,personal,chb01,1,2,27,14,0.49593495934959353
+Two-scale BiLSTM,personal,chb02,0,0,22,0,
+Two-scale BiLSTM,personal,chb05,0,4,41,9,0.41
+Two-scale BiLSTM,personal,chb06,1,3,57,14,0.5264084507042254
+Two-scale BiLSTM,personal,chb07,0,1,37,4,0.45121951219512196
+Two-scale BiLSTM,personal,chb08,0,0,1,0,
+Two-scale BiLSTM,personal,chb09,0,1,47,20,0.35074626865671643
+Two-scale BiLSTM,personal,chb12,1,1,0,1,0.25
+Two-scale BiLSTM,personal,chb14,0,0,1,2,
+Two-scale BiLSTM,personal,chb15,1,3,14,4,0.5138888888888888
+Two-scale BiLSTM,personal,chb16,2,1,0,3,0.3333333333333333
+Two-scale BiLSTM,personal,chb20,0,0,9,0,
+Two-scale BiLSTM,personal,chb22,0,1,12,0,0.5
+Two-scale BiLSTM,personal,chb23,0,0,15,1,
+Two-scale mean,personal,chb01,1,2,26,15,0.483739837398374
+Two-scale mean,personal,chb02,0,0,22,0,
+Two-scale mean,personal,chb05,0,4,42,8,0.42
+Two-scale mean,personal,chb06,1,3,55,16,0.5123239436619718
+Two-scale mean,personal,chb07,0,1,36,5,0.43902439024390244
+Two-scale mean,personal,chb08,0,0,1,0,
+Two-scale mean,personal,chb09,0,1,48,19,0.3582089552238806
+Two-scale mean,personal,chb12,1,1,0,1,0.25
+Two-scale mean,personal,chb14,0,0,1,2,
+Two-scale mean,personal,chb15,1,3,13,5,0.4861111111111111
+Two-scale mean,personal,chb16,2,1,0,3,0.3333333333333333
+Two-scale mean,personal,chb20,0,0,9,0,
+Two-scale mean,personal,chb22,0,1,12,0,0.5
+Two-scale mean,personal,chb23,0,0,15,1,
+Earlier LSTM,personal,chb01,2,1,18,23,0.5528455284552846
+Earlier LSTM,personal,chb02,0,0,15,7,
+Earlier LSTM,personal,chb05,2,2,35,15,0.6
+Earlier LSTM,personal,chb06,2,2,48,23,0.5880281690140845
+Earlier LSTM,personal,chb07,0,1,21,20,0.25609756097560976
+Earlier LSTM,personal,chb08,0,0,1,0,
+Earlier LSTM,personal,chb09,1,0,40,27,0.7985074626865671
+Earlier LSTM,personal,chb12,0,2,1,0,0.5
+Earlier LSTM,personal,chb14,0,0,0,3,
+Earlier LSTM,personal,chb15,2,2,6,12,0.41666666666666663
+Earlier LSTM,personal,chb16,1,2,3,0,0.6666666666666666
+Earlier LSTM,personal,chb20,0,0,9,0,
+Earlier LSTM,personal,chb22,1,0,9,3,0.875
+Earlier LSTM,personal,chb23,0,0,12,4,
+Earlier BiLSTM,personal,chb01,2,1,25,16,0.6382113821138211
+Earlier BiLSTM,personal,chb02,0,0,18,4,
+Earlier BiLSTM,personal,chb05,1,3,39,11,0.515
+Earlier BiLSTM,personal,chb06,3,1,44,27,0.6848591549295775
+Earlier BiLSTM,personal,chb07,0,1,21,20,0.25609756097560976
+Earlier BiLSTM,personal,chb08,0,0,1,0,
+Earlier BiLSTM,personal,chb09,1,0,30,37,0.7238805970149254
+Earlier BiLSTM,personal,chb12,0,2,1,0,0.5
+Earlier BiLSTM,personal,chb14,0,0,0,3,
+Earlier BiLSTM,personal,chb15,2,2,13,5,0.6111111111111112
+Earlier BiLSTM,personal,chb16,1,2,3,0,0.6666666666666666
+Earlier BiLSTM,personal,chb20,0,0,9,0,
+Earlier BiLSTM,personal,chb22,1,0,8,4,0.8333333333333333
+Earlier BiLSTM,personal,chb23,0,0,13,3,
+Earlier TCN,personal,chb01,2,1,26,15,0.6504065040650406
+Earlier TCN,personal,chb02,0,0,15,7,
+Earlier TCN,personal,chb05,2,2,31,19,0.56
+Earlier TCN,personal,chb06,3,1,47,24,0.7059859154929577
+Earlier TCN,personal,chb07,1,0,22,19,0.7682926829268293
+Earlier TCN,personal,chb08,0,0,0,1,
+Earlier TCN,personal,chb09,0,1,28,39,0.208955223880597
+Earlier TCN,personal,chb12,0,2,1,0,0.5
+Earlier TCN,personal,chb14,0,0,0,3,
+Earlier TCN,personal,chb15,2,2,6,12,0.41666666666666663
+Earlier TCN,personal,chb16,3,0,3,0,1.0
+Earlier TCN,personal,chb20,0,0,9,0,
+Earlier TCN,personal,chb22,1,0,7,5,0.7916666666666667
+Earlier TCN,personal,chb23,0,0,12,4,
+LSTM + history,all,chb01,2,3,24,24,0.45
+LSTM + history,all,chb02,1,0,42,5,0.9468085106382979
+LSTM + history,all,chb03,0,0,21,15,
+LSTM + history,all,chb05,3,2,40,17,0.6508771929824562
+LSTM + history,all,chb06,3,2,49,38,0.5816091954022988
+LSTM + history,all,chb07,1,1,100,7,0.7172897196261683
+LSTM + history,all,chb08,1,0,5,13,0.6388888888888888
+LSTM + history,all,chb09,0,2,79,19,0.4030612244897959
+LSTM + history,all,chb10,0,0,54,7,
+LSTM + history,all,chb11,0,0,41,1,
+LSTM + history,all,chb12,3,2,3,2,0.6
+LSTM + history,all,chb13,0,1,29,0,0.5
+LSTM + history,all,chb14,1,2,2,5,0.30952380952380953
+LSTM + history,all,chb15,3,2,16,9,0.62
+LSTM + history,all,chb16,3,2,15,3,0.7166666666666667
+LSTM + history,all,chb17,0,0,12,2,
+LSTM + history,all,chb20,1,0,20,0,1.0
+LSTM + history,all,chb22,0,2,38,0,0.5
+LSTM + history,all,chb23,1,0,15,6,0.8571428571428572
+BiLSTM + history,all,chb01,2,3,25,23,0.4604166666666667
+BiLSTM + history,all,chb02,1,0,42,5,0.9468085106382979
+BiLSTM + history,all,chb03,0,0,18,18,
+BiLSTM + history,all,chb05,3,2,37,20,0.6245614035087719
+BiLSTM + history,all,chb06,3,2,51,36,0.593103448275862
+BiLSTM + history,all,chb07,1,1,100,7,0.7172897196261683
+BiLSTM + history,all,chb08,1,0,5,13,0.6388888888888888
+BiLSTM + history,all,chb09,0,2,84,14,0.42857142857142855
+BiLSTM + history,all,chb10,0,0,53,8,
+BiLSTM + history,all,chb11,0,0,42,0,
+BiLSTM + history,all,chb12,4,1,3,2,0.7
+BiLSTM + history,all,chb13,0,1,29,0,0.5
+BiLSTM + history,all,chb14,1,2,1,6,0.23809523809523808
+BiLSTM + history,all,chb15,2,3,15,10,0.5
+BiLSTM + history,all,chb16,3,2,15,3,0.7166666666666667
+BiLSTM + history,all,chb17,0,0,12,2,
+BiLSTM + history,all,chb20,1,0,20,0,1.0
+BiLSTM + history,all,chb22,0,2,38,0,0.5
+BiLSTM + history,all,chb23,1,0,15,6,0.8571428571428572
+History alone,all,chb01,1,4,25,23,0.3604166666666667
+History alone,all,chb02,1,0,42,5,0.9468085106382979
+History alone,all,chb03,0,0,22,14,
+History alone,all,chb05,3,2,41,16,0.6596491228070176
+History alone,all,chb06,3,2,41,46,0.535632183908046
+History alone,all,chb07,1,1,93,14,0.6845794392523364
+History alone,all,chb08,1,0,2,16,0.5555555555555556
+History alone,all,chb09,0,2,58,40,0.29591836734693877
+History alone,all,chb10,0,0,54,7,
+History alone,all,chb11,0,0,42,0,
+History alone,all,chb12,3,2,4,1,0.7
+History alone,all,chb13,0,1,29,0,0.5
+History alone,all,chb14,1,2,1,6,0.23809523809523808
+History alone,all,chb15,2,3,15,10,0.5
+History alone,all,chb16,3,2,15,3,0.7166666666666667
+History alone,all,chb17,0,0,11,3,
+History alone,all,chb20,1,0,17,3,0.925
+History alone,all,chb22,0,2,36,2,0.47368421052631576
+History alone,all,chb23,1,0,15,6,0.8571428571428572
+LSTM · EEG only,all,chb01,4,1,21,27,0.61875
+LSTM · EEG only,all,chb02,0,1,35,12,0.3723404255319149
+LSTM · EEG only,all,chb03,0,0,7,29,
+LSTM · EEG only,all,chb05,2,3,47,10,0.612280701754386
+LSTM · EEG only,all,chb06,1,4,57,30,0.4275862068965517
+LSTM · EEG only,all,chb07,2,0,58,49,0.7710280373831775
+LSTM · EEG only,all,chb08,1,0,7,11,0.6944444444444444
+LSTM · EEG only,all,chb09,0,2,65,33,0.33163265306122447
+LSTM · EEG only,all,chb10,0,0,19,42,
+LSTM · EEG only,all,chb11,0,0,22,20,
+LSTM · EEG only,all,chb12,3,2,1,4,0.4
+LSTM · EEG only,all,chb13,1,0,10,19,0.6724137931034483
+LSTM · EEG only,all,chb14,3,0,2,5,0.6428571428571428
+LSTM · EEG only,all,chb15,3,2,16,9,0.62
+LSTM · EEG only,all,chb16,2,3,10,8,0.4777777777777778
+LSTM · EEG only,all,chb17,0,0,4,10,
+LSTM · EEG only,all,chb20,1,0,20,0,1.0
+LSTM · EEG only,all,chb22,0,2,24,14,0.3157894736842105
+LSTM · EEG only,all,chb23,0,1,18,3,0.42857142857142855
+BiLSTM · EEG only,all,chb01,4,1,28,20,0.6916666666666667
+BiLSTM · EEG only,all,chb02,0,1,35,12,0.3723404255319149
+BiLSTM · EEG only,all,chb03,0,0,7,29,
+BiLSTM · EEG only,all,chb05,1,4,42,15,0.46842105263157896
+BiLSTM · EEG only,all,chb06,1,4,67,20,0.4850574712643678
+BiLSTM · EEG only,all,chb07,1,1,54,53,0.5023364485981308
+BiLSTM · EEG only,all,chb08,1,0,7,11,0.6944444444444444
+BiLSTM · EEG only,all,chb09,0,2,74,24,0.37755102040816324
+BiLSTM · EEG only,all,chb10,0,0,19,42,
+BiLSTM · EEG only,all,chb11,0,0,19,23,
+BiLSTM · EEG only,all,chb12,2,3,2,3,0.4
+BiLSTM · EEG only,all,chb13,1,0,11,18,0.6896551724137931
+BiLSTM · EEG only,all,chb14,3,0,1,6,0.5714285714285714
+BiLSTM · EEG only,all,chb15,1,4,10,15,0.30000000000000004
+BiLSTM · EEG only,all,chb16,2,3,8,10,0.4222222222222222
+BiLSTM · EEG only,all,chb17,0,0,2,12,
+BiLSTM · EEG only,all,chb20,1,0,20,0,1.0
+BiLSTM · EEG only,all,chb22,0,2,25,13,0.32894736842105265
+BiLSTM · EEG only,all,chb23,0,1,19,2,0.4523809523809524
+Two-scale LSTM,all,chb01,1,4,29,19,0.40208333333333335
+Two-scale LSTM,all,chb02,0,1,42,5,0.44680851063829785
+Two-scale LSTM,all,chb03,0,0,18,18,
+Two-scale LSTM,all,chb05,0,5,51,6,0.4473684210526316
+Two-scale LSTM,all,chb06,2,3,71,16,0.6080459770114943
+Two-scale LSTM,all,chb07,0,2,79,28,0.3691588785046729
+Two-scale LSTM,all,chb08,0,1,17,1,0.4722222222222222
+Two-scale LSTM,all,chb09,0,2,75,23,0.3826530612244898
+Two-scale LSTM,all,chb10,0,0,29,32,
+Two-scale LSTM,all,chb11,0,0,35,7,
+Two-scale LSTM,all,chb12,2,3,3,2,0.5
+Two-scale LSTM,all,chb13,1,0,20,9,0.8448275862068966
+Two-scale LSTM,all,chb14,3,0,2,5,0.6428571428571428
+Two-scale LSTM,all,chb15,1,4,19,6,0.48
+Two-scale LSTM,all,chb16,2,3,12,6,0.5333333333333333
+Two-scale LSTM,all,chb17,0,0,13,1,
+Two-scale LSTM,all,chb20,0,1,17,3,0.425
+Two-scale LSTM,all,chb22,0,2,15,23,0.19736842105263158
+Two-scale LSTM,all,chb23,0,1,20,1,0.47619047619047616
+Two-scale BiLSTM,all,chb01,1,4,33,15,0.44375
+Two-scale BiLSTM,all,chb02,0,1,41,6,0.43617021276595747
+Two-scale BiLSTM,all,chb03,0,0,11,25,
+Two-scale BiLSTM,all,chb05,0,5,47,10,0.41228070175438597
+Two-scale BiLSTM,all,chb06,1,4,73,14,0.5195402298850574
+Two-scale BiLSTM,all,chb07,0,2,87,20,0.40654205607476634
+Two-scale BiLSTM,all,chb08,0,1,17,1,0.4722222222222222
+Two-scale BiLSTM,all,chb09,0,2,78,20,0.3979591836734694
+Two-scale BiLSTM,all,chb10,0,0,20,41,
+Two-scale BiLSTM,all,chb11,0,0,38,4,
+Two-scale BiLSTM,all,chb12,3,2,4,1,0.7
+Two-scale BiLSTM,all,chb13,0,1,25,4,0.43103448275862066
+Two-scale BiLSTM,all,chb14,3,0,1,6,0.5714285714285714
+Two-scale BiLSTM,all,chb15,1,4,21,4,0.52
+Two-scale BiLSTM,all,chb16,2,3,15,3,0.6166666666666667
+Two-scale BiLSTM,all,chb17,0,0,13,1,
+Two-scale BiLSTM,all,chb20,0,1,17,3,0.425
+Two-scale BiLSTM,all,chb22,0,2,16,22,0.21052631578947367
+Two-scale BiLSTM,all,chb23,0,1,20,1,0.47619047619047616
+Two-scale mean,all,chb01,1,4,29,19,0.40208333333333335
+Two-scale mean,all,chb02,0,1,43,4,0.4574468085106383
+Two-scale mean,all,chb03,0,0,14,22,
+Two-scale mean,all,chb05,0,5,48,9,0.42105263157894735
+Two-scale mean,all,chb06,1,4,71,16,0.5080459770114942
+Two-scale mean,all,chb07,0,2,87,20,0.40654205607476634
+Two-scale mean,all,chb08,0,1,16,2,0.4444444444444444
+Two-scale mean,all,chb09,0,2,79,19,0.4030612244897959
+Two-scale mean,all,chb10,0,0,22,39,
+Two-scale mean,all,chb11,0,0,38,4,
+Two-scale mean,all,chb12,3,2,4,1,0.7
+Two-scale mean,all,chb13,0,1,23,6,0.39655172413793105
+Two-scale mean,all,chb14,3,0,1,6,0.5714285714285714
+Two-scale mean,all,chb15,1,4,19,6,0.48
+Two-scale mean,all,chb16,3,2,15,3,0.7166666666666667
+Two-scale mean,all,chb17,0,0,12,2,
+Two-scale mean,all,chb20,0,1,17,3,0.425
+Two-scale mean,all,chb22,0,2,15,23,0.19736842105263158
+Two-scale mean,all,chb23,0,1,20,1,0.47619047619047616
+Earlier LSTM,all,chb01,3,2,24,24,0.55
+Earlier LSTM,all,chb02,0,1,34,13,0.3617021276595745
+Earlier LSTM,all,chb03,0,0,17,19,
+Earlier LSTM,all,chb05,2,3,42,15,0.5684210526315789
+Earlier LSTM,all,chb06,2,3,60,27,0.5448275862068965
+Earlier LSTM,all,chb07,0,2,58,49,0.27102803738317754
+Earlier LSTM,all,chb08,0,1,12,6,0.3333333333333333
+Earlier LSTM,all,chb09,1,1,65,33,0.5816326530612245
+Earlier LSTM,all,chb10,0,0,35,26,
+Earlier LSTM,all,chb11,0,0,21,21,
+Earlier LSTM,all,chb12,2,3,2,3,0.4
+Earlier LSTM,all,chb13,1,0,15,14,0.7586206896551724
+Earlier LSTM,all,chb14,1,2,3,4,0.38095238095238093
+Earlier LSTM,all,chb15,2,3,13,12,0.46
+Earlier LSTM,all,chb16,1,4,14,4,0.48888888888888893
+Earlier LSTM,all,chb17,0,0,14,0,
+Earlier LSTM,all,chb20,1,0,20,0,1.0
+Earlier LSTM,all,chb22,1,1,34,4,0.6973684210526316
+Earlier LSTM,all,chb23,0,1,16,5,0.38095238095238093
+Earlier BiLSTM,all,chb01,2,3,30,18,0.5125
+Earlier BiLSTM,all,chb02,0,1,31,16,0.32978723404255317
+Earlier BiLSTM,all,chb03,0,0,10,26,
+Earlier BiLSTM,all,chb05,2,3,46,11,0.6035087719298246
+Earlier BiLSTM,all,chb06,4,1,52,35,0.6988505747126437
+Earlier BiLSTM,all,chb07,0,2,59,48,0.2757009345794392
+Earlier BiLSTM,all,chb08,0,1,11,7,0.3055555555555556
+Earlier BiLSTM,all,chb09,1,1,53,45,0.5204081632653061
+Earlier BiLSTM,all,chb10,0,0,18,43,
+Earlier BiLSTM,all,chb11,0,0,24,18,
+Earlier BiLSTM,all,chb12,2,3,2,3,0.4
+Earlier BiLSTM,all,chb13,1,0,16,13,0.7758620689655172
+Earlier BiLSTM,all,chb14,3,0,2,5,0.6428571428571428
+Earlier BiLSTM,all,chb15,2,3,20,5,0.6000000000000001
+Earlier BiLSTM,all,chb16,1,4,16,2,0.5444444444444444
+Earlier BiLSTM,all,chb17,0,0,14,0,
+Earlier BiLSTM,all,chb20,1,0,20,0,1.0
+Earlier BiLSTM,all,chb22,1,1,34,4,0.6973684210526316
+Earlier BiLSTM,all,chb23,0,1,17,4,0.40476190476190477
+Earlier TCN,all,chb01,3,2,27,21,0.58125
+Earlier TCN,all,chb02,0,1,28,19,0.2978723404255319
+Earlier TCN,all,chb03,0,0,13,23,
+Earlier TCN,all,chb05,3,2,36,21,0.6157894736842104
+Earlier TCN,all,chb06,3,2,61,26,0.6505747126436782
+Earlier TCN,all,chb07,2,0,45,62,0.7102803738317757
+Earlier TCN,all,chb08,0,1,10,8,0.2777777777777778
+Earlier TCN,all,chb09,0,2,53,45,0.27040816326530615
+Earlier TCN,all,chb10,0,0,22,39,
+Earlier TCN,all,chb11,0,0,10,32,
+Earlier TCN,all,chb12,2,3,2,3,0.4
+Earlier TCN,all,chb13,1,0,13,16,0.7241379310344828
+Earlier TCN,all,chb14,2,1,2,5,0.47619047619047616
+Earlier TCN,all,chb15,2,3,13,12,0.46
+Earlier TCN,all,chb16,4,1,14,4,0.788888888888889
+Earlier TCN,all,chb17,0,0,10,4,
+Earlier TCN,all,chb20,1,0,18,2,0.95
+Earlier TCN,all,chb22,1,1,30,8,0.6447368421052632
+Earlier TCN,all,chb23,0,1,14,7,0.3333333333333333
+LSTM + history,initial,chb01,0,2,2,5,0.14285714285714285
+LSTM + history,initial,chb02,1,0,21,4,0.9199999999999999
+LSTM + history,initial,chb03,0,0,21,15,
+LSTM + history,initial,chb05,0,1,7,0,0.5
+LSTM + history,initial,chb06,1,0,1,15,0.53125
+LSTM + history,initial,chb07,0,1,66,0,0.5
+LSTM + history,initial,chb08,1,0,5,12,0.6470588235294118
+LSTM + history,initial,chb09,0,1,31,0,0.5
+LSTM + history,initial,chb10,0,0,54,7,
+LSTM + history,initial,chb11,0,0,41,1,
+LSTM + history,initial,chb12,1,2,3,1,0.5416666666666666
+LSTM + history,initial,chb13,0,1,29,0,0.5
+LSTM + history,initial,chb14,1,2,1,3,0.29166666666666663
+LSTM + history,initial,chb15,0,1,7,0,0.5
+LSTM + history,initial,chb16,0,2,15,0,0.5
+LSTM + history,initial,chb17,0,0,12,2,
+LSTM + history,initial,chb20,1,0,11,0,1.0
+LSTM + history,initial,chb22,0,1,26,0,0.5
+LSTM + history,initial,chb23,1,0,0,5,0.5
+BiLSTM + history,initial,chb01,0,2,2,5,0.14285714285714285
+BiLSTM + history,initial,chb02,1,0,21,4,0.9199999999999999
+BiLSTM + history,initial,chb03,0,0,18,18,
+BiLSTM + history,initial,chb05,0,1,7,0,0.5
+BiLSTM + history,initial,chb06,1,0,1,15,0.53125
+BiLSTM + history,initial,chb07,0,1,66,0,0.5
+BiLSTM + history,initial,chb08,1,0,5,12,0.6470588235294118
+BiLSTM + history,initial,chb09,0,1,30,1,0.4838709677419355
+BiLSTM + history,initial,chb10,0,0,53,8,
+BiLSTM + history,initial,chb11,0,0,42,0,
+BiLSTM + history,initial,chb12,2,1,3,1,0.7083333333333333
+BiLSTM + history,initial,chb13,0,1,29,0,0.5
+BiLSTM + history,initial,chb14,1,2,1,3,0.29166666666666663
+BiLSTM + history,initial,chb15,0,1,7,0,0.5
+BiLSTM + history,initial,chb16,0,2,15,0,0.5
+BiLSTM + history,initial,chb17,0,0,12,2,
+BiLSTM + history,initial,chb20,1,0,11,0,1.0
+BiLSTM + history,initial,chb22,0,1,26,0,0.5
+BiLSTM + history,initial,chb23,1,0,0,5,0.5
+History alone,initial,chb01,0,2,2,5,0.14285714285714285
+History alone,initial,chb02,1,0,21,4,0.9199999999999999
+History alone,initial,chb03,0,0,22,14,
+History alone,initial,chb05,0,1,7,0,0.5
+History alone,initial,chb06,1,0,0,16,0.5
+History alone,initial,chb07,0,1,66,0,0.5
+History alone,initial,chb08,1,0,2,15,0.5588235294117647
+History alone,initial,chb09,0,1,25,6,0.4032258064516129
+History alone,initial,chb10,0,0,54,7,
+History alone,initial,chb11,0,0,42,0,
+History alone,initial,chb12,1,2,4,0,0.6666666666666666
+History alone,initial,chb13,0,1,29,0,0.5
+History alone,initial,chb14,1,2,1,3,0.29166666666666663
+History alone,initial,chb15,0,1,7,0,0.5
+History alone,initial,chb16,0,2,15,0,0.5
+History alone,initial,chb17,0,0,11,3,
+History alone,initial,chb20,1,0,11,0,1.0
+History alone,initial,chb22,0,1,26,0,0.5
+History alone,initial,chb23,1,0,0,5,0.5
+LSTM · EEG only,initial,chb01,2,0,1,6,0.5714285714285714
+LSTM · EEG only,initial,chb02,0,1,14,11,0.28
+LSTM · EEG only,initial,chb03,0,0,7,29,
+LSTM · EEG only,initial,chb05,0,1,7,0,0.5
+LSTM · EEG only,initial,chb06,0,1,10,6,0.3125
+LSTM · EEG only,initial,chb07,1,0,23,43,0.6742424242424243
+LSTM · EEG only,initial,chb08,1,0,6,11,0.6764705882352942
+LSTM · EEG only,initial,chb09,0,1,29,2,0.46774193548387094
+LSTM · EEG only,initial,chb10,0,0,19,42,
+LSTM · EEG only,initial,chb11,0,0,22,20,
+LSTM · EEG only,initial,chb12,2,1,1,3,0.4583333333333333
+LSTM · EEG only,initial,chb13,1,0,10,19,0.6724137931034483
+LSTM · EEG only,initial,chb14,3,0,0,4,0.5
+LSTM · EEG only,initial,chb15,0,1,5,2,0.35714285714285715
+LSTM · EEG only,initial,chb16,1,1,7,8,0.48333333333333334
+LSTM · EEG only,initial,chb17,0,0,4,10,
+LSTM · EEG only,initial,chb20,1,0,11,0,1.0
+LSTM · EEG only,initial,chb22,0,1,14,12,0.2692307692307692
+LSTM · EEG only,initial,chb23,0,1,4,1,0.4
+BiLSTM · EEG only,initial,chb01,2,0,1,6,0.5714285714285714
+BiLSTM · EEG only,initial,chb02,0,1,14,11,0.28
+BiLSTM · EEG only,initial,chb03,0,0,7,29,
+BiLSTM · EEG only,initial,chb05,0,1,7,0,0.5
+BiLSTM · EEG only,initial,chb06,0,1,12,4,0.375
+BiLSTM · EEG only,initial,chb07,1,0,22,44,0.6666666666666666
+BiLSTM · EEG only,initial,chb08,1,0,6,11,0.6764705882352942
+BiLSTM · EEG only,initial,chb09,0,1,27,4,0.43548387096774194
+BiLSTM · EEG only,initial,chb10,0,0,19,42,
+BiLSTM · EEG only,initial,chb11,0,0,19,23,
+BiLSTM · EEG only,initial,chb12,2,1,1,3,0.4583333333333333
+BiLSTM · EEG only,initial,chb13,1,0,11,18,0.6896551724137931
+BiLSTM · EEG only,initial,chb14,3,0,0,4,0.5
+BiLSTM · EEG only,initial,chb15,0,1,3,4,0.21428571428571427
+BiLSTM · EEG only,initial,chb16,1,1,6,9,0.45
+BiLSTM · EEG only,initial,chb17,0,0,2,12,
+BiLSTM · EEG only,initial,chb20,1,0,11,0,1.0
+BiLSTM · EEG only,initial,chb22,0,1,15,11,0.28846153846153844
+BiLSTM · EEG only,initial,chb23,0,1,4,1,0.4
+Two-scale LSTM,initial,chb01,0,2,3,4,0.21428571428571427
+Two-scale LSTM,initial,chb02,0,1,20,5,0.4
+Two-scale LSTM,initial,chb03,0,0,18,18,
+Two-scale LSTM,initial,chb05,0,1,5,2,0.35714285714285715
+Two-scale LSTM,initial,chb06,0,1,16,0,0.5
+Two-scale LSTM,initial,chb07,0,1,47,19,0.3560606060606061
+Two-scale LSTM,initial,chb08,0,1,16,1,0.47058823529411764
+Two-scale LSTM,initial,chb09,0,1,31,0,0.5
+Two-scale LSTM,initial,chb10,0,0,29,32,
+Two-scale LSTM,initial,chb11,0,0,35,7,
+Two-scale LSTM,initial,chb12,1,2,3,1,0.5416666666666666
+Two-scale LSTM,initial,chb13,1,0,20,9,0.8448275862068966
+Two-scale LSTM,initial,chb14,3,0,0,4,0.5
+Two-scale LSTM,initial,chb15,0,1,6,1,0.42857142857142855
+Two-scale LSTM,initial,chb16,1,1,12,3,0.65
+Two-scale LSTM,initial,chb17,0,0,13,1,
+Two-scale LSTM,initial,chb20,0,1,8,3,0.36363636363636365
+Two-scale LSTM,initial,chb22,0,1,3,23,0.057692307692307696
+Two-scale LSTM,initial,chb23,0,1,5,0,0.5
+Two-scale BiLSTM,initial,chb01,0,2,6,1,0.42857142857142855
+Two-scale BiLSTM,initial,chb02,0,1,19,6,0.38
+Two-scale BiLSTM,initial,chb03,0,0,11,25,
+Two-scale BiLSTM,initial,chb05,0,1,6,1,0.42857142857142855
+Two-scale BiLSTM,initial,chb06,0,1,16,0,0.5
+Two-scale BiLSTM,initial,chb07,0,1,50,16,0.3787878787878788
+Two-scale BiLSTM,initial,chb08,0,1,16,1,0.47058823529411764
+Two-scale BiLSTM,initial,chb09,0,1,31,0,0.5
+Two-scale BiLSTM,initial,chb10,0,0,20,41,
+Two-scale BiLSTM,initial,chb11,0,0,38,4,
+Two-scale BiLSTM,initial,chb12,2,1,4,0,0.8333333333333333
+Two-scale BiLSTM,initial,chb13,0,1,25,4,0.43103448275862066
+Two-scale BiLSTM,initial,chb14,3,0,0,4,0.5
+Two-scale BiLSTM,initial,chb15,0,1,7,0,0.5
+Two-scale BiLSTM,initial,chb16,0,2,15,0,0.5
+Two-scale BiLSTM,initial,chb17,0,0,13,1,
+Two-scale BiLSTM,initial,chb20,0,1,8,3,0.36363636363636365
+Two-scale BiLSTM,initial,chb22,0,1,4,22,0.07692307692307693
+Two-scale BiLSTM,initial,chb23,0,1,5,0,0.5
+Two-scale mean,initial,chb01,0,2,3,4,0.21428571428571427
+Two-scale mean,initial,chb02,0,1,21,4,0.42
+Two-scale mean,initial,chb03,0,0,14,22,
+Two-scale mean,initial,chb05,0,1,6,1,0.42857142857142855
+Two-scale mean,initial,chb06,0,1,16,0,0.5
+Two-scale mean,initial,chb07,0,1,51,15,0.38636363636363635
+Two-scale mean,initial,chb08,0,1,15,2,0.4411764705882353
+Two-scale mean,initial,chb09,0,1,31,0,0.5
+Two-scale mean,initial,chb10,0,0,22,39,
+Two-scale mean,initial,chb11,0,0,38,4,
+Two-scale mean,initial,chb12,2,1,4,0,0.8333333333333333
+Two-scale mean,initial,chb13,0,1,23,6,0.39655172413793105
+Two-scale mean,initial,chb14,3,0,0,4,0.5
+Two-scale mean,initial,chb15,0,1,6,1,0.42857142857142855
+Two-scale mean,initial,chb16,1,1,15,0,0.75
+Two-scale mean,initial,chb17,0,0,12,2,
+Two-scale mean,initial,chb20,0,1,8,3,0.36363636363636365
+Two-scale mean,initial,chb22,0,1,3,23,0.057692307692307696
+Two-scale mean,initial,chb23,0,1,5,0,0.5
+Earlier LSTM,initial,chb01,1,1,6,1,0.6785714285714286
+Earlier LSTM,initial,chb02,0,1,19,6,0.38
+Earlier LSTM,initial,chb03,0,0,17,19,
+Earlier LSTM,initial,chb05,0,1,7,0,0.5
+Earlier LSTM,initial,chb06,0,1,12,4,0.375
+Earlier LSTM,initial,chb07,0,1,37,29,0.2803030303030303
+Earlier LSTM,initial,chb08,0,1,11,6,0.3235294117647059
+Earlier LSTM,initial,chb09,0,1,25,6,0.4032258064516129
+Earlier LSTM,initial,chb10,0,0,35,26,
+Earlier LSTM,initial,chb11,0,0,21,21,
+Earlier LSTM,initial,chb12,2,1,1,3,0.4583333333333333
+Earlier LSTM,initial,chb13,1,0,15,14,0.7586206896551724
+Earlier LSTM,initial,chb14,1,2,3,1,0.5416666666666666
+Earlier LSTM,initial,chb15,0,1,7,0,0.5
+Earlier LSTM,initial,chb16,0,2,11,4,0.36666666666666664
+Earlier LSTM,initial,chb17,0,0,14,0,
+Earlier LSTM,initial,chb20,1,0,11,0,1.0
+Earlier LSTM,initial,chb22,0,1,25,1,0.4807692307692308
+Earlier LSTM,initial,chb23,0,1,4,1,0.4
+Earlier BiLSTM,initial,chb01,0,2,5,2,0.35714285714285715
+Earlier BiLSTM,initial,chb02,0,1,13,12,0.26
+Earlier BiLSTM,initial,chb03,0,0,10,26,
+Earlier BiLSTM,initial,chb05,1,0,7,0,1.0
+Earlier BiLSTM,initial,chb06,1,0,8,8,0.75
+Earlier BiLSTM,initial,chb07,0,1,38,28,0.2878787878787879
+Earlier BiLSTM,initial,chb08,0,1,10,7,0.29411764705882354
+Earlier BiLSTM,initial,chb09,0,1,23,8,0.3709677419354839
+Earlier BiLSTM,initial,chb10,0,0,18,43,
+Earlier BiLSTM,initial,chb11,0,0,24,18,
+Earlier BiLSTM,initial,chb12,2,1,1,3,0.4583333333333333
+Earlier BiLSTM,initial,chb13,1,0,16,13,0.7758620689655172
+Earlier BiLSTM,initial,chb14,3,0,2,2,0.75
+Earlier BiLSTM,initial,chb15,0,1,7,0,0.5
+Earlier BiLSTM,initial,chb16,0,2,13,2,0.43333333333333335
+Earlier BiLSTM,initial,chb17,0,0,14,0,
+Earlier BiLSTM,initial,chb20,1,0,11,0,1.0
+Earlier BiLSTM,initial,chb22,0,1,26,0,0.5
+Earlier BiLSTM,initial,chb23,0,1,4,1,0.4
+Earlier TCN,initial,chb01,1,1,1,6,0.3214285714285714
+Earlier TCN,initial,chb02,0,1,13,12,0.26
+Earlier TCN,initial,chb03,0,0,13,23,
+Earlier TCN,initial,chb05,1,0,5,2,0.8571428571428572
+Earlier TCN,initial,chb06,0,1,14,2,0.4375
+Earlier TCN,initial,chb07,1,0,23,43,0.6742424242424243
+Earlier TCN,initial,chb08,0,1,10,7,0.29411764705882354
+Earlier TCN,initial,chb09,0,1,25,6,0.4032258064516129
+Earlier TCN,initial,chb10,0,0,22,39,
+Earlier TCN,initial,chb11,0,0,10,32,
+Earlier TCN,initial,chb12,2,1,1,3,0.4583333333333333
+Earlier TCN,initial,chb13,1,0,13,16,0.7241379310344828
+Earlier TCN,initial,chb14,2,1,2,2,0.5833333333333333
+Earlier TCN,initial,chb15,0,1,7,0,0.5
+Earlier TCN,initial,chb16,1,1,11,4,0.6166666666666667
+Earlier TCN,initial,chb17,0,0,10,4,
+Earlier TCN,initial,chb20,1,0,9,2,0.9090909090909092
+Earlier TCN,initial,chb22,0,1,23,3,0.4423076923076923
+Earlier TCN,initial,chb23,0,1,2,3,0.2

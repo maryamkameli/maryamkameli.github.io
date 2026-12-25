@@ -1,0 +1,38 @@
+.paper .wrap.vision{max-width:1160px;padding-top:24px}
+.vision .vintro h1{font-size:clamp(2.18rem,4.1vw,3.9rem);margin:17px 0 24px}
+.vision .field{margin:0 0 24px}
+.vision #screen{position:relative;aspect-ratio:16/9;overflow:hidden;cursor:ew-resize;touch-action:pan-y;background:#11212b}
+#screen img,#screen canvas{position:absolute;inset:0}
+#screen #reveal{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;pointer-events:none}
+#screen:focus-within{outline:3px solid var(--accent);outline-offset:3px}
+#lens{position:absolute;left:48%;top:0;bottom:0;width:2px;background:#faf8ed;box-shadow:0 0 6px #131b3366;pointer-events:none}
+#lens span{display:grid;place-items:center;position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);height:42px;width:42px;border-radius:100%;background:#faf8ed;color:#102733;font:600 19px/1 Arial}
+.vision .strip{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 22px;background:#101f2c;color:#fff9e8;padding:13px 20px 15px;font:500 1rem/1.4 var(--font-body);font-variant-numeric:tabular-nums}
+.vision .strip label,.vision .stops{display:flex;gap:12px;align-items:center}
+.vision .strip label:has(#extent){flex:1;max-width:430px}
+.vision .strip #extent{flex:1;width:90px;min-width:70px;accent-color:#80d4d8}
+.vision .strip output{color:#f6cf8b;min-width:4em;text-align:right;font:inherit}
+.vision .strip button{background:none;color:inherit;border:none;border-bottom:1px solid #7d8f98;font:inherit;padding:3px 0;cursor:pointer}
+.vision .strip button:hover,.vision .strip button:focus-visible{color:#83e7eb}
+.vision .field figcaption,.vision #error-map figcaption{font-size:1.055rem;margin-top:14px;max-width:86ch}
+.vision .field figcaption strong{color:var(--ink);font-weight:600}
+.vision .field details{margin:6px 0 17px}
+.vision .field details p{max-width:80ch}
+.vision #error-map{margin:0 0 45px;scroll-margin-top:92px}
+.vision #ledger{background:#101f2c;padding:0;cursor:crosshair}
+.vision .strip select{background:#101f2c;color:#f5f6ed;border:1px solid #80929d;font:inherit;padding:3px 6px}
+.vision .strip input[type=checkbox]{width:17px;height:17px;accent-color:#77b9cb}
+.vision #mistakes{font-size:1.23rem;color:#ffbc8e;font-weight:530}
+.vision #sample-info{padding:10px 2% 16px;background:#101f2c;color:#cde8ef;font-variant-numeric:tabular-nums;font-size:.97rem}
+.vision #position .trio canvas{image-rendering:pixelated}
+.vision #ledger{box-sizing:border-box;width:100%}
+.vision .vintro nav{margin-top:22px;padding-top:17px;border-top:1px solid var(--line)}
+.vision .vintro nav a{font-size:1rem}
+.vision .vintro .field a{font-size:inherit}
+@media(max-width:650px){.vision .strip{font-size:.93rem;padding:10px 12px}.vision .strip label:has(#extent){flex-basis:100%}.vision #mistakes{flex-basis:100%}.vision #sample-info{font-size:.85rem}.vision .field figcaption,.vision #error-map figcaption{font-size:.98rem}#lens span{height:31px;width:31px;font-size:15px}.vision .vintro nav{gap:8px 17px}}
+.vision #motion{scroll-margin-top:84px}
+.vision #examples:not([hidden]){display:flex;justify-content:center;gap:clamp(12px,6vw,60px);background:#101f2c;padding:15px 0 4px}
+.vision #examples canvas{image-rendering:pixelated;width:clamp(63px,17vw,100px);margin:0 auto 7px}
+.vision #examples span{display:block;font-size:clamp(.8rem,3.5vw,1.02rem);text-align:center;font-variant-numeric:tabular-nums}
+.vision #sample-info{text-align:center}
+.vision #ledger:focus-visible {outline:2px solid #86dcf0;outline-offset:-2px}

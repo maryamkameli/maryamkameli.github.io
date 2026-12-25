@@ -23,8 +23,8 @@
 <meta property="og:title" content="Computer vision experiments">
 <meta property="og:description" content="Move the ink in a handwritten digit, compare camera angles in an Unreal gallery and measure parallax in a sunroom.">
 <meta property="og:url" content="https://maryamkameli.github.io/vision.html">
-<meta property="og:image" content="https://maryamkameli.github.io/automotive/frames/west.jpg">
-<meta property="og:image:alt" content="A view into the sunroom in Unreal Engine.">
+<meta property="og:image" content="https://maryamkameli.github.io/vision/sunroom.webp">
+<meta property="og:image:alt" content="Tracked corners over a sunroom rendered in Unreal Engine.">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://maryamkameli.github.io/vision.html">
@@ -42,6 +42,8 @@
 <script defer src="vision/digit-model.js?v=1"></script>
 <script defer src="vision/experience.js?v=3"></script>
 <link rel="stylesheet" href="assets/type.css?v=1">
+<link rel="stylesheet" href="vision/field.css?v=1">
+<script defer src="vision/field.js?v=1"></script>
 </head>
 
 <body class="paper">
@@ -76,7 +78,19 @@
 <header class="vintro">
 <a class="back" href="./#research">← Selected work</a>
 <h1 class="proj-title">Computer vision experiments</h1>
-<nav aria-label="Experiments"><a href="#position">Digit recognition</a><a href="#draw">Draw a digit</a><a href="#ink">Moving the ink</a><a href="#retrieval">Image search</a><a href="#parallax">Parallax</a><a href="capture.html">25-camera capture ↗</a></nav>
+<figure class="field" id="motion">
+<div id="screen">
+<img id="camera-negative" width="1920" height="1080" src="vision/frame0.jpg" alt="First frame of the Unreal walkthrough, facing a green sofa and a wall of timber slats.">
+<canvas width="1920" height="1080" id="viewfinder" aria-label="Drag the divider to compare the first video frame with the tracked corners over the next 2.5 seconds."></canvas>
+<span id="lens" aria-hidden="true"><span>‹ &nbsp; ›</span></span>
+<input id="reveal" type="range" min="0" max="100" value="48" aria-label="How much of the original image to reveal">
+</div>
+<div class="strip"><div class="stops" aria-label="Display mode"><button type="button" id="show-photo">Frame</button><button type="button" id="show-both">Split</button><button type="button" id="show-tracks">Tracks</button></div>
+<label>Elapsed <input type="range" min="0" max="6" value="6" id="extent"><output id="frames-out" for="extent">2.50 s</output></label></div>
+<figcaption><strong id="track-label">586 paths through the sunroom.</strong> Drag across the frame to reveal the edges. Each trail ends at a tracked corner. Gold marks a displacement over 20 pixels. Blue marks 20 pixels or less.</figcaption>
+<details class="methods"><summary>How I tracked the camera move</summary><p>I started with corners in the first frame of my Unreal walkthrough. Every ten frames I tracked each corner forward and back with Lucas–Kanade optical flow. I rejected a track if the return trip missed by a pixel or more. Of the 3,645 that survived 2.5 seconds, I display one per occupied 33-pixel grid cell. The edges come from a Sobel filter on the first frame. The longer <a href="#parallax">parallax experiment</a> uses a different set of tracks.</p><p><a href="automotive/frames/walkthrough.mp4">Original walkthrough</a> · <a href="vision/track.py">Tracking code</a> · <a href="vision/paths.json">Coordinates</a></p></details>
+</figure>
+<nav aria-label="Experiments"><a href="#position">Digit recognition</a><a href="#error-map">Error map</a><a href="#draw">Draw a digit</a><a href="#ink">Moving the ink</a><a href="#retrieval">Image search</a><a href="#parallax">Parallax</a><a href="capture.html">25-camera capture ↗</a></nav>
 </header>
 <section id="position" class="vrow">
 <div>
@@ -117,6 +131,14 @@
 <table><thead><tr><th>Position</th><th>As positioned</th><th>Centered</th></tr></thead><tbody><tr><th scope="row">4 left</th><td>72.9%</td><td>98.5%</td></tr><tr><th scope="row">2 left</th><td>96.2%</td><td>98.4%</td></tr><tr><th scope="row">Original</th><td>98.4%</td><td>98.4%</td></tr><tr><th scope="row">2 right</th><td>97.0%</td><td>98.5%</td></tr><tr><th scope="row">4 right</th><td>74.9%</td><td>98.5%</td></tr></tbody></table>
 </div>
 </section>
+<figure id="error-map">
+<div class="strip"><strong id="mistakes">251 errors in 1,000 images</strong><label>Shift <select id="shift-ledger"><option value="-4">4 left</option><option value="-2">2 left</option><option value="0">None</option><option value="2">2 right</option><option value="4" selected>4 right</option></select></label><label><input type="checkbox" id="align-ledger"> Center the ink</label></div>
+<canvas id="ledger" tabindex="0" width="1000" height="400" aria-label="One point per test image. Orange crosses are wrong predictions. Use arrow keys to inspect individual predictions."></canvas>
+<div id="examples" hidden aria-hidden="true"><div><canvas id="tile0" width="28" height="28"></canvas><span id="value0"></span></div><div><canvas id="tile1" width="28" height="28"></canvas><span id="value1"></span></div><div><canvas id="tile2" width="28" height="28"></canvas><span id="value2"></span></div></div>
+<div id="sample-info" aria-live="polite"></div>
+<figcaption>One mark for each test image, in file order. Crosses are mistakes. Select “Center the ink” to see which ones disappear. Tap a point or use the arrow keys to compare the original handwriting with the shifted and centered versions.</figcaption>
+</figure>
+
 <details class="methods"><summary>How I measured it &nbsp; / &nbsp; Data and code</summary>
 <p>I used the first 1,000 samples in test-file order. Shifts fill exposed pixels with zero and discard ink outside the 28 × 28 frame. Centering uses the horizontal mean weighted by pixel intensity, rounded to the nearest whole-pixel shift toward column 13.5. It cannot restore clipped strokes. MNIST digits already tend to sit near the center, so this is a controlled test of position sensitivity. It says little about new handwriting in photographs.</p>
 <p>The browser runs a pretrained convolutional network with two convolution and pooling stages. I implemented its forward pass in JavaScript and divided pixel values by 255. The scores are softmax outputs. A high score alone cannot establish that the prediction is reliable.</p>
@@ -198,3 +220,4 @@
 <script src="main.js?v=20261216c"></script>
 </body>
 </html>
+

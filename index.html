@@ -229,19 +229,19 @@
     <a href="vision.html#motion"><img src="vision/sunroom.webp" alt="Tracked corners in the sunroom" loading="lazy">Tracking a camera move</a>
     <a href="studies.html#motion"><img src="assets/video/mocap-smoothing-poster.jpg" alt="Pose tracks" loading="lazy">Predicting a dancer’s pose</a></div>
     <p><a href="studies.html">See all seven experiments →</a></p></section>
-    <nav class="reading related" aria-label="Other projects"><a href="#quest-room">Quest Pro experiment</a><a href="demos/raytracer/">Interactive ray tracer</a><a id="confidence" href="vision.html">Computer vision experiments</a><a id="graphics" href="projects.html">All projects</a><a href="#engineering">Robotics &amp; engineering</a></nav>
+    <nav class="reading related" aria-label="Other projects"><a href="#quest-room">Quest Pro experiment</a><a href="demos/raytracer/">Interactive ray tracer</a><a id="confidence" href="vision.html">Computer vision experiments</a><a href="eeg.html">EEG forecasting</a><a id="graphics" href="projects.html">All projects</a><a href="#engineering">Robotics &amp; engineering</a></nav>
     <details class="archive"><summary>Machine learning and EEG</summary>
     <article class="feature" id="eeg">
       <figure class="signal">
-        <a href="eeg.html"><img src="lab/chb01-preictal.svg" width="1450" height="645" loading="lazy" alt="Six EEG channels from the same five seconds, about 30 minutes before seizure onset"></a>
-        <figcaption>Five seconds from <a href="eeg.html#data">CHB-MIT, PhysioNet</a> · CHB01 · 256 Hz</figcaption>
+        <a href="eeg.html"><img src="lab/chb01-decision.svg" width="616" height="399" loading="lazy" alt="Eight EEG leads in the last two seconds before a CHB01 forecast"></a>
+        <figcaption>Two seconds from <a href="eeg.html#data">CHB-MIT, PhysioNet</a> · CHB01 · 256 Hz</figcaption>
       </figure>
       <div class="feature-copy">
         <p class="section-kicker">Bachelor’s thesis · 2021</p>
-        <h3><a href="eeg.html">EEG before a seizure</a></h3>
-        <p>For my thesis, I trained four networks to recognize EEG clips from the hour before a seizure. How much did the results depend on which clips I used for testing?</p>
-        <p>I extended the analysis to 19 children. For the 18 with matched control recordings, the BiLSTM averaged 88.1% on shuffled clips and 58.2% on a later seizure. For advance warnings, the LSTM with seizure history caught 16 of 23 positive windows after personalization, with 103 false alerts.</p>
-        <div class="reading"><a href="eeg.html">Read the study</a><a href="eeg.html#expanded">Compare splits</a><a href="eeg.html#forecast">Forecasts</a></div>
+        <h3><a href="eeg.html">What counts as an hour’s warning?</a></h3>
+        <p>My thesis focused on classifying five-second EEG clips. I later tested whether a model could give a full hour’s warning before the next seizure.</p>
+        <p>I tested forecasts across 19 children. In the personalized subset, five of the LSTM’s 16 apparent hits included a seizure sooner than an hour. I traced one of those decisions back to the eight EEG channels the model saw.</p>
+        <div class="reading"><a href="eeg.html">Read the study</a><a href="eeg.html#expanded">Compare splits</a><a href="eeg.html#forecast">Inspect one alert</a></div>
       </div>
     </article>
     <article class="feature" id="reasoning">
@@ -860,4 +860,5 @@ revealLinkedWork();
 </script>
 </body>
 </html>
+
 

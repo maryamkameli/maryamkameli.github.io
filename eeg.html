@@ -5,7 +5,7 @@
 <link rel="preload" href="assets/fonts/plex-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>EEG before a seizure · Bachelor’s thesis · Maryam Kameli</title>
+<title>EEG seizure forecasting · Bachelor’s thesis · Maryam Kameli</title>
 <meta name="description" content="Maryam Kameli’s 2021 bachelor’s thesis on EEG classification and follow-up experiments on patient-specific seizure forecasting.">
 <meta name="author" content="Maryam Kameli">
 
@@ -41,8 +41,9 @@
 .thesis .thesis-section h2 {font-weight:540;line-height:1.16;letter-spacing:-.025em}
 @media(max-width:580px){.thesis .all-scores :is(td,th),.thesis #expanded :is(td,th){padding:9px 3px;font-size:clamp(.8rem,3.67vw,.98rem)}.thesis .cohort-graph .pair-key{font-size:.9rem}}
 </style>
-<link rel="stylesheet" href="lab/forecast.css?v=1">
-<script defer src="lab/forecast.js?v=1"></script>
+<link rel="stylesheet" href="lab/forecast.css?v=2">
+<script defer src="lab/forecast.js?v=2"></script>
+<script defer src="lab/signals.js?v=2"></script>
 </head>
 
 <body class="paper thesis">
@@ -74,14 +75,93 @@
 </header>
 
 <main id="main"><div class="wrap">
-<header class="thesis-intro">
-  <p class="thesis-label">Bachelor’s thesis · 2021 &nbsp; / &nbsp; Extended analysis</p>
-  <h1>EEG before a seizure</h1>
-  <p class="question">Can an EEG recording warn us an hour ahead? I tested when a personal model helps and how often it raises a false alarm.</p>
-  <div class="byline">Maryam Kameli · Electrical Engineering<br>K. N. Toosi University of Technology<span class="advisor">Advised by Ali Khadem</span></div>
-  <div class="cohort-link"><a href="#forecast">Explore the forecasts</a> &nbsp; · &nbsp; <a href="#expanded">Compare test splits</a></div>
+<header class="study-open">
+  <div class="study-lead">
+    <p class="dateline">Bachelor’s thesis · 2021 &nbsp; / &nbsp; Follow-up study</p>
+    <h1>What counts as an hour’s warning?</h1>
+    <p class="study-deck">I tested whether three minutes of EEG could help forecast seizures in 19 children. An alert can look like a success even when the first seizure comes just 15 minutes later.</p>
+    <p class="author-line">Maryam Kameli<br>K. N. Toosi University of Technology<br>Electrical Engineering · Advised by Ali Khadem</p>
+    <nav class="study-links" aria-label="Study resources"><a href="#forecast">Results</a><a href="#protocol">Methods</a><a href="https://colab.research.google.com/github/maryamkameli/maryamkameli.github.io/blob/main/lab/forecasting.ipynb">Colab notebook ↗</a><a href="#data">Data</a></nav>
+  </div>
+  <figure id="signal">
+    <div class="panel-label"><span>CHB01 &nbsp; / &nbsp; Scalp EEG</span><span>8 leads &nbsp; · &nbsp; 256 Hz</span></div>
+    <div id="eeg-plate"><img src="lab/chb01-decision.svg" width="616" height="399" alt="Eight EEG leads during the two seconds before the alert in CHB01."></div>
+    <div id="samples" class="switch" role="group" aria-label="Example by original outcome" hidden><button aria-pressed="true">Hit</button><button aria-pressed="false">Miss</button><button aria-pressed="false">False alert</button><button aria-pressed="false">Quiet</button></div>
+    <figcaption><span id="trace-caption" aria-live="polite">chb01_15.edf · 788–790 s. Alert. Onsets after 15 min 42 s and 63 min 52 s.</span> <a href="#examples">About these traces</a></figcaption>
+  </figure>
 </header>
-<section id="forecast" aria-label="Patient-specific forecasting">
+<section id="forecast" aria-label="Seizure forecasting results">
+<div class="study-row" id="window-case" data-rule="any">
+<div>
+  <p class="dateline">01 &nbsp; / &nbsp; The prediction window</p>
+  <h2>One alert, two seizures</h2>
+  <p>In recording 15, I found two seizures after one alert. My original rule counted any onset from 60 minutes up to, but excluding, 90 minutes. What if the <em>next</em> seizure had to fall in that window?</p>
+  <p>For the LSTM with seizure history, the answer changed for five of 23 positive windows after personalization. All five had triggered alerts. I kept the predictions fixed and changed only how I scored them.</p>
+</div>
+<div>
+  <figure class="rule-figure">
+    <div class="panel-label"><span>CHB01 &nbsp; / &nbsp; Recording 15</span><span>Time after alert</span></div>
+    <svg viewBox="0 0 570 166" role="img" aria-label="The first onset at 15 minutes 42 seconds precedes the target window. The second at 63 minutes 52 seconds is inside it.">
+      <rect x="369.33" y="55" width="172.67" height="61" fill="var(--accent-soft)"/>
+      <path d="M24 107H542 M24 100v16M196.67 102v14M369.33 101v15M542 100v16" stroke="var(--muted)" stroke-width="1.35" fill="none"/>
+      <g text-anchor="middle" fill="var(--muted)" font-size="16"><text x="24" y="140">0</text><text x="196.67" y="140">30</text><text x="369.33" y="140">60</text><text x="531" y="140">90 min</text></g>
+      <text x="466" y="90" fill="var(--accent)" font-size="16" text-anchor="middle">Target</text>
+      <g class="first-event" fill="currentColor"><text x="114.36" y="33" text-anchor="middle" font-size="19">15 min 42 s</text><path d="M114.36 45V107" stroke="currentColor" stroke-width="2"/><circle cx="114.36" cy="107" r="6"/></g>
+      <g class="second-event" fill="currentColor"><text x="391.6" y="33" text-anchor="middle" font-size="19">63 min 52 s</text><path d="M391.6 45V107" stroke="currentColor" stroke-width="2"/><circle cx="391.6" cy="107" r="6"/></g>
+    </svg>
+    <div class="switch" id="rule-choice" role="group" aria-label="Which onset counts?" hidden><button aria-pressed="true">Any onset</button><button aria-pressed="false">Next onset only</button></div>
+    <figcaption id="case-verdict" aria-live="polite">Hit. The second onset fell inside the target window, 63 min 52 s after the alert.</figcaption>
+  </figure>
+  <table id="rule-table"><caption>LSTM with history · 378 personalized decisions</caption>
+   <thead><tr><th>Rule</th><th>Caught</th><th>False alerts</th><th>Balanced<br>accuracy</th></tr></thead>
+   <tbody><tr class="emphasis" data-endpoint="any"><th scope="row">Any onset</th><td>16 / 23</td><td>103</td><td>70.3%</td></tr>
+   <tr data-endpoint="next"><th scope="row">Next onset</th><td>11 / 18</td><td>108</td><td>65.6%</td></tr></tbody>
+  </table>
+</div>
+</div>
+<div class="study-row" id="burden">
+<div>
+  <p class="dateline">02 &nbsp; / &nbsp; Alert thresholds</p>
+  <h2>What would it take to catch 90%?</h2>
+  <p>Using the original rule, 16 of 119 alerts were correct. Lowering the threshold caught 21 of 23 positive windows, but it also increased false alerts from 103 to 273.</p>
+  <p>That is 91.3% sensitivity and 57.2% balanced accuracy. I chose this point after looking at the results to illustrate the tradeoff. It would need an independent test.</p>
+  <p class="note">Each point represents one threshold on the same 378 decisions. A positive window contains at least one onset. A single window can include multiple seizures.</p>
+</div>
+<figure id="threshold-tool" hidden>
+  <div class="panel-label"><label for="trade-model">Forecast</label><select id="trade-model"><option value="0">LSTM + history</option><option value="1">BiLSTM + history</option><option value="2">History alone</option><option value="3">LSTM · EEG only</option><option value="4">BiLSTM · EEG only</option></select></div>
+  <svg viewBox="0 0 570 308" role="img" aria-label="Positive windows caught versus false alerts at every distinct alert threshold. The hollow ring marks the original setting.">
+  <g fill="var(--muted)" font-size="16"><text x="55" y="19">Positive windows caught</text>
+  <path d="M55 238H530" stroke="var(--line)"/><text text-anchor="end" x="42" y="243">0</text><path d="M55 193.2173913043478H530" stroke="var(--line)"/><text text-anchor="end" x="42" y="198.2173913043478">5</text><path d="M55 148.43478260869566H530" stroke="var(--line)"/><text text-anchor="end" x="42" y="153.43478260869566">10</text><path d="M55 103.65217391304347H530" stroke="var(--line)"/><text text-anchor="end" x="42" y="108.65217391304347">15</text><path d="M55 58.86956521739131H530" stroke="var(--line)"/><text text-anchor="end" x="42" y="63.86956521739131">20</text><path d="M55 32H530" stroke="var(--line)"/><text text-anchor="end" x="42" y="37">23</text>
+  <text x="55" y="264" text-anchor="middle">0</text><text x="188.80281690140845" y="264" text-anchor="middle">100</text><text x="322.6056338028169" y="264" text-anchor="middle">200</text><text x="456.40845070422534" y="264" text-anchor="middle">300</text><text x="530" y="264" text-anchor="middle">355</text>
+  <text x="292" y="294" text-anchor="middle">False alerts</text></g>
+  <path id="curve-line" stroke="var(--line-a)" stroke-width="2.8" stroke-linejoin="round" fill="none"/>
+  <path id="curve-hair" stroke="var(--muted)" fill="none" stroke-dasharray="4 3"/>
+  <circle id="curve-ref" r="10" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+  <circle id="curve-point" r="6" fill="var(--line-b)" stroke="var(--paper)" stroke-width="1.4"/>
+  </svg>
+  <div class="trade-controls"><input type="range" min="0" max="378" value="119" aria-label="Number of alerts at the selected threshold" id="trade">
+  <div class="switch"><button id="trade-default">Original threshold</button><button id="trade-high">Catch at least 90%</button></div>
+  <figcaption aria-live="polite"><strong id="trade-text"></strong><span id="trade-sub"></span></figcaption></div>
+</figure>
+</div>
+<div class="study-row" id="effects">
+<div>
+ <p class="dateline">03 &nbsp; / &nbsp; Model comparison</p>
+ <h2>What did EEG add?</h2>
+ <p>The timing model used earlier seizures and time of day. Adding EEG caught two more positive windows. It removed 52 false alerts and added 18 new ones, a net decrease of 34.</p>
+ <p>With equal weight for each child who had both outcomes, the combined LSTM averaged 58.8% balanced accuracy. The pooled score of 70.3% gives more weight to children with more decisions.</p>
+</div>
+<div>
+ <table class="model-set"><caption>Original rule · same 378 decisions</caption><thead><tr><th>Inputs</th><th>Caught</th><th>False<br>alerts</th><th>Balanced<br>accuracy</th></tr></thead><tbody>
+ <tr><th scope="row">Timing alone</th><td>14 / 23</td><td>137</td><td style="--rate:61.1%">61.1%</td></tr><tr><th scope="row">LSTM · EEG</th><td>11 / 23</td><td>106</td><td style="--rate:59.0%">59.0%</td></tr><tr><th scope="row">BiLSTM · EEG</th><td>6 / 23</td><td>92</td><td style="--rate:50.1%">50.1%</td></tr><tr><th scope="row">LSTM + timing</th><td>16 / 23</td><td>103</td><td style="--rate:70.3%">70.3%</td></tr><tr><th scope="row">BiLSTM + timing</th><td>15 / 23</td><td>99</td><td style="--rate:68.7%">68.7%</td></tr></tbody></table>
+ <p class="note">I removed each child in turn from the evaluation and kept the fitted models fixed. The pooled gain over timing alone ranged from 7.5 to 11.0 percentage points. This checks how much a single child influences the comparison.</p>
+</div></div>
+<div id="individual">
+ <p class="dateline">04 &nbsp; / &nbsp; Individual results</p>
+ <h2>Every decision, by child</h2>
+ <p>All 19 children with a documented age under 18 contributed to the full test. I excluded the repeat recording of CHB01. Fourteen had enough earlier outcomes to fit a personal classifier. Only nine of those had both positive and negative windows afterward. Select a row to inspect a case.</p>
+ <p>Including the period before personalization, the combined LSTM caught 23 of 44 windows and gave 173 false alerts across 822 decisions. Its balanced accuracy was 65.0%. When I required the next onset to fall in the target window, it caught 15 of 32 and scored 62.0%.</p>
+</div>
 <div id="raster" hidden>
 <div class="chooser"><label>Model <select id="experiment"></select></label><label>Period <select id="subset"><option value="personal">With personal training data</option><option value="all">All 19 children</option><option value="initial">Before personalization</option></select></label></div>
 <div id="numbers" aria-live="polite"></div>
@@ -90,15 +170,12 @@
 <div class="cols"><span>Case</span><span>Eligible decisions in order →</span><span>Caught</span></div>
 <div id="person-rows"></div><p id="case-detail" aria-live="polite"></p>
 </div>
-<p class="forecast-caption">Each mark represents one prediction. Gaps between recordings are omitted. Select a row for the counts. A dash means that no positive window was available in that period.</p>
-<div class="story">
-<div><h2>What changed with personal history?</h2>
-<p>For 14 of the 19 children, I could train a personal classifier on earlier outcomes. The LSTM caught 11 of 23 positive windows from EEG alone. When I added prior seizure timing and time of day, it caught 16 and raised 103 false alerts. Just 16 of its 119 alerts were correct.</p>
-<p>Across all 822 decisions, including those before I could fit a personal classifier, the same approach caught 23 of 44 positive windows and gave 173 false alerts. Its balanced accuracy was 65.0%.</p></div>
-<div><h2>Can the clock explain it?</h2>
-<p>I also ran the timing model without EEG. It caught 14 of the 23 positive windows but gave 137 false alerts.</p><h2>Did it help every child?</h2><p>Only nine children had both kinds of outcome after personalization. Giving each of them equal weight, the LSTM with history averaged 58.8% balanced accuracy, close to the earlier LSTM’s 58.4%. A single positive window determined sensitivity for three of the nine.</p>
-<p>These results are exploratory. I compared several models on the same recordings. A separate cohort would be needed to test whether the improvements hold up.</p></div></div>
-<details><summary>Compare models and inspect the forecasting rules</summary>
+<p class="forecast-caption">Each mark represents one prediction. Gaps between recordings are omitted. Select a row for the counts. A dash means there was no positive window in that period. This figure uses the original rule.</p>
+<div id="protocol"><h2>Methods and limits</h2>
+<p>Every 30 minutes, I used the preceding three minutes of EEG to forecast the half hour beginning one hour later. I excluded times with a seizure in the prior hour and required sufficient recording coverage to check the outcome. These are retrospective forecasts on selected portions of the recordings.</p>
+<p>I compared several models on this cohort and revisited the outcome definition after seeing the results. The timing model assumes earlier seizures were known. False alerts were frequent, and individual estimates are based on very few positive windows. This study does not establish clinical performance.</p>
+<details id="examples"><summary>How I chose the four EEG examples</summary><p>For each outcome I picked the first eligible personalized decision in CHB01 with that outcome under the original LSTM with history. The plot shows the final two seconds of the three-minute input, with each channel centered on its mean. The top four leads are on the left hemisphere, the bottom four on the right. Both groups use the same scale. Each label uses the original scoring rule. The recordings are from <a href="https://physionet.org/content/chbmit/1.0.0/chb01/chb01-summary.txt">CHB-MIT on PhysioNet</a>. I verified the full three-minute features against the model inputs. The example traces cannot explain which features the model relied on.</p></details>
+<details><summary>How to reproduce the additional comparisons</summary><p>The notebook trains both models and writes the scores to <code>secondary.npz</code>. The final analysis cell runs the <a href="lab/recheck.py">scoring script</a> with the notebook’s timeline function. It checks the original labels against the annotations, scores both definitions, counts which alerts change and repeats the comparison after dropping each child. The threshold curve groups tied scores. The original operating point is marked with a ring.</p></details><details><summary>Training, uncertainty and earlier baselines</summary>
 <table><caption>378 decisions with enough prior training data</caption>
 <thead><tr><th>Input and model</th><th>Balanced<br>accuracy</th><th>Caught<br>of 23</th><th>False<br>alerts</th></tr></thead>
 <tbody><tr><th scope="row">LSTM + history</th><td>70.3%</td><td>16</td><td>103</td></tr><tr><th scope="row">BiLSTM + history</th><td>68.7%</td><td>15</td><td>99</td></tr><tr><th scope="row">History only</th><td>61.1%</td><td>14</td><td>137</td></tr><tr><th scope="row">LSTM · EEG</th><td>59.0%</td><td>11</td><td>106</td></tr><tr><th scope="row">BiLSTM · EEG</th><td>50.1%</td><td>6</td><td>92</td></tr><tr><th scope="row">Two-scale LSTM</th><td>52.1%</td><td>6</td><td>78</td></tr><tr><th scope="row">Two-scale BiLSTM</th><td>52.9%</td><td>6</td><td>72</td></tr><tr><th scope="row">Earlier LSTM</th><td>54.6%</td><td>11</td><td>137</td></tr><tr><th scope="row">Earlier BiLSTM</th><td>55.6%</td><td>11</td><td>130</td></tr></tbody></table>
@@ -106,10 +183,12 @@
 <p><strong>Training.</strong> I left each child out in turn, trained on the other 18 and combined three seeds. I used only the child’s earlier decisions whose outcomes were at least 30 minutes past the end of the target window. I required one positive and four negatives for a personal classifier. The BiLSTM reads only the observed EEG in both directions.</p>
 <p><strong>EEG.</strong> I compared an attention model using two time scales with one that learns shared features for eight leads and compares the two hemispheres. For the latter, I masked short segments during pretraining and fitted a regularized logistic classifier to earlier personal examples. Both models use the last three minutes of EEG. The two-scale model also uses up to five earlier snapshots.</p>
 <p><strong>Timing.</strong> A separate logistic model uses earlier annotated seizures that ended at least an hour ago, their frequency and recency, and the time of day. I added its score to half the hyperbolic tangent of the EEG score and issued an alert at zero or above. This assumes earlier seizures were known. The comparison with earlier networks changes both the model and the information available.</p>
-<p><strong>Uncertainty.</strong> Balanced accuracy averages sensitivity and specificity across pooled decisions. The mean by child averages the same score computed separately for each child with both outcomes. For the intervals I resampled children 10,000 times with predictions fixed. These intervals leave out training variation and model selection. The study has no clinical validation.</p>
+<p><strong>Uncertainty.</strong> Balanced accuracy averages sensitivity and specificity across pooled decisions. The mean by child averages the same score computed separately for each child with both outcomes. For the intervals I resampled children 10,000 times with predictions fixed. These intervals leave out training variation and model selection. </p>
 </details>
-<div class="sources"><a href="https://colab.research.google.com/github/maryamkameli/maryamkameli.github.io/blob/main/lab/forecasting.ipynb">Run in Colab</a><a href="lab/comparison.csv">Model comparison (CSV)</a><a href="lab/children.csv">Results by case (CSV)</a><a href="#cohort">Earlier models ↓</a><a href="#data">Data source ↓</a></div>
-</section>
+</div><div class="sources"><a href="https://colab.research.google.com/github/maryamkameli/maryamkameli.github.io/blob/main/lab/forecasting.ipynb">Run in Colab ↗</a><a href="lab/warning-rules.csv">Both scoring rules (CSV)</a><a href="lab/recheck.py">Analysis code</a><a href="lab/comparison.csv">All models (CSV)</a><a href="lab/children.csv">By child (CSV)</a></div></section>
+<div id="thesis-work"><p class="dateline">Background &nbsp; / &nbsp; Bachelor’s thesis</p>
+<h2>Why I changed the test</h2><p>My original question was whether I could classify short EEG clips. When I tested on a later seizure instead of shuffling the clips, performance fell sharply. That led me to ask how early a warning could be useful.</p>
+<nav class="study-links" aria-label="Earlier experiments"><a href="#expanded">Clip splits</a><a href="#results">Four original cases</a><a href="#cohort">Earlier forecasts</a><a href="eeg-transfer.html">Transfer across children</a></nav></div>
 <figure class="traces" data-picker>
   <div class="selectors" role="group" aria-label="Choose a recording" hidden><button type="button" aria-pressed="true" data-show="pre">30 min before onset</button><button type="button" aria-pressed="false" data-show="base">90 min before onset</button></div>
   <div aria-live="polite">
@@ -277,11 +356,11 @@
 </section>
 <section class="thesis-section" id="data">
   <h2 id="reproduce">Data and results</h2>
-  <div>
-    <p><a href="lab/pediatric-clips.csv" download>Expanded clip comparisons (CSV)</a> · <a href="lab/pediatric-forecast.csv" download>Full-cohort forecasts (CSV)</a></p>
+  <div><p><a href="lab/warning-rules.csv">Outcome definitions and sensitivity checks</a> · <a href="lab/children.csv">Individual results</a> · <a href="https://colab.research.google.com/github/maryamkameli/maryamkameli.github.io/blob/main/lab/forecasting.ipynb">Notebook</a></p>
+    <p><a href="lab/pediatric-clips.csv" download>Expanded clip comparisons (CSV)</a> · <a href="lab/pediatric-forecast.csv" download>Earlier full-cohort forecasts (CSV)</a></p>
     <p><a href="lab/eeg-classification.csv" download>Four-case results (CSV)</a> · <a href="lab/eeg-forecast.csv" download>Personalized subset (CSV)</a></p>
     <p>The study design comes from my bachelor’s thesis (K. N. Toosi University of Technology, 2021, pp. 60–65). The tables and downloadable scores cover the follow-up experiments.</p>
-    <p>J. Guttag (2010). <a href="https://physionet.org/content/chbmit/1.0.0/">CHB-MIT Scalp EEG Database</a>, version 1.0.0. PhysioNet. <a href="https://doi.org/10.13026/C2K01R">DOI 10.13026/C2K01R</a>. The two five-second excerpts are drawn from this database under the <a href="https://opendatacommons.org/licenses/by/1-0/">Open Data Commons Attribution License</a>.</p>
+    <p>J. Guttag (2010). <a href="https://physionet.org/content/chbmit/1.0.0/">CHB-MIT Scalp EEG Database</a>, version 1.0.0. PhysioNet. <a href="https://doi.org/10.13026/C2K01R">DOI 10.13026/C2K01R</a>. The excerpts and forecast data are drawn from this database under the <a href="https://opendatacommons.org/licenses/by/1-0/">Open Data Commons Attribution License</a>.</p>
     <p><a href="eeg-transfer.html">What happens when I test on a child outside the training set? →</a></p>
   </div>
 </section>
@@ -302,4 +381,5 @@
 <script src="main.js?v=20261216c"></script>
 </body>
 </html>
+
 

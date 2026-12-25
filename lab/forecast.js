@@ -25,10 +25,10 @@ function paint(data){
    let svg='<svg aria-hidden="true" viewBox="0 0 '+(max*9)+' 16" preserveAspectRatio="none">';
    for(let i=0;i<s.length;i++){
     const c=+s[i],x=9*i;
-    svg+=c===0?'<rect x="'+x+'" y="5" width="7" height="6" fill="#40586b"/>':
-      c===1?'<rect x="'+x+'" y="3" width="7" height="10" fill="#db8a66"/>':
-      c===2?'<path d="M'+x+' 1l7 14m-7 0l7-14" stroke="#ffda70" stroke-width="2.6"/>':
-      '<rect x="'+x+'" width="7" height="16" fill="#61e6dc"/>';
+    svg+=c===0?'<rect x="'+x+'" y="5" width="7" height="6" fill="var(--quiet)"/>':
+      c===1?'<rect x="'+x+'" y="3" width="7" height="10" fill="var(--alarm)"/>':
+      c===2?'<path d="M'+x+' 1l7 14m-7 0l7-14" stroke="var(--miss)" stroke-width="2.6"/>':
+      '<rect x="'+x+'" width="7" height="16" fill="var(--hit)"/>';
    }
    strip.innerHTML=svg+'</svg>';
   }else strip.textContent='No eligible decisions';
@@ -46,5 +46,6 @@ function paint(data){
 fetch('lab/decisions.json').then(r=>r.json()).then(d=>{
  d.labels.forEach((name,i)=>exp.add(new Option(name,String(i))));
  exp.onchange=sub.onchange=()=>paint(d);paint(d);one('raster').hidden=false
-}).catch(()=>{one('raster').hidden=true});
+}).catch(()=>{one('raster').hidden=true;document.querySelector('.forecast-caption').textContent='The results for each child are available in the CSV below.'});
 })();
+

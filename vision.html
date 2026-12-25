@@ -41,9 +41,9 @@
 <link rel="stylesheet" href="research/site.css?v=26d">
 <link rel="stylesheet" href="lab/print.css?v=27b">
 <link rel="stylesheet" href="lab/portfolio.css?v=1">
-<link rel="stylesheet" href="vision/vision.css?v=2">
+<link rel="stylesheet" href="vision/vision.css?v=3">
 <script defer src="vision/digit-model.js?v=1"></script>
-<script defer src="vision/experience.js?v=2"></script>
+<script defer src="vision/experience.js?v=3"></script>
 </head>
 
 <body class="paper">
@@ -147,20 +147,23 @@
 <p class="tag">03 &nbsp; / &nbsp; Image search</p>
 <div class="twocol"><h2>Is it finding the wheel or remembering the shot?</h2>
 <div><p>I used 20 stills from my Unreal gallery as search queries. Some show the same model from nearly the same angle with different lighting. An edge-based search found the right subject 18 times. When I took similar camera setups out of the results, that fell to eight.</p>
-<p>Start with the evening wheel. Hide the other shots from that setup and look at what takes first place.</p></div></div>
+<p>Try the evening wheel. Hide similar setups, and the edge search brings back a watch. Switch to CLIP and it finds the brake close-up.</p></div></div>
 <div class="pickers">
 <label>Query <select id="query"></select></label>
-<label>Compare <select id="metric"><option value="1">Edge directions</option><option value="0">Color</option></select></label>
+<label>Compare <select id="metric"><option value="1">Edge directions</option><option value="0">Color</option><option value="2">CLIP ViT-B/32</option></select></label>
 <label><input type="checkbox" id="omit"> Hide similar setups</label>
 </div>
 <div id="stills" class="stills"></div>
 <p class="verdict" id="neighbors" aria-live="polite"></p>
+<div id="match-grid" role="group" aria-label="First matches by query and search method"></div>
+<p class="hint">Each column is one query. A dot marks a matching subject and a cross marks a miss. Choose a cell to see the images above.</p>
 <details class="methods"><summary>How the gallery is grouped &nbsp; / &nbsp; Results</summary>
 <p>I labeled the subject of each image as car, wheel assembly, watch or sunroom. The setup labels group similar camera views. For instance, the three front views of the car form one group. The rear and side views each have their own. These are judgment calls, so I included every grouping in the data.</p>
 <p>Each query excludes itself. For color, I count the 8 × 8 JPEG block means in six bins per RGB channel. For shape, I count unsigned brightness gradients in eight directions across a 6 × 4 grid, weighted by strength. I compare the square roots of normalized histograms by dot product. The score measures similarity. The hit count uses only the first match.</p>
-<table><thead><tr><th>Search rule</th><th>All other views</th><th>Other setups only</th></tr></thead><tbody><tr><th>Color</th><td>17 / 20</td><td>10 / 20</td></tr><tr><th>Edge directions</th><td>18 / 20</td><td>8 / 20</td></tr></tbody></table>
-<p>This is a small, uneven gallery. Removing similar setups changes both the number of candidates and the number of correct options left for each query.</p>
-<p class="links"><a href="vision/gallery.csv" download>All rankings and groups</a><a href="vision/gallery.cjs" download>Recompute rankings</a><a href="projects.html">Unreal gallery</a></p>
+<p>For the third comparison I used <a href="https://huggingface.co/openai/clip-vit-base-patch32">CLIP ViT-B/32</a> with its pretrained weights. I resized the long side to 1,280 pixels before the model’s standard preprocessing and ranked images by cosine similarity between normalized image embeddings. The same 20 stills and grouping rules apply throughout. The CLIP ranks are precomputed.</p>
+<table><thead><tr><th>Search rule</th><th>All other views</th><th>Other setups only</th></tr></thead><tbody><tr><th>Color</th><td>17 / 20</td><td>10 / 20</td></tr><tr><th>Edge directions</th><td>18 / 20</td><td>8 / 20</td></tr><tr><th>CLIP ViT-B/32</th><td>20 / 20</td><td>20 / 20</td></tr></tbody></table>
+<p>CLIP matched all 20 queries on these four subjects. The gallery is small and uneven, and the wheel has just one eligible brake close-up when the similar shots are removed. Removing similar setups changes both the number of candidates and the number of correct options left for each query.</p>
+<p class="links"><a href="vision/gallery.csv" download>Color and edge rankings</a><a href="vision/gallery.cjs" download>Color and edge code</a><a href="vision/clip-gallery.csv" download>CLIP rankings</a><a href="https://proceedings.mlr.press/v139/radford21a.html">CLIP paper</a><a href="projects.html">Unreal gallery</a></p>
 </details>
 </section>
 

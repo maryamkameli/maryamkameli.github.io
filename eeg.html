@@ -81,7 +81,7 @@
     <h1>What counts as an hour’s warning?</h1>
     <p class="study-deck">I tested whether three minutes of EEG could help forecast seizures in 19 children. An alert can look like a success even when the first seizure comes just 15 minutes later.</p>
     <p class="author-line">Maryam Kameli<br>K. N. Toosi University of Technology<br>Electrical Engineering · Advised by Ali Khadem</p>
-    <nav class="study-links" aria-label="Study resources"><a href="#forecast">Results</a><a href="#protocol">Methods</a><a href="https://colab.research.google.com/github/maryamkameli/maryamkameli.github.io/blob/main/lab/forecasting.ipynb">Colab notebook ↗</a><a href="#data">Data</a></nav>
+    <nav class="study-links" aria-label="Study resources"><a href="eeg-lab.html">Interactive EEG study →</a><a href="#forecast">Results</a><a href="#protocol">Methods</a><a href="https://colab.research.google.com/github/maryamkameli/maryamkameli.github.io/blob/main/lab/forecasting.ipynb">Colab notebook ↗</a><a href="#data">Data</a></nav>
   </div>
   <figure id="signal">
     <div class="panel-label"><span>CHB01 &nbsp; / &nbsp; Scalp EEG</span><span>8 leads &nbsp; · &nbsp; 256 Hz</span></div>
@@ -203,6 +203,14 @@
     <p>I paired five-second clips from the hour before each seizure with an equal number from an earlier hour. I trained a separate classifier for each of four children in the CHB-MIT recordings.</p>
     <p>I compared a multilayer perceptron, a convolutional network, a long short-term memory network (LSTM) and a bidirectional LSTM (BiLSTM). For the thesis, I shuffled the clips before splitting them into training and test sets.</p>
     <p>That last detail mattered. A clip that ended just seconds before a seizure counted as a positive example. Classifying it correctly would tell us very little about whether we could have given an hour’s warning.</p>
+  </div>
+</section>
+<section class="thesis-section" id="later-events">
+  <h2>Testing a later seizure</h2>
+  <div>
+    <p>Could the classifier recognize the recording period without learning which clips preceded a seizure? I flipped the labels for whole pairs of recording periods. The spatial classifier still scored 90.28% on shuffled clips. On a later event with the same label swaps, it scored 49.85%.</p>
+    <p>I then trained an LSTM and a BiLSTM with a shared encoder and a separate readout for each child. I reserved every child’s final eligible seizure and its comparison period for testing.</p>
+    <p class="cohort-link"><a href="eeg-lab.html#unseen">Compare the recurrent models</a> · <a href="eeg-lab.html#signal">Inspect the 18 channels</a> · <a href="eeg-lab.html#forecast">Explore forecast errors</a></p>
   </div>
 </section>
 <section class="thesis-section" id="cohort">

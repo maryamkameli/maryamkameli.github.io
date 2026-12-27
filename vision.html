@@ -90,8 +90,18 @@
 <figcaption><strong id="track-label">586 paths through the sunroom.</strong> Drag across the frame to reveal the edges. Each trail ends at a tracked corner. Gold marks a displacement over 20 pixels. Blue marks 20 pixels or less.</figcaption>
 <details class="methods"><summary>How I tracked the camera move</summary><p>I started with corners in the first frame of my Unreal walkthrough. Every ten frames I tracked each corner forward and back with Lucas–Kanade optical flow. I rejected a track if the return trip missed by a pixel or more. Of the 3,645 that survived 2.5 seconds, I display one per occupied 33-pixel grid cell. The edges come from a Sobel filter on the first frame. The longer <a href="#parallax">parallax experiment</a> uses a different set of tracks.</p><p><a href="automotive/frames/walkthrough.mp4">Original walkthrough</a> · <a href="vision/track.py">Tracking code</a> · <a href="vision/paths.json">Coordinates</a></p></details>
 </figure>
-<nav aria-label="Experiments"><a href="#position">Digit recognition</a><a href="#error-map">Error map</a><a href="#draw">Draw a digit</a><a href="#ink">Moving the ink</a><a href="#retrieval">Image search</a><a href="#parallax">Parallax</a><a href="capture.html">25-camera capture ↗</a></nav>
+<nav aria-label="Experiments"><a href="#shelf">Stereo reconstruction</a><a href="#position">Digit recognition</a><a href="#error-map">Error map</a><a href="#draw">Draw a digit</a><a href="#ink">Moving the ink</a><a href="#retrieval">Image search</a><a href="#parallax">Parallax</a><a href="capture.html">25-camera capture ↗</a></nav>
 </header>
+<section id="shelf" class="vrow">
+<div>
+<p class="tag">Stereo reconstruction</p>
+<h2><a href="shelf.html">Three views of a shelf</a></h2>
+<p>At the right end of the shelf, the widest camera pair gave me too little overlap to measure the last three books. I switched to the closer pair and fitted a separate plane to each spine.</p>
+<p><a href="shelf.html">Rotate the model →</a> &nbsp; <a href="shelf.html#inspect">Check the camera matches →</a></p>
+</div>
+<figure><a href="shelf.html"><img loading="lazy" width="1360" height="674" style="display:block;width:100%;height:auto" src="vision/shelf-view.webp" alt="A model fitted to three photographs of a bookcase"></a>
+<figcaption>The spine textures come from the first view. The hidden page blocks are modeled.</figcaption></figure>
+</section>
 <section id="position" class="vrow">
 <div>
 <p class="tag">01 &nbsp; / &nbsp; Handwriting</p>

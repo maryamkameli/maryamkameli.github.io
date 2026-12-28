@@ -1,7 +1,7 @@
 // Coordinates are relative to the array span. The file holds no image textures.
 function readScene(raw) {
   const buf = new DataView(raw);
-  const count = buf.getUint16(0,true), size = buf.getUint16(2,true);
+  const count = buf.getUint16(0,true);
   let offset = 4;
   function positions(n) {
     const points = [];
@@ -9,14 +9,13 @@ function readScene(raw) {
       points.push([buf.getInt16(offset,true),buf.getInt16(offset+2,true),buf.getInt16(offset+4,true)]);
     return points;
   }
-  const cloud=positions(count), sheet=positions(55*11), floor=positions(8*9), hull=positions(size);
-  const normals=new Int8Array(raw,offset,size*3);
-  return {cloud,sheet,floor,hull,normals};
+  const cloud=positions(count), sheet=positions(55*11), floor=positions(8*9);
+  return {cloud,sheet,floor};
 }
 
 // Orthographic projection, with a depth buffer shared by the surfaces and samples.
 function drawScene(model,w,h,spin,tilt,zoom,mode) {
-  const {cloud,sheet,floor,hull,normals}=model;
+  const {cloud,sheet,floor}=model;
   const pixels=new Uint32Array(w*h), depth=new Float32Array(w*h).fill(Infinity);
   const color=(r,g,b)=>0xff000000|(b<<16)|(g<<8)|r;
   pixels.fill(color(245,247,249));
@@ -62,23 +61,7 @@ function drawScene(model,w,h,spin,tilt,zoom,mode) {
     }
   }
   if(!sparse) {
-    // Soft contact shading is a display cue only.
-    const [cx,cy]=project([56,-156,113]);
-    const radius=Math.max(1,46*k),rise=Math.max(1,radius*(.13+.5*Math.abs(T)));
-    for(let y=Math.max(0,Math.floor(cy-2*rise));y<Math.min(h,cy+2*rise);y++){
-      for(let x=Math.max(0,Math.floor(cx-2*radius));x<Math.min(w,cx+2*radius);x++){
-        const shade=Math.round(72*Math.exp(-1.9*(((x-cx)/radius)**2+((y-cy)/rise)**2)));
-        pixels[y*w+x]=color(245-shade,247-shade,249-shade);
-      }
-    }
     target(sheet,10,54,3); target(floor,8,7,1);
-    hull.forEach((pt,i)=>{
-      const x=normals[3*i]/124,y=normals[3*i+1]/124,z=normals[3*i+2]/124;
-      const lambert=Math.max(0,.48*x+.74*y-.47*z);
-      const rim=Math.min(1,Math.abs(U*(x*S+z*C)-y*T));
-      const b=.69*lambert+.18*(1-rim)+.12*(y+1)/2;
-      dot(project(pt),Math.max(1.25,2.12*k),color(20+114*b|0,46+136*b|0,84+146*b|0));
-    });
   }
   const selected=color(27,76,148),other=color(88,107,124);
   for(const pt of cloud){
@@ -91,13 +74,13 @@ function drawScene(model,w,h,spin,tilt,zoom,mode) {
 }
 
 function mountScene(rig) {
-  const section=document.getElementById('rig');
+  const section=document.getElementById('calibration');
   const el=id=>document.getElementById(id);
   const canvas=el('reconstruction'), ctx=canvas.getContext('2d');
   if(!ctx)return;
   let spin,tilt,zoom,mode,frame,drag;
   const captions={
-    fit:'The blue surface comes from outlines in ten views. The curved board and floor target are fitted separately. The loose points on the left belong to a patterned mat.',
+    fit:'The upright target bends near the floor. Points on the left come from the patterned mat.',
     cloud:'Each dot is a distinct position after filtering and rounding. The board gives many matches. Most of the plain floor gives none.',
     layout:'The camera symbols mark all 25 estimated positions. The scene and cameras share one coordinate system, scaled to the widest camera separation.'
   };
@@ -138,7 +121,7 @@ function mountScene(rig) {
     for(const b of section.querySelectorAll('[data-scene]'))b.setAttribute('aria-pressed',b.dataset.scene===mode);
     el('scene-caption').textContent=captions[mode];queue();
   }
-  fetch('lab/scene.bin?v=1').then(res=>{
+  fetch('lab/scene.bin?v=2').then(res=>{
     if(!res.ok)throw Error('Scene unavailable');
     return res.arrayBuffer();
   }).then(bytes=>{
@@ -169,7 +152,7 @@ function mountScene(rig) {
       zoom*=e.key==='-'?.85:['+','='].includes(e.key)?1.18:1;
       queue();
     };
-    reset('fit');window.addEventListener('resize',queue);
+    reset('layout');window.addEventListener('resize',queue);
     if(window.ResizeObserver)new ResizeObserver(queue).observe(canvas.parentElement);
   }).catch(()=>{
     canvas.hidden=true;el('scene-poster').hidden=false;section.querySelector('.viewbar').hidden=true;

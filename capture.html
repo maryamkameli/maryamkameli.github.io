@@ -5,8 +5,8 @@
 <link rel="preload" href="assets/fonts/plex-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>A room seen from 25 cameras &middot; Maryam Kameli</title>
-<meta name="description" content="How well can a photograph tell you which camera took it? Testing image retrieval and camera geometry across five sets of 25 views.">
+<title>A portrait from 25 cameras &middot; Maryam Kameli</title>
+<meta name="description" content="A 3D Gaussian Splatting reconstruction from 25 camera views, with a closer look at facial detail and camera calibration.">
 <meta name="author" content="Maryam Kameli">
 
 <script>
@@ -20,10 +20,10 @@
 <meta name="theme-color" content="#101820" media="(prefers-color-scheme: dark)">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="A room seen from 25 cameras">
-<meta property="og:description" content="A reconstruction of a 25-camera rig and a closer look at three mistaken matches.">
+<meta property="og:title" content="A portrait from 25 cameras">
+<meta property="og:description" content="Rotate a full-body Gaussian reconstruction and see how triangulating facial landmarks changed the portrait.">
 <meta property="og:url" content="https://maryamkameli.github.io/capture.html">
-<meta property="og:image" content="https://maryamkameli.github.io/lab/scene.webp">
+<meta property="og:image" content="https://maryamkameli.github.io/lab/portrait/v00.webp">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://maryamkameli.github.io/capture.html">
@@ -40,7 +40,9 @@
 <link rel="stylesheet" href="assets/type.css?v=1">
 <link rel="stylesheet" href="lab/work.css?v=1">
 <link rel="stylesheet" href="lab/geometry.css?v=1">
-<script defer src="lab/scene.js?v=1"></script>
+<link rel="stylesheet" href="lab/portrait.css?v=1">
+<script defer src="lab/portrait/turn.js?v=1"></script>
+<script defer src="lab/scene.js?v=2"></script>
 <script defer src="lab/capture.js?v=2"></script>
 </head>
 
@@ -75,32 +77,80 @@
 <main id="main"><div class="wrap capture-study">
   <header class="chapter">
     <a class="read" href="projects.html">← Projects</a>
-    <h1 class="proj-title">A room seen from 25 cameras</h1>
-    <p>The bend in the checkerboard shows up clearly in the 3D points. The subject’s legs almost disappear. I used outlines from ten cameras to estimate the missing shape.</p>
+    <h1 class="proj-title">A portrait from 25 cameras</h1>
+    <p>I used one frame from each camera to reconstruct a single pose. The folds in my shirt came through early. The eyes blurred together, so I fitted the face separately.</p>
   </header>
-  <section id="rig" class="scene-block" aria-label="Reconstruction of the capture area">
+
+  <section id="rig" class="scene-block" aria-label="3D Gaussian Splatting portrait">
+    <figure>
+      <div id="portrait" role="group" tabindex="0" aria-label="Full body and portrait from the same Gaussian reconstruction. Drag horizontally or use the arrow keys to change the angle. Press space to play or pause.">
+        <img id="pose-photo" src="lab/portrait/v00.webp" width="1440" height="840" fetchpriority="high" draggable="false" alt="Full-length and close views of the same reconstructed person in a blue shirt.">
+        <canvas id="orbit" width="540" height="315" aria-hidden="true" hidden></canvas>
+      </div>
+      <div id="orbit-controls" hidden>
+        <button id="turn" type="button" aria-pressed="false">Play</button>
+        <button id="back-step" type="button" aria-label="Turn left five degrees">←</button>
+        <input type="range" min="0" max="71" value="0" id="azimuth" aria-label="Angle around the subject" aria-valuetext="0 degrees from the starting view">
+        <button id="next-step" type="button" aria-label="Turn right five degrees">→</button>
+        <output id="angle" for="azimuth">0°</output>
+        <button type="button" id="straight">Reset</button>
+      </div>
+      <figcaption><span class="hint">Drag to rotate.</span> Both views show the same 153,840 Gaussians. I rendered 72 angles, five degrees apart. The camera moves around a fixed pose.</figcaption>
+    </figure>
+    <details class="fit-note">
+      <summary>How I reconstructed the face</summary>
+      <p>I used COLMAP to estimate the camera positions and U²-Net to separate the person from the background in each view. I projected a 3D grid into the masks and used the boundary of the shared volume to place the first Gaussians. I sampled their colors from cameras that could see each point.</p>
+      <div class="steps">
+        <figure><img src="lab/portrait/initial.webp" loading="lazy" width="580" height="580" alt="Initial silhouette-based Gaussians with broad patches of color."><figcaption>Initial colors</figcaption></figure>
+        <figure><img src="lab/portrait/fit.webp" loading="lazy" width="580" height="580" alt="The optimized Gaussian fit before the face refinement."><figcaption>After optimization</figcaption></figure>
+        <figure><img src="lab/portrait/face.webp" loading="lazy" width="580" height="580" alt="Finer Gaussians along the measured facial surface."><figcaption>With facial landmarks</figcaption></figure>
+      </div>
+      <p>My renderer projects the 3D Gaussians into ellipses and composites them in depth order. I optimized their positions, shapes, opacity and view-dependent color against the masked photographs, then split larger Gaussians to capture smaller features.</p>
+      <p>The outlines gave me little information about the depth of the eye sockets or the bridge of the nose. I triangulated 468 MediaPipe landmarks from ten views and used the fitted surface to place smaller Gaussians. For their colors I favored the clearest frontal view and blended in two oblique views near the edges. That left the face too dark from the side. I fitted a smooth, view-dependent color correction over the facial surface, keeping the fine detail from the photographs.</p>
+      <p>Fine hairs, fingertips and the jawline still soften at some angles. The cameras recorded the same frame index, but their clock logs cannot establish that all 25 exposures were simultaneous.</p>
+      <p>Method references &nbsp; <a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/">Kerbl et al., 3D Gaussian Splatting</a> · <a href="https://github.com/xuebinqin/U-2-Net">U²-Net masks</a> · <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker">MediaPipe Face Landmarker</a></p>
+    </details>
+    <details class="fit-note" id="view-check">
+      <summary>How well did the model match two other views?</summary>
+      <p>I repeated the fit with two cameras left out, then rendered the model from their positions. I kept the calibration from all 25 cameras. The two photographs helped me diagnose the lighting, so this is a development check on one pose.</p>
+      <table>
+        <caption>RGB peak signal-to-noise ratio (dB). Higher values mean a closer pixel match.</caption>
+        <thead><tr><th scope="col">View and region</th><th scope="col">Initial</th><th scope="col">Optimized</th><th scope="col">Final</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">C01 · person</th><td>15.39</td><td>16.23</td><td>16.20</td></tr>
+          <tr><th scope="row">C01 · face</th><td>16.93</td><td>15.84</td><td>15.68</td></tr>
+          <tr><th scope="row">C08 · person</th><td>18.95</td><td>21.72</td><td>21.56</td></tr>
+          <tr><th scope="row">C08 · face</th><td>21.30</td><td>23.06</td><td>20.55</td></tr>
+        </tbody>
+      </table>
+      <p>I compared pixels inside the person’s mask in each photograph. For the face rows I restricted that mask to the outline of the detected landmarks. The final column includes the landmark fit, lighting correction and removal of faint stray Gaussians.</p>
+      <p>The final model matched the full figure better than the initial one in both views. I kept the facial refinement because the eyes and lips were easier to distinguish as I turned the model, even though the face scores fell in both views. The portrait above uses all 25 cameras.</p>
+    </details>
+  </section>
+  <section id="calibration" class="scene-block" aria-label="Capture geometry">
+    <h2>Where the cameras stood</h2>
+    <p>I used a later frame from each camera to check the room geometry. The checkerboard bends where it meets the floor. Its corners were much easier to match across views than the plain fabric of my trousers.</p>
     <div class="viewbar" hidden>
       <div class="views" role="group" aria-label="Reconstruction layers">
-        <button data-scene="fit" aria-pressed="true">Fitted surfaces</button>
+        <button data-scene="fit" aria-pressed="false">Targets</button>
         <button data-scene="cloud" aria-pressed="false">Matched points</button>
-        <button data-scene="layout" aria-pressed="false">25 cameras</button>
+        <button data-scene="layout" aria-pressed="true">25 cameras</button>
       </div>
       <div class="tools">
-        <button id="scene-above">From above</button><button id="scene-reset">Reset</button>
+        <button id="scene-above">From above</button><button id="scene-reset">Reset rig</button>
         <button id="scene-out" aria-label="Zoom out">−</button><button id="scene-in" aria-label="Zoom in">+</button>
       </div>
     </div>
     <figure>
       <div class="surface">
-        <img id="scene-poster" width="1440" height="810" src="lab/scene.webp" alt="Oblique view of a coarse human silhouette between a curved checkerboard, floor tiles and points on a patterned mat.">
+        <img id="scene-poster" width="1440" height="810" src="lab/scene.webp?v=2" alt="Fitted checkerboard targets and sparse 3D matches in the room.">
         <canvas hidden id="reconstruction" tabindex="0" aria-label="Rotate the reconstruction by dragging or using arrow keys. Plus and minus zoom. Escape resets."></canvas>
       </div>
-      <figcaption><span id="scene-caption" aria-live="polite">The curved board, the checkerboard on the floor and the silhouette reconstructed from the recording.</span> <span class="hint">Drag to turn the scene.</span></figcaption>
+      <figcaption><span id="scene-caption" aria-live="polite">The targets were fitted to a different frame from the same recording.</span> <span class="hint">Drag to turn the scene.</span></figcaption>
     </figure>
-    <details><summary>How the surfaces were fitted</summary>
+    <details><summary>How I fitted the targets</summary>
       <p>COLMAP located all 25 cameras and triangulated 8,891 points in the reference set. The point view shows 7,030 positions after cropping the cloud, keeping points with reprojection errors under two pixels, rounding the coordinates and merging duplicates. All coordinates are relative to the camera array.</p>
       <p>I fitted a curved profile to the points on the upright target. For the floor target, I marked the visible corners in three views and adjusted their positions on a fitted floor plane to minimize the projection error. The checks are redrawn to make the geometry easy to read. The dots on the mat are sparse matches.</p>
-      <p>For the person, I used ten manually traced silhouettes. I projected a grid of 3D samples into those views and kept the volume consistent with the outlines, allowing for small tracing errors. This gives a coarse visual hull. It can join the legs and fill gaps between the arms and torso. The original photographs are private.</p>
       <p>The frames share an index. The camera clocks have different origins, so I cannot establish that the shutters fired at the same instant.</p>
     </details>
   </section>

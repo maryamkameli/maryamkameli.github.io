@@ -1,0 +1,39 @@
+#portrait {position:relative;overflow:hidden;background:#f5f7f9;aspect-ratio:12/7;max-height:max(280px,100svh - 158px);cursor:grab;touch-action:pan-y;user-select:none;outline-offset:3px}
+#orbit-controls[hidden],#portrait [hidden] {display:none}
+#portrait:active {cursor:grabbing}
+#portrait:focus-visible {outline:2px solid var(--accent)}
+#portrait :is(img,canvas) {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;object-fit:contain}
+#orbit-controls {display:flex;align-items:center;gap:14px;min-height:52px;border-bottom:1px solid var(--line)}
+#orbit-controls button {padding:11px 2px}
+#orbit-controls :is(#next-step,#back-step) {font-size:1.33rem;min-width:36px}
+#turn {min-width:51px;text-align:left}
+#angle {font-variant-numeric:tabular-nums;min-width:4ch;text-align:right;font-size:1rem}
+#azimuth {flex:1;min-width:40px;height:29px;margin:0;cursor:ew-resize}
+#rig figcaption {max-width:84ch}
+#rig .fit-note {margin-top:20px}
+#rig .fit-note p {max-width:76ch}
+#rig .steps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:19px 0 5px}
+#rig .steps figcaption {font-size:.96rem;line-height:1.35;margin-top:6px;color:var(--ink-2)}
+#rig .steps img {width:100%;height:auto}
+#rig .fit-note table {max-width:38rem}
+#rig .fit-note summary::after {content:none}
+#rig .fit-note + .fit-note {margin-top:0}
+#rig .fit-note caption {padding:7px 0 10px}
+#rig .fit-note th,#rig .fit-note td {font-size:.95rem}
+#calibration {padding-top:27px;border-top:1px solid var(--line)}
+#calibration .surface {aspect-ratio:2.3}
+#calibration .surface img {background:#f5f7f9}
+#calibration :is(details,figcaption) {max-width:75ch}
+#calibration .hint {color:var(--ink)}
+#calibration .surface canvas:focus-visible {outline-offset:-3px}
+@media(max-width:700px){
+  #orbit-controls {gap:6px}
+  #orbit-controls :is(#next-step,#back-step) {min-width:28px}
+  #orbit-controls button,#angle {font-size:.94rem}
+  #turn {min-width:41px}
+  #rig .steps {gap:6px}
+  #rig .steps figcaption {font-size:.86rem}
+  #calibration .surface {aspect-ratio:1.6}
+  #rig .fit-note th,#rig .fit-note td {font-size:.83rem}
+  #portrait {aspect-ratio:1.41}
+}

@@ -28,11 +28,12 @@
 <link rel="stylesheet" href="studies/studies.css?v=1">
 <link rel="stylesheet" href="research/site.css?v=26d">
 <script defer src="lab/figures.js?v=27b"></script>
-<script defer src="lab/portrait.js?v=27b"></script>
+<script defer src="lab/portrait/live.js?v=3"></script>
 <script defer src="lab/robot.js?v=27b"></script>
 <link rel="stylesheet" href="lab/print.css?v=27b">
 <link rel="stylesheet" href="lab/portfolio.css?v=1">
 <link rel="stylesheet" href="assets/type.css?v=1">
+<link rel="stylesheet" href="lab/portrait.css?v=3">
 </head>
 
 <body class="paper notebook">
@@ -70,7 +71,7 @@
  <h1>Small studies</h1>
  <p>I kept coming back to a few questions while working on my larger projects. Here are the experiments I built to answer them.</p>
  <nav aria-label="Study index" class="index-links">
- <a href="vision.html">Computer vision experiments ↗</a><a href="shelf.html">Three views of a shelf ↗</a><a href="eeg-lab.html">Seizure detection ↗</a><a href="#reconstruction">Sunroom</a><a href="#fovea">Peripheral vision</a><a href="#motion">Motion</a><a href="#character">Splat portrait</a><a href="#wheel">Path tracing</a><a href="#drive">Teleoperation</a><a href="#muscle">Muscle signals</a>
+ <a href="vision.html">Computer vision experiments ↗</a><a href="shelf.html">Three views of a shelf ↗</a><a href="eeg-lab.html">Seizure detection ↗</a><a href="#reconstruction">Sunroom</a><a href="#fovea">Peripheral vision</a><a href="#motion">Motion</a><a href="#character">Portrait</a><a href="#wheel">Path tracing</a><a href="#drive">Teleoperation</a><a href="#muscle">Muscle signals</a>
  </nav>
 </header>
 <section class="entry" id="reconstruction">
@@ -118,15 +119,33 @@
 <section class="entry" id="character">
  <div class="story-copy">
   <div class="number">Study 4</div>
-  <h2>A face drawn with Gaussians</h2>
-  <p>My captured avatar has a trained appearance model. For this smaller rendering experiment I made a character from scratch, so I could move the eyes and jaw and change the number of primitives independently.</p>
-<p>I project each 3D point, scale its Gaussian footprint with depth and composite the footprints from back to front. Look at the edge of the curls as you turn the head and thin out the points.</p>
-  <p class="sources"><a href="lab/portrait.js">Renderer</a><a href="avatars.html#views">My captured avatar</a><a href="avatars.html#sequence">Preview the proposed study</a></p>
+  <h2>A self-portrait from 25 cameras</h2>
+  <p>In my first reconstruction, the seam on my shoulder was sharper than my eyes. The outlines from 25 cameras gave me the shape of my head, but very little depth around the bridge of my nose.</p>
+  <p>I triangulated 468 facial landmarks from ten views and placed smaller Gaussians along that surface. Turn the face into profile, then look at the hair behind the ear. The outline holds up better than the individual curls.</p>
+  <p class="sources"><a href="capture.html#rig">Full reconstruction</a><a href="capture.html#view-check">Two-camera check</a><a href="lab/portrait/live.js">Renderer</a></p>
  </div>
  <figure>
-  <canvas width="800" height="460" id="splat-view" aria-label="A procedural curly-haired character rendered with 3D Gaussian primitives"></canvas><div class="options" id="density" role="group" aria-label="Point density"><button type="button" value="1" aria-pressed="true">All splats</button><button type="button" value="4" aria-pressed="false">Every fourth</button><button type="button" value="12" aria-pressed="false">Every twelfth</button></div><label class="adjust">Turn<input id="turn-head" type="range" min="-75" max="75" value="-16"></label><label class="adjust">Blink and smile<input id="expression" type="range" min="0" max="100" value="8"></label>
-  <output id="splat-status"></output>
-  <figcaption>This is a procedural rig with isotropic splats. My separate 25-camera reconstruction uses GaussianAvatars and a tracked FLAME mesh.</figcaption>
+  <div class="mk-viewer" role="group" aria-label="Interactive 3D portrait">
+      <div class="mk-stage" tabindex="0" role="group" aria-label="3D view. Drag or use arrow keys to rotate. Hold Shift to pan. Use plus and minus to zoom, or Home to reset.">
+        <img class="mk-still" src="lab/portrait/bust.webp" loading="lazy" alt="A three-quarter view of my reconstructed face, with my hair tied back." width="1440" height="900">
+        <canvas aria-hidden="true"></canvas>
+        <span role="status"><noscript>Still view. Enable JavaScript to rotate the model.</noscript></span>
+      </div>
+      <div class="mk-poses" aria-label="Camera positions" role="group">
+        <button type="button" disabled data-pose="body" aria-pressed="false"><img alt="" src="lab/portrait/body.webp" width="210" height="164">Full body</button>
+        <button type="button" disabled data-pose="head" aria-pressed="true"><img alt="" src="lab/portrait/head.webp" width="210" height="164">Face</button>
+        <button type="button" disabled data-pose="hair" aria-pressed="false"><img alt="" src="lab/portrait/hair.webp" width="210" height="164">Hair</button>
+        <button type="button" disabled data-pose="left" aria-pressed="false"><img alt="" src="lab/portrait/left.webp" width="210" height="164">Left hand</button>
+        <button type="button" disabled data-pose="right" aria-pressed="false"><img alt="" src="lab/portrait/right.webp" width="210" height="164">Right hand</button>
+      </div>
+      <div class="mk-tools">
+        <button type="button" disabled data-op="out" aria-label="Zoom out">−</button>
+        <button type="button" disabled data-op="in" aria-label="Zoom in">+</button>
+        <button type="button" disabled data-op="reset">Reset view</button>
+        <button type="button" disabled data-op="expand">Expand</button>
+      </div>
+    </div>
+  <figcaption>One pose from my 25-camera recording. Drag to rotate, scroll or pinch to zoom, and Shift-drag or use two fingers to pan.</figcaption>
  </figure>
 </section>
 <section class="entry" id="wheel">

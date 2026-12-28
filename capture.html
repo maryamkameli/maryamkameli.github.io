@@ -40,8 +40,8 @@
 <link rel="stylesheet" href="assets/type.css?v=1">
 <link rel="stylesheet" href="lab/work.css?v=1">
 <link rel="stylesheet" href="lab/geometry.css?v=1">
-<link rel="stylesheet" href="lab/portrait.css?v=1">
-<script defer src="lab/portrait/turn.js?v=1"></script>
+<link rel="stylesheet" href="lab/portrait.css?v=3">
+<script defer src="lab/portrait/live.js?v=3"></script>
 <script defer src="lab/scene.js?v=2"></script>
 <script defer src="lab/capture.js?v=2"></script>
 </head>
@@ -78,41 +78,51 @@
   <header class="chapter">
     <a class="read" href="projects.html">← Projects</a>
     <h1 class="proj-title">A portrait from 25 cameras</h1>
-    <p>I used one frame from each camera to reconstruct a single pose. The folds in my shirt came through early. The eyes blurred together, so I fitted the face separately.</p>
+    <p>I picked the same frame number from 25 recordings and reconstructed one pose. The seams of my shirt came through before I could make out my eyes. I went back to the original frames to fit the face, hair and hands in more detail.</p>
   </header>
 
   <section id="rig" class="scene-block" aria-label="3D Gaussian Splatting portrait">
     <figure>
-      <div id="portrait" role="group" tabindex="0" aria-label="Full body and portrait from the same Gaussian reconstruction. Drag horizontally or use the arrow keys to change the angle. Press space to play or pause.">
-        <img id="pose-photo" src="lab/portrait/v00.webp" width="1440" height="840" fetchpriority="high" draggable="false" alt="Full-length and close views of the same reconstructed person in a blue shirt.">
-        <canvas id="orbit" width="540" height="315" aria-hidden="true" hidden></canvas>
+      <div class="mk-viewer" role="group" aria-label="Interactive 3D portrait">
+      <div class="mk-stage" tabindex="0" role="group" aria-label="3D view. Drag or use arrow keys to rotate. Hold Shift to pan. Use plus and minus to zoom, or Home to reset.">
+        <img class="mk-still" src="lab/portrait/bust.webp" alt="A three-quarter view of my reconstructed face, with my hair tied back." width="1440" height="900">
+        <canvas aria-hidden="true"></canvas>
+        <span role="status"><noscript>Still view. Enable JavaScript to rotate the model.</noscript></span>
       </div>
-      <div id="orbit-controls" hidden>
-        <button id="turn" type="button" aria-pressed="false">Play</button>
-        <button id="back-step" type="button" aria-label="Turn left five degrees">←</button>
-        <input type="range" min="0" max="71" value="0" id="azimuth" aria-label="Angle around the subject" aria-valuetext="0 degrees from the starting view">
-        <button id="next-step" type="button" aria-label="Turn right five degrees">→</button>
-        <output id="angle" for="azimuth">0°</output>
-        <button type="button" id="straight">Reset</button>
+      <div class="mk-poses" aria-label="Camera positions" role="group">
+        <button type="button" disabled data-pose="body" aria-pressed="false"><img alt="" src="lab/portrait/body.webp" width="210" height="164">Full body</button>
+        <button type="button" disabled data-pose="head" aria-pressed="true"><img alt="" src="lab/portrait/head.webp" width="210" height="164">Face</button>
+        <button type="button" disabled data-pose="hair" aria-pressed="false"><img alt="" src="lab/portrait/hair.webp" width="210" height="164">Hair</button>
+        <button type="button" disabled data-pose="left" aria-pressed="false"><img alt="" src="lab/portrait/left.webp" width="210" height="164">Left hand</button>
+        <button type="button" disabled data-pose="right" aria-pressed="false"><img alt="" src="lab/portrait/right.webp" width="210" height="164">Right hand</button>
       </div>
-      <figcaption><span class="hint">Drag to rotate.</span> Both views show the same 153,840 Gaussians. I rendered 72 angles, five degrees apart. The camera moves around a fixed pose.</figcaption>
+      <div class="mk-tools">
+        <button type="button" disabled data-op="out" aria-label="Zoom out">−</button>
+        <button type="button" disabled data-op="in" aria-label="Zoom in">+</button>
+        <button type="button" disabled data-op="reset">Reset view</button>
+        <button type="button" disabled data-op="expand">Expand</button>
+      </div>
+    </div>
+      <figcaption>Drag to rotate. Scroll or pinch to zoom. Shift-drag or move two fingers to pan. Each view uses the same 260,773 Gaussians.</figcaption>
     </figure>
     <details class="fit-note">
-      <summary>How I reconstructed the face</summary>
+      <summary>How I fitted the face, hair and hands</summary>
       <p>I used COLMAP to estimate the camera positions and U²-Net to separate the person from the background in each view. I projected a 3D grid into the masks and used the boundary of the shared volume to place the first Gaussians. I sampled their colors from cameras that could see each point.</p>
       <div class="steps">
         <figure><img src="lab/portrait/initial.webp" loading="lazy" width="580" height="580" alt="Initial silhouette-based Gaussians with broad patches of color."><figcaption>Initial colors</figcaption></figure>
         <figure><img src="lab/portrait/fit.webp" loading="lazy" width="580" height="580" alt="The optimized Gaussian fit before the face refinement."><figcaption>After optimization</figcaption></figure>
         <figure><img src="lab/portrait/face.webp" loading="lazy" width="580" height="580" alt="Finer Gaussians along the measured facial surface."><figcaption>With facial landmarks</figcaption></figure>
+        <figure><img src="lab/portrait/refined.webp" loading="lazy" width="580" height="580" alt="Final rendering showing the eyes, eyebrows and hairline."><figcaption>After local refinement</figcaption></figure>
       </div>
       <p>My renderer projects the 3D Gaussians into ellipses and composites them in depth order. I optimized their positions, shapes, opacity and view-dependent color against the masked photographs, then split larger Gaussians to capture smaller features.</p>
       <p>The outlines gave me little information about the depth of the eye sockets or the bridge of the nose. I triangulated 468 MediaPipe landmarks from ten views and used the fitted surface to place smaller Gaussians. For their colors I favored the clearest frontal view and blended in two oblique views near the edges. That left the face too dark from the side. I fitted a smooth, view-dependent color correction over the facial surface, keeping the fine detail from the photographs.</p>
+      <p>I cropped the head in all 25 views and each hand in 15. I used optical flow to align the crops to the first fit, then split larger Gaussians and fitted the smaller ones to the local detail. In the last pass I kept their positions fixed and adjusted how their colors change with viewing direction.</p>
       <p>Fine hairs, fingertips and the jawline still soften at some angles. The cameras recorded the same frame index, but their clock logs cannot establish that all 25 exposures were simultaneous.</p>
       <p>Method references &nbsp; <a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/">Kerbl et al., 3D Gaussian Splatting</a> · <a href="https://github.com/xuebinqin/U-2-Net">U²-Net masks</a> · <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker">MediaPipe Face Landmarker</a></p>
     </details>
     <details class="fit-note" id="view-check">
-      <summary>How well did the model match two other views?</summary>
-      <p>I repeated the fit with two cameras left out, then rendered the model from their positions. I kept the calibration from all 25 cameras. The two photographs helped me diagnose the lighting, so this is a development check on one pose.</p>
+      <summary>Two views I left out of the first fit</summary>
+      <p>These measurements are from the earlier fit, before I refined the hair and hands. I left out two cameras and rendered the model from their positions. I kept the calibration from all 25 cameras. I used those photographs to check the lighting, so they are part of development. The interactive model above uses all 25 views.</p>
       <table>
         <caption>RGB peak signal-to-noise ratio (dB). Higher values mean a closer pixel match.</caption>
         <thead><tr><th scope="col">View and region</th><th scope="col">Initial</th><th scope="col">Optimized</th><th scope="col">Final</th></tr></thead>
@@ -124,7 +134,7 @@
         </tbody>
       </table>
       <p>I compared pixels inside the person’s mask in each photograph. For the face rows I restricted that mask to the outline of the detected landmarks. The final column includes the landmark fit, lighting correction and removal of faint stray Gaussians.</p>
-      <p>The final model matched the full figure better than the initial one in both views. I kept the facial refinement because the eyes and lips were easier to distinguish as I turned the model, even though the face scores fell in both views. The portrait above uses all 25 cameras.</p>
+      <p>In that test, the full figure matched both photographs better after optimization. I kept the facial refinement because the eyes and lips were easier to distinguish as I turned the model, even though the face scores fell in both views.</p>
     </details>
   </section>
   <section id="calibration" class="scene-block" aria-label="Capture geometry">

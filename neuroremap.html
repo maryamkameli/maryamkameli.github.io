@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroRemap · Flexible HD-EMG sleeves · Maryam Kameli</title>
+<meta name="description" content="Unroll two high-density EMG sleeves and see how 128 gold contacts on each flexible circuit connect to a pair of amplifier chips.">
+<meta name="author" content="Maryam Kameli">
+<link rel="canonical" href="https://maryamkameli.github.io/neuroremap.html">
+<link rel="icon" type="image/svg+xml" href="assets/mk-icon.svg">
+<link rel="preload" href="assets/fonts/plex-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="NeuroRemap · Flexible HD-EMG sleeves">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maryamkameli.github.io/neuroremap.html">
+<meta property="og:image" content="https://maryamkameli.github.io/neuroremap/sleeves.jpg">
+<meta property="og:image:alt" content="Two flexible circuits curved into sleeves, with 128 contacts each.">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  try {
+    var t = localStorage.getItem("theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101820" media="(prefers-color-scheme: dark)">
+
+<link rel="stylesheet" href="style.css?v=20261217blue">
+<link rel="stylesheet" href="maryam.css?v=20261217type">
+
+<link rel="stylesheet" href="studies/studies.css?v=1">
+<link rel="stylesheet" href="research/site.css?v=26d">
+<link rel="stylesheet" href="lab/print.css?v=27b">
+<link rel="stylesheet" href="lab/portfolio.css?v=1">
+<link rel="stylesheet" href="assets/type.css?v=1">
+<link rel="stylesheet" href="neuroremap/study.css">
+<script defer src="main.js?v=20261216c"></script>
+<script defer src="neuroremap/sleeves.js"></script>
+<script defer src="neuroremap/study.js"></script>
+</head>
+<body class="paper">
+<a href="#main" class="skip">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-name" href="./" aria-label="Maryam Kameli, home"><img class="monogram" src="assets/mk.svg" width="54" height="32" alt="MK"></a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Site">
+      <a href="./#research">Work</a>
+      <a href="./#publications">Publications</a>
+      <a href="projects.html">Projects</a>
+      <a href="studies.html">Studies</a>
+      <a href="./#news">News</a>
+      <a href="assets/cv.pdf?v=20261217academic">CV</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M4.4 12H2M22 12h-2.4M6.0 6.0 4.3 4.3M19.7 19.7 18 18M18 6.0l1.7-1.7M4.3 19.7 6.0 18"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.2A8.2 8.2 0 0 1 9.8 3.8a8.4 8.4 0 1 0 10.4 10.4z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap emg">
+  <section id="sleeves" class="opening" aria-labelledby="project-title">
+    <div>
+      <p class="credit">NeuroRemap · High-density surface EMG</p>
+      <h1 id="project-title">Flexible sleeves for recording muscle activity</h1>
+      <p>Which leg muscles respond when we change the pattern of epidural spinal cord stimulation?</p>
+      <p>I designed two flexible circuits in KiCad to record those responses. One wraps around the thigh and the other around the calf. Each places 128 gold contacts against the skin.</p>
+      <a class="jump" href="#contacts">Follow a contact ↓</a>
+    </div>
+    <figure>
+      <div class="model">
+        <img id="poster" src="neuroremap/sleeves.jpg" width="1600" height="900" fetchpriority="high" alt="The larger thigh circuit curves inward on the left, with a connector tail at the bottom. The smaller calf circuit on the right has its tail at the top.">
+        <canvas hidden tabindex="0" role="slider" id="surface" aria-label="Rotate both sleeves" aria-valuemin="-65" aria-valuemax="65" aria-valuenow="0" aria-describedby="turn"></canvas>
+      </div>
+      <div class="bend" id="fold-tools" hidden>
+        <button type="button" id="flat">Flat</button>
+        <input type="range" min="0" max="100" value="70" id="fold" aria-label="Wrap the sleeves">
+        <button type="button" id="wrapped">Wrapped</button>
+        <button type="button" id="reset" aria-label="Reset the sleeve view">Reset</button>
+      </div>
+      <figcaption><span id="turn" hidden>Drag sideways to rotate, or use the arrow keys. </span>Thigh and calf at the same scale. The bend and traces are illustrative.</figcaption>
+    </figure>
+  </section>
+
+  <section id="contacts" class="chapter" aria-labelledby="map-title">
+    <div class="intro-map">
+      <h2 id="map-title">One contact, two layouts</h2>
+      <p>Both sleeves use the same amplifier board, called a headstage. Each chip reads 64 contacts. Try switching sleeves with E9 selected. It connects to U2 on the thigh and U1 on the calf.</p>
+    </div>
+    <div class="tools" id="map-tools" hidden>
+      <div role="group" aria-label="Sleeve">
+        <button type="button" data-part="thigh" aria-pressed="true">Thigh</button>
+        <button type="button" data-part="calf" aria-pressed="false">Calf</button>
+      </div>
+      <div class="contact-picker">
+        <label for="electrode">Contact</label>
+        <button type="button" id="prev" aria-label="Previous contact">−</button>
+        <select id="electrode"></select>
+        <button type="button" id="next" aria-label="Next contact">+</button>
+      </div>
+      <output id="route" for="electrode" aria-live="polite">Thigh E9 → U2</output>
+    </div>
+    <div class="comparison">
+      <figure>
+        <div class="sheet" id="sheet">
+          <img id="layout" src="neuroremap/thigh.webp" width="1860" height="1128" alt="The flat thigh sleeve with eight rows of 16 contacts and 97 circular cutouts.">
+          <svg id="marker" aria-hidden="true" viewBox="0 0 620 376" hidden>
+            <g id="spot" transform="translate(324 14)">
+              <circle r="12" fill="#1559bd" stroke="#fff" stroke-width="3"/>
+              <circle r="4.8" fill="#ffdc77" stroke="#142748" stroke-width="1.3"/>
+            </g>
+          </svg>
+        </div>
+        <figcaption><strong id="dimensions">Thigh · 620 × 376 mm</strong><span id="count">8 rows of contacts · 97 cutouts</span></figcaption>
+      </figure>
+      <figure>
+        <div class="board">
+          <img src="assets/img/hhri-headstage-render.jpg" width="2000" height="997" alt="Headstage layout with two amplifier dies. The enlargement shows the wires connecting a die to two staggered rows of landing pads.">
+          <svg viewBox="0 0 1160 578" aria-hidden="true">
+            <g id="U1" transform="translate(222 289)"><rect x="-69" y="-42" width="138" height="84" rx="4"/><text y="15">U1</text></g>
+            <g id="U2" class="selected" transform="translate(519 289)"><rect x="-69" y="-42" width="138" height="84" rx="4"/><text y="15">U2</text></g>
+          </svg>
+        </div>
+        <figcaption><strong>Headstage · 36 × 26 mm</strong><span>Two Intan RHD2164 chips</span></figcaption>
+      </figure>
+    </div>
+    <p class="note" id="how" hidden>Select a gold contact on the sleeve or use the menu. Blue marks the contact and the chip that reads it. The larger circles are cutouts that help the sleeve flex.</p>
+  </section>
+
+  <section class="chapter close-up" aria-labelledby="bonds-title">
+    <div>
+      <h2 id="bonds-title">Fitting two chips on the board</h2>
+      <p>When the packaged amplifiers became unavailable, I adapted Intan’s reference design to use bare silicon dies. That meant designing a landing pad for each fine wire that connects a die to the board.</p>
+      <p>I split the input pads into two staggered rows so I could leave more space between them. Each die needs 82 wires, including 64 for the recording inputs.</p>
+    </div>
+    <figure>
+      <img src="neuroremap/bonds.svg" width="800" height="440" loading="lazy" alt="Oblique detail of a silicon die. Wires from adjacent input pads arch alternately to the nearer and farther rows of gold pads on the circuit board.">
+      <figcaption>Detail of the input wires before encapsulation. The loops are drawn for clarity.</figcaption>
+    </figure>
+  </section>
+  <section class="chapter system" aria-labelledby="end-title">
+    <figure>
+      <img src="neuroremap/placement.svg" loading="lazy" width="520" height="396" alt="A thigh and calf sleeve on each leg, with 128 recording sites per sleeve.">
+      <figcaption>Illustrated placement · 256 recording sites per leg</figcaption>
+    </figure>
+    <div>
+      <h2 id="end-title">From one sleeve to both legs</h2>
+      <p>NeuroRemap studies spinal stimulation in people with spinal cord injury. I designed the recording side of the system to measure muscle activity using surface electromyography (EMG). Each of the four headstages digitizes 128 channels and sends them to an Open Ephys acquisition board over an SPI cable.</p>
+      <p>The sleeves arrived in December 2026. The full design has 512 channels. We still need to verify simultaneous recording on the bench.</p>
+      <p class="byline">I worked on NeuroRemap with the Darrow and Netoff labs at Hennepin Healthcare Research Institute and the University of Minnesota. Jonathan Shulgach’s work at Carnegie Mellon informed my sleeve design.</p>
+      <a class="jump" href="projects.html#neuroremap">More projects →</a>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p><a href="#main">Back to the top ↑</a> &nbsp; &nbsp; <a href="mailto:kamel026@umn.edu">kamel026@umn.edu</a></p>
+    <p class="footer-links">
+      <a href="./">Home</a>
+      <a href="https://scholar.google.com/citations?user=oxiSefEAAAAJ">Scholar</a>
+      <a href="https://github.com/maryamkameli">GitHub</a>
+    </p>
+    <p class="footer-note">Last updated December 2026</p>
+  </div>
+</footer>
+</body>
+</html>

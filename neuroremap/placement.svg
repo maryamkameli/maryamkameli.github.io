@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 520 396" width="520" height="396" role="img" aria-labelledby="heading desc">
+  <title id="heading">Four sleeves on two legs</title>
+  <desc id="desc">Two thigh arrays and two calf arrays. Each represents 128 recording contacts. Contacts face inward and are shown through the film.</desc>
+  <defs>
+    <linearGradient id="limb">
+      <stop stop-color="#9eb2c6"/><stop offset=".36" stop-color="#e2eaf3"/><stop offset=".66" stop-color="#d1dce7"/><stop offset="1" stop-color="#94a8bd"/>
+    </linearGradient>
+    <linearGradient id="flex">
+      <stop stop-color="#995216"/><stop offset=".16" stop-color="#cb7623"/><stop offset=".39" stop-color="#ffbb58"/>
+      <stop offset=".6" stop-color="#e8912d"/><stop offset=".93" stop-color="#a75a17"/><stop offset="1" stop-color="#81430c"/>
+    </linearGradient>
+    <g id="leg">
+      <path fill="url(#limb)" stroke="#71879d" stroke-width="1.15" d="M166-12 Q146 29 159 91 Q162 109 170 138 C174 152 170 164 174 176 Q177 186 171 211 C160 261 186 286 181 325 Q177 340 162 350 Q149 358 148 368 Q147 376 158 377 L188 377 Q197 375 202 360 L211 348 Q215 341 211 332 L209 316 Q210 296 224 261 Q234 239 229 208 L224 179 Q231 149 226 140 C225 132 235 117 241 95 Q255 44 256 20 L260-12Z"/>
+      <path fill="none" stroke="#71889f" stroke-width="1.2" opacity=".64" d="M167 10Q166 77 186 129M179 150C172 169 197 183 206 168Q219 158 214 146M202 177Q208 191 212 214M190 181L189 201M204 269Q196 304 199 325Q187 348 170 355M179 345L191 346M164 360Q160 366 161 375"/>
+      <path fill="#fff" opacity=".42" d="M179 181 Q191 199 180 231 Q188 269 187 310 Q205 215 179 181"/>
+      <path fill="url(#flex)" stroke="#9d570d" d="M153 24Q200 38 253 24Q250 85 227 136Q201 145 168 136Q151 74 153 24Z"/>
+      <path fill="url(#flex)" stroke="#9d570d" d="M172 197Q199 205 228 197Q236 233 222 269L215 288Q202 293 179 288Q161 237 172 197Z"/>
+      <g fill="none" stroke="#743908" stroke-linecap="round" opacity=".62">
+        <path stroke-width="5.6" stroke-dasharray=".1 11.6" d="M161 38Q204 49 249 38 M162 51Q199 63 245 51 M164 64Q200 75 242 64 M166 77Q199 88 239 77 M168 90Q200 101 237 90 M170 103Q197 114 234 103 M172 116Q199 126 228 116"/>
+        <path stroke-width="3.8" stroke-dasharray=".1 8" d="M176 206Q200 213 225 206 M174 215Q200 222 227 215 M173 224Q201 231 227 224 M173 233Q201 240 226 233 M174 242Q200 249 225 242 M175 251Q200 258 222 251 M177 260Q199 267 219 260 M179 269Q197 276 216 269 M181 278Q195 284 214 278"/>
+      </g>
+      <g fill="none" stroke="#fff2ba" stroke-linecap="round">
+        <path stroke-width="2.6" stroke-dasharray=".1 11.1" d="M158 31Q200 43 251 31 M158 44Q201 56 248 44 M160 57Q201 69 245 57 M162 70Q201 82 243 70 M164 83Q202 95 240 83 M167 96Q197 108 237 96 M169 109Q202 121 232 109 M173 124Q199 134 228 124"/>
+        <path stroke-width="2.1" stroke-dasharray=".1 7.9" d="M174 202Q199 210 226 202 M172 211Q200 219 227 211 M171 220Q201 228 228 220 M171 229Q201 237 227 229 M171 238Q199 246 226 238 M172 247Q200 255 224 247 M174 256Q198 264 221 256 M177 265Q200 273 219 265 M178 274Q198 282 217 274 M180 283Q198 290 214 283"/>
+      </g>
+    </g>
+  </defs>
+  <path d="M0 0H520V396H0Z" fill="#ebf1f7"/>
+  <use xlink:href="#leg"/>
+  <use xlink:href="#leg" transform="translate(520) scale(-1 1)"/>
+  <g font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#122641">
+    <text x="25" y="64">Thigh</text><text x="25" y="90" fill="#114da8" font-weight="600">128</text>
+    <text x="25" y="226">Calf</text><text x="25" y="252" fill="#114da8" font-weight="600">128</text>
+    <text x="495" y="64" text-anchor="end">Thigh</text><text x="495" y="90" fill="#114da8" font-weight="600" text-anchor="end">128</text>
+    <text x="495" y="226" text-anchor="end">Calf</text><text x="495" y="252" fill="#114da8" font-weight="600" text-anchor="end">128</text>
+  </g>
+  <path d="M80 82H167 M353 82H440 M80 244H176 M344 244H440" fill="none" stroke="#184d91" stroke-width="1.6"/>
+  <g fill="#104f9d" stroke="#fff" stroke-width="1.4"><circle cx="167" cy="82" r="4"/><circle cx="353" cy="82" r="4"/><circle cx="176" cy="244" r="4"/><circle cx="344" cy="244" r="4"/></g>
+</svg>

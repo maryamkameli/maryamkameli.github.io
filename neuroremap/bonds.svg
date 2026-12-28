@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 440" width="800" height="440" role="img" aria-labelledby="title desc">
+  <title id="title">Staggered wire bonds</title>
+  <desc id="desc">A magnified illustration of ten input wires arcing from the die to alternating rows of gold pads.</desc>
+  <defs>
+    <linearGradient id="board" x2=".33" y2="1">
+      <stop stop-color="#104537"/><stop offset=".58" stop-color="#176046"/><stop offset="1" stop-color="#0d4438"/>
+    </linearGradient>
+    <linearGradient id="die" x2="1" y2=".22">
+      <stop stop-color="#384664"/><stop offset=".36" stop-color="#5a677e"/><stop offset=".7" stop-color="#313951"/><stop offset="1" stop-color="#18243e"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".92" y2=".32">
+      <stop stop-color="#835425"/><stop offset=".26" stop-color="#eebf57"/><stop offset=".48" stop-color="#ffefad"/><stop offset=".8" stop-color="#d88725"/><stop offset="1" stop-color="#bc7324"/>
+    </linearGradient>
+    <linearGradient id="wire" x2=".18" y2="1">
+      <stop stop-color="#a76d26"/><stop offset=".15" stop-color="#ffe4a2"/><stop offset=".27" stop-color="#fff1c2"/><stop offset=".64" stop-color="#dda53b"/><stop offset=".88" stop-color="#ffdb77"/><stop offset="1" stop-color="#a36a22"/>
+    </linearGradient>
+    <radialGradient id="ball" cx=".35" cy=".25" r=".74">
+      <stop stop-color="#fffce6"/><stop offset=".33" stop-color="#ffe590"/><stop offset=".71" stop-color="#ce882c"/><stop offset="1" stop-color="#684620"/>
+    </radialGradient>
+    <pattern id="grid" width="23" height="16" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .1 -.42 1 0 0)">
+      <path d="M0 16V0H23" stroke="#b4c5d8" stroke-opacity=".23" fill="none"/>
+    </pattern>
+    <g id="land">
+      <path d="M-8 -28H16L-8 31H-32Z" fill="#07281f" opacity=".66" transform="translate(0 4)"/>
+      <path d="M-8 -28H16L-8 31H-32Z" fill="url(#gold)" stroke="#ffdb88" stroke-width="1"/>
+      <path d="M-9 -28H15" stroke="#fff7c1" stroke-width="2"/>
+      <path d="M-8 12L-2 -4L6 -4L0 12L-5 15Z" fill="url(#gold)" stroke="#9c681e"/>
+    </g>
+    <g id="pair">
+      <g fill="none" stroke-linecap="round">
+        <path d="M-65 143L-164 387M-44 211L-136 430" stroke="#0e4233" stroke-width="9"/>
+        <path d="M-65 143L-164 387M-44 211L-136 430" stroke="#328260" stroke-width="4"/>
+        <path d="M-1 32Q-28 78-46 137M48 37Q0 119-19 205" stroke="#09291f" opacity=".35" stroke-width="6"/>
+      </g>
+      <use xlink:href="#land" x="-63" y="149"/>
+      <use xlink:href="#land" x="-42" y="220"/>
+    </g>
+    <g id="start">
+      <path d="M-8 -10L16 -8L8 11L-16 9Z" fill="#ced7e1" stroke="#15203b" stroke-width="1.2"/>
+      <ellipse rx="8.7" ry="7" fill="url(#ball)"/>
+    </g>
+    <g id="bonds">
+      <use xlink:href="#start"/><use xlink:href="#start" x="48" y="4.8"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="M0 0C-1 -38-27 -42-35 -15S-54 102-63 149M48 4.8C47 -61 17 -59 7 -21S-25 137-42 220" stroke="#172222" stroke-width="6.4"/>
+        <path d="M0 0C-1 -38-27 -42-35 -15S-54 102-63 149M48 4.8C47 -61 17 -59 7 -21S-25 137-42 220" stroke="url(#wire)" stroke-width="4.6"/>
+        <path d="M-1 -1C-2 -39-28 -43-36 -16S-55 101-64 148M47 4C46 -62 16 -60 6 -22S-26 136-43 219" stroke="#fff2be" opacity=".9" stroke-width="1.1"/>
+      </g>
+    </g>
+  </defs>
+  <path fill="url(#board)" d="M0 0H800V440H0Z"/>
+  <g transform="translate(140 94)">
+    <use xlink:href="#pair"/><use xlink:href="#pair" x="96" y="9.6"/><use xlink:href="#pair" x="192" y="19.2"/>
+    <use xlink:href="#pair" x="288" y="28.8"/><use xlink:href="#pair" x="384" y="38.4"/>
+  </g>
+  <path d="M0 62L800 142V238L0 158Z" fill="#0b2522" opacity=".6"/>
+  <path d="M0 50L800 130V205L0 125Z" fill="#121b2c"/>
+  <path d="M0 0H800V174L0 94Z" fill="url(#die)"/>
+  <path d="M0 0H800V174L0 94Z" fill="url(#grid)"/>
+  <path d="M0 94L800 174M0 59L800 139" fill="none" stroke="#acb8ca" stroke-width="1.8"/>
+  <g transform="translate(140 94)">
+    <use xlink:href="#bonds" x="384" y="38.4"/><use xlink:href="#bonds" x="288" y="28.8"/>
+    <use xlink:href="#bonds" x="192" y="19.2"/><use xlink:href="#bonds" x="96" y="9.6"/><use xlink:href="#bonds"/>
+  </g>
+  <g fill="white" font-family="Helvetica,Arial,sans-serif" font-size="25">
+    <text x="617" y="59">Silicon die</text>
+    <text x="617" y="230">Bond wire</text>
+    <text x="617" y="289">Near row</text>
+    <text x="617" y="358">Far row</text>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="1.8">
+    <path d="M601 221H535L511 205M601 281H461M601 351H482"/>
+  </g>
+  <g fill="#fff"><circle cx="511" cy="205" r="4"/><circle cx="461" cy="281" r="4"/><circle cx="482" cy="351" r="4"/></g>
+</svg>

@@ -103,3 +103,43 @@
   .emg #poster[hidden] {display:block!important}
   .emg section {break-inside:avoid}
 }
+
+/* Paper fitting and fabrication photographs */
+.emg .shortcuts {display:flex;flex-wrap:wrap;column-gap:1.4rem}
+.emg .shortcuts .jump {display:inline-block}
+.emg #hardware {padding-bottom:var(--space)}
+.emg .photo-heading {display:flex;align-items:baseline;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;margin-bottom:22px}
+.emg .photo-heading h2 {font-size:clamp(1.72rem,2.55vw,2.2rem)}
+.emg .photo-heading p {margin:0;font-size:.97rem;color:var(--muted)}
+.emg .photos {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,25px)}
+.emg .photos a {display:block;cursor:zoom-in}
+.emg .photos img {aspect-ratio:4/3;object-fit:cover}
+.emg .photos figcaption {margin-top:10px}
+.emg #photo-view {
+  color:var(--ink);background:var(--paper);border:0;margin:auto;
+  width:min(94vw,1040px);max-width:none;max-height:94vh;max-height:94dvh;padding:0;
+}
+.emg #photo-view::backdrop {background:rgba(3,12,24,.86)}
+body:has(#photo-view[open]) {overflow:hidden}
+.emg .photo-controls {display:flex;align-items:center;gap:10px;padding:5px 12px}
+.emg .photo-controls button {font-size:1.35rem;line-height:1;min-width:44px}
+.emg #photo-close {margin-left:auto;font-size:1.05rem}
+.emg #photo-number {font-size:.98rem;font-variant-numeric:tabular-nums}
+.emg #large-photo {width:auto;max-width:100%;height:auto;max-height:69vh;max-height:69dvh;margin:auto}
+.emg #photo-caption {margin:0 auto;padding:14px 20px 18px;text-align:center;color:var(--ink-2)}
+@media(max-width:650px) {
+  .emg .shortcuts {gap:6px 16px;margin-top:18px}
+  .emg .shortcuts .jump {font-size:.94rem;margin:0}
+  .emg .photos {grid-template-columns:1fr 1fr;column-gap:12px;row-gap:20px}
+  .emg .photos figure:first-child {grid-column:1/-1}
+  .emg .photos figcaption {font-size:.925rem}
+  .emg .photo-controls {padding:5px;gap:4px}
+  .emg #photo-caption {padding:12px 14px 16px;font-size:.95rem}
+}
+@media(max-width:790px) {
+  .emg .fit {display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .emg .fit>div {display:contents}
+  .emg .fit figure {order:1}
+  .emg .fit p:not(.credit),.emg .fit nav {order:2}
+  .emg .fit .question {margin-top:20px}
+}

@@ -12,8 +12,8 @@
 <meta property="og:title" content="NeuroRemap · Flexible HD-EMG sleeves">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://maryamkameli.github.io/neuroremap.html">
-<meta property="og:image" content="https://maryamkameli.github.io/neuroremap/sleeves.jpg">
-<meta property="og:image:alt" content="Two flexible circuits curved into sleeves, with 128 contacts each.">
+<meta property="og:image" content="https://maryamkameli.github.io/neuroremap/contact-pad.webp">
+<meta property="og:image:alt" content="Close-up photograph of a gold pad and the traces running beside it on the thigh sleeve.">
 <meta name="twitter:card" content="summary_large_image">
 <script>
   try {
@@ -33,10 +33,11 @@
 <link rel="stylesheet" href="lab/print.css?v=27b">
 <link rel="stylesheet" href="lab/portfolio.css?v=1">
 <link rel="stylesheet" href="assets/type.css?v=1">
-<link rel="stylesheet" href="neuroremap/study.css">
+<link rel="stylesheet" href="neuroremap/study.css?v=photos">
 <script defer src="main.js?v=20261216c"></script>
 <script defer src="neuroremap/sleeves.js"></script>
 <script defer src="neuroremap/study.js"></script>
+<script defer src="neuroremap/photos.js"></script>
 </head>
 <body class="paper">
 <a href="#main" class="skip">Skip to content</a>
@@ -66,17 +67,65 @@
 </header>
 
 <main id="main" class="wrap emg">
-  <section id="sleeves" class="opening" aria-labelledby="project-title">
+  <section class="opening fit" aria-labelledby="project-title">
     <div>
       <p class="credit">NeuroRemap · High-density surface EMG</p>
       <h1 id="project-title">Flexible sleeves for recording muscle activity</h1>
-      <p>Which leg muscles respond when we change the pattern of epidural spinal cord stimulation?</p>
-      <p>I designed two flexible circuits in KiCad to record those responses. One wraps around the thigh and the other around the calf. Each places 128 gold contacts against the skin.</p>
-      <a class="jump" href="#contacts">Follow a contact ↓</a>
+      <p class="question">Which leg muscles respond when we change the pattern of epidural spinal cord stimulation? I designed two sleeves to record those responses, one for the thigh and one for the calf.</p>
+      <p>Before ordering the circuits, I printed the layouts at full size and taped the sheets together. That let me check how the sleeves wrapped around the leg and where the connectors would sit.</p>
+      <nav class="shortcuts" aria-label="Interactive views">
+        <a class="jump" href="#sleeves">Unroll the sleeves ↓</a>
+        <a class="jump" href="#contacts">Follow a contact ↓</a>
+      </nav>
+    </div>
+    <figure>
+      <img src="neuroremap/calf-fit.webp" width="1536" height="1024" fetchpriority="high" alt="Illustration of a hand holding a taped paper template around a calf, with the narrow connector tab pointing toward the knee.">
+      <figcaption>Paper fit check · Illustration based on my full-size calf template.</figcaption>
+    </figure>
+  </section>
+
+  <section id="hardware" aria-labelledby="photos-title">
+    <div class="photo-heading">
+      <h2 id="photos-title">The first circuits</h2>
+      <p>Fabrication photos from the board manufacturer. Select a photo to enlarge it.</p>
+    </div>
+    <div class="photos">
+      <figure>
+        <a href="neuroremap/first-board.webp" aria-label="Enlarge the bare thigh circuit"><img src="neuroremap/first-board.webp" width="1320" height="990" loading="lazy" alt="The amber thigh circuit in its fabrication panel, with light shining through rows of circular cutouts."></a>
+        <figcaption><strong>Thigh sleeve before assembly.</strong> The white circles are cutouts that help the sheet bend around the leg.</figcaption>
+      </figure>
+      <figure>
+        <a href="neuroremap/contact-pad.webp" aria-label="Enlarge the contact pad"><img src="neuroremap/contact-pad.webp" width="1320" height="941" loading="lazy" alt="A round gold pad surrounded by a darker ring, with fine copper traces bending around its edge."></a>
+        <figcaption><strong>One of 128 pads.</strong> A gold contact sits here. The fine lines beside it carry signals from other contacts.</figcaption>
+      </figure>
+      <figure>
+        <a href="neuroremap/calf-socket.webp" aria-label="Enlarge the assembled calf connector"><img src="neuroremap/calf-socket.webp" width="1320" height="990" loading="lazy" alt="A low side view of the small black socket soldered at the end of the calf sleeve’s flexible tail."></a>
+        <figcaption><strong>Calf sleeve after soldering.</strong> The amplifier board plugs into this socket at the end of the narrow tail.</figcaption>
+      </figure>
+    </div>
+    <dialog id="photo-view" aria-label="Fabrication photos">
+      <div class="photo-controls">
+        <button type="button" id="photo-back" aria-label="Previous photo">←</button>
+        <span id="photo-number"></span>
+        <button type="button" id="photo-forward" aria-label="Next photo">→</button>
+        <button type="button" id="photo-close" autofocus>Close ×</button>
+      </div>
+      <figure>
+        <img id="large-photo" alt="">
+        <figcaption id="photo-caption" aria-live="polite"></figcaption>
+      </figure>
+    </dialog>
+  </section>
+
+  <section class="opening chapter" id="sleeves" aria-labelledby="shape-title">
+    <div>
+      <h2 id="shape-title">The same 128 contacts in less space</h2>
+      <p>The thigh sleeve is 62 cm across. The calf sleeve is just under 40 cm. To fit the same number of contacts on both, I moved the contacts closer together on the calf and added two rows.</p>
+      <p>Flatten the two layouts and look at the tails. They point in opposite directions, both toward the knee.</p>
     </div>
     <figure>
       <div class="model">
-        <img id="poster" src="neuroremap/sleeves.jpg" width="1600" height="900" fetchpriority="high" alt="The larger thigh circuit curves inward on the left, with a connector tail at the bottom. The smaller calf circuit on the right has its tail at the top.">
+        <img id="poster" src="neuroremap/sleeves.jpg" width="1600" height="900" loading="lazy" alt="The larger thigh circuit curves inward on the left, with a connector tail at the bottom. The smaller calf circuit on the right has its tail at the top.">
         <canvas hidden tabindex="0" role="slider" id="surface" aria-label="Rotate both sleeves" aria-valuemin="-65" aria-valuemax="65" aria-valuenow="0" aria-describedby="turn"></canvas>
       </div>
       <div class="bend" id="fold-tools" hidden>

@@ -229,19 +229,19 @@
     <a href="shelf.html"><img src="vision/shelf-view.webp" width="1360" height="674" alt="Textured reconstruction of a shelf of books" loading="lazy">Three views of a shelf</a>
     <a href="studies.html#motion"><img src="assets/video/mocap-smoothing-poster.jpg" alt="Pose tracks" loading="lazy">Predicting a dancer’s pose</a></div>
     <p><a href="studies.html">Explore the studies →</a></p></section>
-    <nav class="reading related" aria-label="Other projects"><a href="#quest-room">Quest Pro experiment</a><a href="demos/raytracer/">Interactive ray tracer</a><a id="confidence" href="vision.html">Computer vision experiments</a><a href="eeg-lab.html">EEG thesis</a><a id="graphics" href="projects.html">All projects</a><a href="#engineering">Robotics &amp; engineering</a></nav>
+    <nav class="reading related" aria-label="Other projects"><a href="#quest-room">Quest Pro experiment</a><a href="demos/raytracer/">Interactive ray tracer</a><a id="confidence" href="vision.html">Computer vision experiments</a><a href="eeg-lab.html">Seizure detection</a><a id="graphics" href="projects.html">All projects</a><a href="#engineering">Robotics &amp; engineering</a></nav>
     <details class="archive"><summary>Machine learning and EEG</summary>
     <article class="feature" id="eeg">
       <figure class="signal">
-        <a href="eeg-lab.html"><img src="lab/chb01-thesis.svg" width="700" height="450" loading="lazy" alt="Five seconds from eight temporal EEG channels in CHB01"></a>
-        <figcaption>CHB01 · Five seconds of EEG from <a href="eeg-lab.html#data">CHB-MIT</a></figcaption>
+        <a href="eeg-lab.html"><img src="lab/chb02-replay.svg" width="700" height="450" loading="lazy" alt="EEG from CHB02 with the BiLSTM alarm three seconds before the annotated seizure"></a>
+        <figcaption>CHB02 · A nine-second seizure from <a href="eeg-lab.html#data">CHB-MIT</a></figcaption>
       </figure>
       <div class="feature-copy">
-        <p class="section-kicker">Bachelor’s thesis · 2021</p>
-        <h3><a href="eeg-lab.html">EEG before a seizure</a></h3>
-        <p>Can a network tell whether a five-second EEG clip came from the hour before a seizure? I trained four models separately for each of four children in the CHB-MIT database.</p>
-        <p>The bidirectional LSTM had the highest mean accuracy on shuffled clips, 86.9% across the four cases. It reached 93.4% on CHB08.</p>
-        <div class="reading"><a href="eeg-lab.html">Inspect the recordings</a><a href="eeg-lab.html#results">Compare the models</a></div>
+        <p class="section-kicker">Signal processing · Machine learning</p>
+        <h3><a href="eeg-lab.html">Seizure detection in scalp EEG</a></h3>
+        <p>I compared an LSTM and a bidirectional LSTM on 28.64 hours of scalp EEG. I held out one complete recording per child to measure how often the detectors raised false alarms.</p>
+        <p>The bidirectional LSTM detected 26 of 29 seizures and raised 165 false alarms. Both networks missed the three shortest seizures.</p>
+        <div class="reading"><a href="eeg-lab.html">Inspect the recordings</a><a href="eeg-lab.html#results">Compare the models</a><a href="https://github.com/maryamkameli/chb-mit-eeg">Code</a></div>
       </div>
     </article>
     <article class="feature" id="reasoning">
@@ -538,7 +538,7 @@
           <p class="row-meta">2020 &ndash; 2023 &middot; UMN Duluth and K. N. Toosi University of Technology</p>
         </div>
         <div class="row-body">
-          <p>At UMN Duluth I trained an LSTM to predict falls up to 15 minutes ahead from the EDA and heart rate an Empatica wristband records. For my <a href="eeg-lab.html">bachelor’s thesis</a>, I compared four neural networks on EEG clips from the CHB-MIT database.</p>
+          <p>At UMN Duluth I trained an LSTM to predict falls up to 15 minutes ahead from the EDA and heart rate an Empatica wristband records. For my bachelor’s thesis, I compared four neural networks on EEG clips from the CHB-MIT database. I later studied <a href="eeg-lab.html">seizure detection in continuous recordings</a>.</p>
           <p class="tags"><span>LSTM</span><span>Bi-LSTM</span><span>EEG</span><span>Wearables</span><span>Time series</span></p>
         </div>
       </article>

@@ -87,4 +87,5 @@ panel.addEventListener('pointermove',e=>{
 });
 panel.addEventListener('lostpointercapture',()=>{start=null});
 choose(1);
+if(typeof mountScene==="function")mountScene(data);
 })();

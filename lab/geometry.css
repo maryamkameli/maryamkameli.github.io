@@ -1,0 +1,120 @@
+/* The two reconstruction pages use the same type, ink and navigation as the portfolio. */
+.paper .wrap.capture-study {padding-top:clamp(22px,3vw,38px)}
+.paper .capture-study .chapter .proj-title {margin:16px 0 12px;letter-spacing:-.036em}
+.capture-study .chapter p {font-size:clamp(1.08rem,1.63vw,1.28rem);max-width:70ch;margin-bottom:25px}
+.capture-study :is(.scene-block,#inspect,.audit) {scroll-margin-top:10px;padding-bottom:32px}
+.capture-study :is(button,select) {font:500 1rem/1.4 var(--font-body);background:transparent;border:0;border-radius:0;padding:7px 0;color:var(--ink-2);cursor:pointer}
+.capture-study button:not(.bar):hover,.capture-study button[aria-pressed=true] {color:var(--accent)}
+.capture-study button:focus-visible,.capture-study canvas:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.viewbar,.views,.tools,.readout,.selectbar,.sectionhead,.toggles,.photo-tabs,.downloads,.fig-tools {
+  display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap
+}
+.viewbar,.readout,.sectionhead,.fig-tools {justify-content:space-between}
+.viewbar {border-top:1px solid var(--line);padding-bottom:0}
+.views button {border-bottom:2px solid transparent;padding:13px 0 10px;font-weight:520}
+.views button[aria-pressed=true],.views button:hover {border-bottom-color:var(--accent)}
+.tools {gap:16px}
+.tools button {font-size:.935rem;color:var(--muted)}
+.tools button[aria-label^=Zoom],.selectbar button {font-size:1.38rem;line-height:1;min-width:29px}
+.surface,#wrap {position:relative;width:100%;aspect-ratio:2.2;background:#f5f7f9;overflow:hidden}
+.surface canvas,#wrap canvas,.surface img,#wrap img {position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;touch-action:none;cursor:grab}
+.surface canvas:active,#wrap canvas:active {cursor:grabbing}
+#rig .surface {aspect-ratio:2.06}
+#rig :is(details,figcaption) {max-width:79ch}
+#rig .hint {color:var(--ink);font-weight:510}
+#rig .surface img {background:#f5f7f9}
+#rig .surface canvas:focus-visible,#wrap canvas:focus-visible {outline-offset:-3px}
+.shelf-study #src {display:none}
+.photo-tabs {justify-content:center}
+#photo {width:100%;height:auto}
+.shelf-study :is(p,span,button,select) {font-variant-numeric:tabular-nums}
+.shelf-study .fig-tools {margin:10px 0}
+.fig-tools label {display:flex;align-items:center;gap:10px}
+.shelf-study #guide,.shelf-study .fig-tools label,.shelf-study #which {font-size:1rem;line-height:1.4;color:var(--muted);margin:0;max-width:none}
+.shelf-study #which {color:var(--ink)}
+.shelf-study #guide {max-width:65ch}
+.shelf-study .fig-tools input {width:115px}
+.shelf-study :is(.audit,#inspect,.notes) {padding-top:32px;border-top:1px solid var(--line)}
+.shelf-study .audit p,.shelf-study #inspect p,.shelf-study .notes p {max-width:73ch}
+.shelf-study h3 {font-size:1.26rem;line-height:1.22;font-weight:560;margin:0 0 9px;letter-spacing:-.016em}
+.shelf-study h2 {margin:0 0 14px}
+.shelf-study .audit .readout {margin:12px 0 24px;font-size:1.02rem;border-bottom:1px solid var(--line);padding:12px 0}
+.shelf-study .readout output {font-variant-numeric:tabular-nums}
+.shelf-study .readout a,.shelf-study .downloads button,.shelf-study .downloads a {font-size:1rem;font-weight:500;color:var(--accent)}
+.shelf-study .downloads :is(a,button):hover,.shelf-study a:hover {text-decoration:underline}
+.shelf-study .downloads {gap:0 22px;margin:4px 0 22px}
+.shelf-study .notes p {color:var(--muted);font-size:1rem}
+.shelf-study .notes .sources {margin-bottom:0}
+.sectionhead {margin-bottom:7px}
+.sectionhead h2 {margin:0}
+.selectbar {gap:6px}
+.selectbar select {padding:6px 7px;border:1px solid var(--line);color:var(--ink);background:var(--paper)}
+.shelf-study .trip {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.shelf-study .trip figcaption {margin:5px 0}
+.trip canvas,#detail {width:100%;display:block;height:auto;cursor:crosshair}
+#detail {cursor:auto}
+.toggles {margin:12px 0 27px}
+.toggles label {font-size:.97rem;cursor:pointer}
+.toggles input {margin:0 4px 0 0}
+.detailgrid {display:grid;grid-template-columns:1.17fr 1fr;gap:5%;align-items:start}
+#inspect #desc,#inspect .note {font-size:.965rem;max-width:none;color:var(--muted);margin:8px 0 13px}
+#inspect .detailgrid figcaption {margin-top:10px}
+#inspect #delta {font-weight:510;margin:0;font-size:1rem}
+.shelf-study .axis-title {display:flex;font-size:1rem;font-weight:530;gap:10px;justify-content:space-between;margin:22px 0 11px}
+.axis-title span:last-child {font-weight:400;color:var(--muted)}
+/* A zero-centered scale with the actual signed difference for each book. */
+#compareplot {position:relative;margin:0 6px 32px 54px;height:232px;display:flex}
+.rule {position:absolute;left:0;right:0;height:1px;background:var(--line);pointer-events:none}
+.rule span {position:absolute;right:calc(100% + 10px);top:0;transform:translateY(-52%);font-size:.88rem;color:var(--muted)}
+.rule.zero {background:var(--ink-2)}
+.shelf-study .bar {flex:1;position:relative;padding:0;min-width:0;color:var(--muted);background:none}
+.bar i {display:block;position:absolute;left:26%;width:48%;background:var(--sky);min-height:1px}
+.bar.loss i {background:var(--ink-2)}
+.bar span {display:block;position:absolute;top:100%;width:100%;text-align:center;font-size:.9rem}
+.bar[aria-pressed=true] i,.bar:hover i {background:var(--accent);width:60%;left:20%}
+.bar[aria-pressed=true] span,.bar:hover span {text-decoration:underline;text-underline-offset:4px;color:var(--accent);font-weight:650}
+.bar:hover,.bar[aria-pressed=true] {background:color-mix(in srgb,var(--accent) 6%,transparent)}
+#slabs {display:grid;margin:14px 5px 12px 0;font-size:.86rem;line-height:1.2;color:var(--muted)}
+.band {display:grid;grid-template-columns:43px 1fr 45px 45px;gap:8px;align-items:center;min-height:22px;text-align:right}
+.band span:first-child {text-align:left}
+.band .line {height:1px;position:relative;background:var(--line)}
+.band .line::before,.band .line::after,.band .line b {content:"";position:absolute;top:50%;transform:translate(-50%,-50%);height:8px;width:8px;border-radius:50%}
+.band .line b {height:1.5px;border-radius:0;background:var(--muted);left:var(--left);width:var(--len);transform:translateY(-50%)}
+.band .line::before {left:var(--a);background:var(--paper);border:1.3px solid var(--ink-2)}
+.band .line::after {left:var(--b);background:var(--accent)}
+.band span:last-child {color:var(--accent)}
+.band.ticks {margin-bottom:6px;font-weight:520}
+.ticks div {display:flex;justify-content:space-between}
+@media(max-width:850px){
+ .viewbar {gap:0 10px}
+ .views,.tools {gap:13px}
+ .views button {font-size:.965rem}
+ .detailgrid {grid-template-columns:1fr 1fr;gap:22px}
+ .bar span {font-size:.78rem}
+}
+@media(max-width:700px){
+ .capture-study .chapter p {font-size:1.07rem;margin-bottom:18px}
+ .paper .capture-study .chapter .proj-title {font-size:2.14rem}
+ .capture-study :is(.scene-block,#inspect,.audit) {padding-bottom:25px}
+ .viewbar,.fig-tools {display:block}
+ .viewbar .tools,.viewbar .views {justify-content:space-between;gap:0 4px}
+ .viewbar .views button {font-size:clamp(.8rem,3.65vw,1rem)}
+ .viewbar .tools button {min-height:40px}
+ .views button {padding:10px 0}
+ .surface,#wrap,#rig .surface {aspect-ratio:1.54}
+ .fig-tools label {margin-top:12px}
+ .fig-tools label input {flex:1}
+ .shelf-study .trip,.detailgrid {display:grid;grid-template-columns:1fr;gap:15px}
+ .shelf-study .trip figure {display:flex;flex-direction:column}
+ .shelf-study .trip figcaption {order:-1;margin-top:0}
+ .shelf-study #inspect h2 {margin-bottom:3px}
+ .shelf-study .toggles {gap:6px 14px}
+ .shelf-study .axis-title {display:block;margin-bottom:15px}
+ .axis-title span {display:block}
+ #compareplot {margin-left:42px;margin-right:0;height:190px}
+ .rule span {font-size:.75rem;right:calc(100% + 6px)}
+ .bar i {width:60%;left:20%}
+ .bar span {font-size:.73rem}
+ .bar:nth-of-type(even) span {top:calc(100% + 15px)}
+ .shelf-study .audit .readout {margin-top:39px}
+}

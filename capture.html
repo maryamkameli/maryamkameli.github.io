@@ -23,7 +23,7 @@
 <meta property="og:title" content="A room seen from 25 cameras">
 <meta property="og:description" content="A reconstruction of a 25-camera rig and a closer look at three mistaken matches.">
 <meta property="og:url" content="https://maryamkameli.github.io/capture.html">
-<meta property="og:image" content="https://maryamkameli.github.io/lab/capture.svg">
+<meta property="og:image" content="https://maryamkameli.github.io/lab/scene.webp">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://maryamkameli.github.io/capture.html">
@@ -39,7 +39,9 @@
 <link rel="stylesheet" href="lab/portfolio.css?v=1">
 <link rel="stylesheet" href="assets/type.css?v=1">
 <link rel="stylesheet" href="lab/work.css?v=1">
-<script defer src="lab/capture.js?v=1"></script>
+<link rel="stylesheet" href="lab/geometry.css?v=1">
+<script defer src="lab/scene.js?v=1"></script>
+<script defer src="lab/capture.js?v=2"></script>
 </head>
 
 <body class="paper">
@@ -74,14 +76,40 @@
   <header class="chapter">
     <a class="read" href="projects.html">← Projects</a>
     <h1 class="proj-title">A room seen from 25 cameras</h1>
-    <p>I wanted to know how much of a photograph I could throw away and still tell which camera took it. The strips along the sides were enough. The middle was more interesting.</p>
+    <p>The bend in the checkerboard shows up clearly in the 3D points. The subject’s legs almost disappear. I used outlines from ten cameras to estimate the missing shape.</p>
   </header>
-  <section id="rig" class="observation">
+  <section id="rig" class="scene-block" aria-label="Reconstruction of the capture area">
+    <div class="viewbar" hidden>
+      <div class="views" role="group" aria-label="Reconstruction layers">
+        <button data-scene="fit" aria-pressed="true">Fitted surfaces</button>
+        <button data-scene="cloud" aria-pressed="false">Matched points</button>
+        <button data-scene="layout" aria-pressed="false">25 cameras</button>
+      </div>
+      <div class="tools">
+        <button id="scene-above">From above</button><button id="scene-reset">Reset</button>
+        <button id="scene-out" aria-label="Zoom out">−</button><button id="scene-in" aria-label="Zoom in">+</button>
+      </div>
+    </div>
+    <figure>
+      <div class="surface">
+        <img id="scene-poster" width="1440" height="810" src="lab/scene.webp" alt="Oblique view of a coarse human silhouette between a curved checkerboard, floor tiles and points on a patterned mat.">
+        <canvas hidden id="reconstruction" tabindex="0" aria-label="Rotate the reconstruction by dragging or using arrow keys. Plus and minus zoom. Escape resets."></canvas>
+      </div>
+      <figcaption><span id="scene-caption" aria-live="polite">The curved board, the checkerboard on the floor and the silhouette reconstructed from the recording.</span> <span class="hint">Drag to turn the scene.</span></figcaption>
+    </figure>
+    <details><summary>How the surfaces were fitted</summary>
+      <p>COLMAP located all 25 cameras and triangulated 8,891 points in the reference set. The point view shows 7,030 positions after cropping the cloud, keeping points with reprojection errors under two pixels, rounding the coordinates and merging duplicates. All coordinates are relative to the camera array.</p>
+      <p>I fitted a curved profile to the points on the upright target. For the floor target, I marked the visible corners in three views and adjusted their positions on a fitted floor plane to minimize the projection error. The checks are redrawn to make the geometry easy to read. The dots on the mat are sparse matches.</p>
+      <p>For the person, I used ten manually traced silhouettes. I projected a grid of 3D samples into those views and kept the volume consistent with the outlines, allowing for small tracing errors. This gives a coarse visual hull. It can join the legs and fill gaps between the arms and torso. The original photographs are private.</p>
+      <p>The frames share an index. The camera clocks have different origins, so I cannot establish that the shutters fired at the same instant.</p>
+    </details>
+  </section>
+  <section id="pairs" class="observation">
     <div>
       <p class="field">Image retrieval</p>
       <h2>Where were the cameras that CLIP confused?</h2>
       <p>I kept one reference image from each camera, then asked CLIP to match 100 earlier views to those references. With just the center crop it got 97 right.</p>
-      <p>I plotted the three mistakes on a reconstruction of the room. In every case the wrong camera was one of the two closest to the right one.</p>
+      <p>For all three errors, the camera CLIP chose was one of the two closest to the camera that took the picture.</p>
       <div id="mistakes" role="group" aria-label="Choose a mismatched pair">
         <button type="button" aria-pressed="false">C06 → C15</button><button type="button" aria-pressed="true">C05 → C13</button><button type="button" aria-pressed="false">C07 → C18</button>
       </div>
@@ -109,7 +137,7 @@
        <thead><tr><th scope="col">Input</th><th scope="col">Grayscale</th><th scope="col">Color</th><th scope="col">CLIP</th></tr></thead>
        <tbody><tr><th scope="row">Full frame</th><td>100</td><td>100</td><td>100</td></tr>
        <tr><th scope="row">Outer strips</th><td>100</td><td>100</td><td>100</td></tr>
-       <tr><th scope="row">Center crop</th><td>100</td><td>100</td><td><a href="#rig">97</a></td></tr></tbody>
+       <tr><th scope="row">Center crop</th><td>100</td><td>100</td><td><a href="#pairs">97</a></td></tr></tbody>
       </table>
       <figcaption>Every query had 25 possible answers. One camera was correct. A uniform random choice would average four correct matches per 100.</figcaption>
       <details><summary>How I compared the images</summary>

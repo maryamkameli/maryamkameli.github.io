@@ -176,42 +176,7 @@ function wheel(){
     $('wheel-status').textContent=n+' samples per pixel  ·  '+['0.330 RMSE','0.117 RMSE','0.064 RMSE','reference render'][i];
   });
 }
-function emg(){
-  const c=$('leg-view').getContext('2d'),t=$('signal-time');
-  let windowLength=80,seed=75;
-  const rnd=()=>((seed=seed*16807%2147483647)/2147483647)*2-1;
-  const signal=Array.from({length:1200},(_,i)=>rnd()*(.04+(i>=220&&i<520?.96:0)+(i>=660&&i<1020?.52:0)));
-  function draw(){
-    chart(c);
-    const n=+t.value;
-    let total=0;
-    const envelope=signal.map((s,i)=>{
-      total+=s*s-(i>=windowLength?signal[i-windowLength]**2:0);
-      return Math.sqrt(Math.max(total,0)/windowLength);
-    });
-    const delay=envelope.findIndex(x=>x>.30)-220;
-    c.fillStyle=ink;c.fillText('Simulated signal',25,50);
-    c.fillText('Trailing RMS',25,257);
-    drawPath(c,signal.map((v,j)=>[25+j*.39,143-v*80]),'#80776d',1);
-    drawPath(c,envelope.map((v,j)=>[25+j*.39,391-v*172]),teal,3);
-    drawPath(c,[[25,339.4],[493,339.4]],'#ac7657',1.5);
-    drawPath(c,[[25+n*.39,56],[25+n*.39,404]],red,2);
-    const theta=Math.min(1,envelope[n]/.65)*65*rad, knee=[644,227];
-    const foot=[644+151*Math.sin(theta),227+151*Math.cos(theta)];
-    const stroke=(p,w,col)=>drawPath(c,p,col,w);
-    stroke([[516,236],[610,236],[610,406]],9,'#897866');
-    stroke([[520,85],[541,202]],59,'#40574e');
-    dot(c,514,43,28,'#a77353');
-    stroke([[535,203],[589,210],knee],47,'#41464c');
-    stroke([knee,foot],31,'#c59270');
-    dot(c,...knee,18,'#40464d');
-    stroke([foot,[foot[0]+31*Math.cos(theta),foot[1]-31*Math.sin(theta)]],21,ink);
-    c.fillStyle=red;c.fillText(Math.round(theta/rad)+'°',688,209);
-    $('leg-status').textContent=n+' ms  ·  first threshold crossing '+delay+' ms after burst onset';
-  }
-  group('rms',i=>{windowLength=[20,80,200][i];draw()});t.oninput=draw;draw();
-}
 if($('room-view')){
-  room().catch(fail('room-status'));motion().catch(fail('pose-status'));focus().catch(fail('focus-status'));wheel();emg();
+  room().catch(fail('room-status'));motion().catch(fail('pose-status'));focus().catch(fail('focus-status'));wheel();
 }
 })();

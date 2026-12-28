@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Small studies · Maryam Kameli</title>
-<meta name="description" content="Interactive graphics, scene reconstruction, motion, rendering and robot control experiments.">
+<meta name="description" content="Interactive graphics, scene reconstruction, motion, rendering, robot control and surface EMG experiments.">
 <meta name="author" content="Maryam Kameli">
 
 <script>
@@ -27,13 +27,15 @@
 <link rel="stylesheet" href="maryam.css?v=20261217type">
 <link rel="stylesheet" href="studies/studies.css?v=1">
 <link rel="stylesheet" href="research/site.css?v=26d">
-<script defer src="lab/figures.js?v=27b"></script>
+<script defer src="lab/figures.js?v=28c"></script>
 <script defer src="lab/portrait/live.js?v=3"></script>
 <script defer src="lab/robot.js?v=27b"></script>
 <link rel="stylesheet" href="lab/print.css?v=27b">
 <link rel="stylesheet" href="lab/portfolio.css?v=1">
 <link rel="stylesheet" href="assets/type.css?v=1">
 <link rel="stylesheet" href="lab/portrait.css?v=3">
+<link rel="stylesheet" href="lab/calf.css?v=2">
+<script defer src="lab/calf.js?v=2"></script>
 </head>
 
 <body class="paper notebook">
@@ -71,7 +73,7 @@
  <h1>Small studies</h1>
  <p>I kept coming back to a few questions while working on my larger projects. Here are the experiments I built to answer them.</p>
  <nav aria-label="Study index" class="index-links">
- <a href="vision.html">Computer vision experiments ↗</a><a href="shelf.html">Three views of a shelf ↗</a><a href="eeg-lab.html">Seizure detection ↗</a><a href="#reconstruction">Sunroom</a><a href="#fovea">Peripheral vision</a><a href="#motion">Motion</a><a href="#character">Portrait</a><a href="#wheel">Path tracing</a><a href="#drive">Teleoperation</a><a href="#muscle">Muscle signals</a>
+ <a href="vision.html">Computer vision experiments ↗</a><a href="shelf.html">Three views of a shelf ↗</a><a href="eeg-lab.html">Seizure detection ↗</a><a href="#reconstruction">Sunroom</a><a href="#fovea">Peripheral vision</a><a href="#motion">Motion</a><a href="#character">Portrait</a><a href="#wheel">Path tracing</a><a href="#drive">Teleoperation</a><a href="#muscle">Calf EMG</a>
  </nav>
 </header>
 <section class="entry" id="reconstruction">
@@ -178,20 +180,60 @@
   <figcaption>Hold the arrows or focus the map and use your keyboard. Changing delay starts a new run. On compatible WebXR browsers a thumbstick can steer in VR. The headset mode is experimental.</figcaption>
  </figure>
 </section>
-<section class="entry" id="muscle">
- <div class="story-copy">
-  <div class="number">Study 7</div>
-  <h2>What does smoothing do to a muscle burst?</h2>
-  <p>I designed high-density EMG recording hardware for the NeuroRemap Lab. To isolate the timing question here, I generated a noisy signal with two bursts and mapped the trailing root mean square (RMS) amplitude to the extension of a seated character’s knee.</p>
-<p>A longer window smooths the signal but changes when it first crosses the threshold. Move the time slider through the first burst, which starts at 220 ms.</p>
-  <p class="sources"><a href="lab/figures.js">Signal and motion code</a><a href="index.html#engineering">Recording hardware</a></p>
- </div>
- <figure>
-  <canvas width="800" height="460" id="leg-view" aria-label="Simulated signal, moving RMS envelope and linked knee joint"></canvas><div class="options" id="rms" role="group" aria-label="RMS window duration"><button type="button" value="0" aria-pressed="false">20 ms</button><button type="button" value="1" aria-pressed="true">80 ms</button><button type="button" value="2" aria-pressed="false">200 ms</button></div><label class="adjust">Time<input id="signal-time" type="range" min="0" max="1199" value="306"></label>
-  <output id="leg-status"></output>
-  <figcaption>Synthetic input at 1 kHz. I set the threshold to 0.30 in arbitrary units and capped the rotation at 65°. This illustrates filtering and animation only. No patient signals or clinical outcomes are involved.</figcaption>
- </figure>
-</section><p class="end-link"><a href="eeg-lab.html">Explore the EEG recordings →</a></p>
+<section id="muscle" aria-labelledby="calf-title">
+  <div class="calf-intro">
+    <div class="number">Study 7</div>
+    <h2 id="calf-title">When does the calf EMG peak?</h2>
+    <p>In stride 126, the 20 ms trace has two peaks about 80 ms apart. With a 200 ms window they merge into one broad peak. I wanted to know how much that changes the time I would report.</p>
+  </div>
+  <div class="calf-layout">
+    <figure class="calf-example">
+      <div class="calf-bar">
+        <label>Recording S2
+          <select id="calf-stride" aria-label="Stride in recording S2" disabled>
+            <option value="0">Stride 126</option><option value="1">Stride 127</option>
+            <option value="2">Stride 128</option><option value="3">Stride 129</option><option value="4">Stride 130</option>
+          </select>
+        </label>
+        <label>Compare with 20 ms
+          <select id="calf-width" aria-label="Longer RMS window" disabled>
+            <option value="1">50 ms</option><option value="2">100 ms</option><option value="3" selected>200 ms</option>
+          </select>
+        </label>
+      </div>
+      <div id="calf-traces" aria-label="Calf EMG, RMS envelopes and right knee angle on a shared time axis">
+        <p>In stride 126, the 20 ms and 200 ms trailing RMS peaks occurred 766.5 and 863 ms into the stride.</p>
+      </div>
+      <figcaption id="calf-caption" aria-live="polite">This example comes from the middle of one walking recording. The circles mark the two peaks.</figcaption>
+    </figure>
+    <div class="calf-result">
+      <fieldset id="calf-stamp" disabled>
+        <legend>Timestamp for each window</legend>
+        <label><input type="radio" name="calf-time" value="end" checked> Last sample</label>
+        <label><input type="radio" name="calf-time" value="center"> Window center</label>
+      </fieldset>
+      <h3>Across 6,365 strides</h3>
+      <p id="calf-finding" aria-live="polite">With the timestamp at the last sample, the peak came <strong>72 ms later</strong> with a 200 ms window than with a 20 ms window. Centering the windows put it <strong>18 ms earlier</strong>.</p>
+      <figure class="calf-cohort">
+        <div id="calf-dots"></div>
+        <figcaption>Each dot represents one recording. The solid line marks the median shift across 28 recordings. The dashed line marks zero.</figcaption>
+      </figure>
+      <p id="calf-why">The center of a 200 ms window falls 90 ms farther behind its last sample than the center of a 20 ms window does. A centered estimate needs future samples.</p>
+    </div>
+  </div>
+  <details class="calf-method">
+    <summary>How I measured the peaks and checked the recordings</summary>
+    <div>
+      <p>I used the right lateral gastrocnemius and right knee channels sampled at 2,000 Hz. The knee angle came from a goniometer. I smoothed it over 40.5 ms and took the highest point in each excursion above the midpoint of its 5th and 95th percentiles. An excursion had to last at least 100 ms. I kept cycles of 0.7 to 1.6 seconds between successive peaks, with 200 ms of surrounding data.</p>
+      <p>I subtracted the recording median from the EMG, squared the samples, averaged them over a moving window and took the square root. For each stride I compared the first maximum of each root mean square (RMS) trace with the 20 ms reference. I ran the peak search separately for each timestamp convention. For an even number of samples I used the later of the two middle samples.</p>
+      <p>I calculated the paired time differences within strides, then took a median within each recording so a longer walk had the same weight as a shorter one. The timing comparison concerns the peak of the processed signal. The recordings have no independent labels for when a muscle first activates.</p>
+      <p>I checked all 31 files in version 1.0.1. The signal files for S13 and S28 are byte-for-byte identical, so I counted S13 once. I excluded S01 and S21 because their headers label both the knee angle and EMG in millivolts. The five example strides come from the middle of S2, the first eligible recording. The knee and calf were recorded simultaneously. I plotted the EMG range in 2 ms intervals and measured all peaks at the original sampling rate.</p>
+    </div>
+  </details>
+  <p class="calf-links"><a href="lab/calf.py" download>Analysis code</a><a href="lab/calf-records.csv" download>Results by recording</a><a href="neuroremap.html">My EMG sleeve design</a></p>
+  <p class="calf-credit">Contains information from <a href="https://physionet.org/content/semg/1.0.1/">Di Nardo, Morbidoni and Fioretti’s walking recordings</a> (PhysioNet, 2024), available under the <a href="https://opendatacommons.org/licenses/by/1-0/">ODC Attribution License v1.0</a>. The original team collected these signals with a Step32 system.</p>
+</section>
+<p class="end-link"><a href="eeg-lab.html">Explore the EEG recordings →</a></p>
 </div>
 </main>
 <footer class="footer">

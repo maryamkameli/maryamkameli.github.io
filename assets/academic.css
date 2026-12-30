@@ -1,0 +1,139 @@
+/* Shared navigation, with a narrower reading column on the two indexes. */
+body.home, body.paper:has(.project-index), body .nav#nav {
+  --wrap: 1040px;
+  --pad: clamp(19px, 3.5vw, 32px);
+}
+body .nav .nav-inner { height:62px; gap:22px }
+body .nav .nav-name img { width:45px }
+body .nav .nav-links a { font-size:.96rem; font-weight:500 }
+body .nav .nav-links { gap:clamp(16px, 2vw, 28px) }
+body .nav .nav-links a:after { height:1px }
+.home .hello { padding-block:36px 37px; grid-template-columns:minmax(0,1fr) 29%; gap:6% }
+.home .hello .faces { width:100%; max-width:284px; margin-bottom:28px }
+.home .hello .written, .home .hello .face-link { font-size:.82rem; top:calc(100% + 9px) }
+.home .intro h1 { font-size:clamp(2rem,3.75vw,2.45rem); letter-spacing:-.036em; font-weight:580; margin-bottom:15px }
+.home .intro>p, .home .intro p.position, .home .intro>p:nth-of-type(2) {
+  max-width:65ch; font-size:1.065rem; font-weight:400; line-height:1.5; letter-spacing:0;
+  color:var(--ink-2); margin:0 0 .62em;
+}
+.home .intro .availability { font-size:.97rem; color:var(--muted) }
+.home .intro .links { margin:16px 0 0; gap:6px 22px }
+.home .intro .links a, .home .intro .links li:first-child a,
+.home .work-index a, .home .feature .reading a, 
+.home .other-links a, .project-index .read {
+  color:var(--accent); border:0; padding:0; font-size:.97rem; font-weight:510;
+  text-decoration:none; text-underline-offset:.2em; line-height:1.55;
+}
+.home .intro .links a:hover, .home .intro .links li:first-child a:hover, .home .work-index a:hover,
+.home .feature .reading a:hover, 
+.home .other-links a:hover, .paper .project-index .read:hover { text-decoration:underline }
+.home .work-index, .home #publications.work-index { flex-direction:row; border-color:var(--line); padding:21px 0 20px; flex-wrap:wrap; gap:8px }
+.home .sec-title, .home .about h2 { font-size:1.55rem; margin-bottom:18px; letter-spacing:-.023em; font-weight:570 }
+.home .section { padding:33px 0 0 }
+.home .feature, .home .feature+.feature {
+  display:grid; grid-template-columns:33% minmax(0,1fr); gap:4.2%;
+  align-items:center; padding:23px 0;
+}
+.home .feature:first-of-type { padding-top:0 }
+.home .feature-copy, .home .pub-body, .home .feature figure { min-width:0 }
+.home .feature-copy h3, .home .ongoing h3 {
+  font:570 1.35rem/1.2 var(--font-body); margin:0 0 4px; letter-spacing:-.019em;
+}
+.home .feature-copy p.section-kicker, .home .ongoing p.section-kicker, .paper .project-index p.field {
+  margin:0 0 7px; color:var(--muted); font:470 .94rem/1.38 var(--font-body); text-transform:none; letter-spacing:0;
+}
+.home .feature-copy p:not(.section-kicker), .home .ongoing p:not(.section-kicker), .paper .project-index p:not(.field) {
+  font:400 1.01rem/1.49 var(--font-body); color:var(--ink-2); margin:6px 0 0; text-wrap:pretty;
+}
+.home .feature .reading { margin-top:9px; gap:5px 19px }
+.home .feature figcaption { text-align:left; font-size:.845rem; margin:7px 0 0; line-height:1.38 }
+.home .feature .wipe-label { font-size:.73rem; padding:3px 6px }
+.home .feature .wipe-knob { width:34px; height:34px }
+.home .feature .ladder { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; max-width:none }
+.home .feature .ladder img { width:100%; height:auto; aspect-ratio:4/5; object-fit:cover }
+.home .feature .ladder p { font-size:.83rem; color:var(--muted); text-align:center; margin:5px 0 0 }
+.home .ongoing { border-top:1px solid var(--line); padding:22px 0 0 }
+.home .ongoing p { max-width:95ch }
+.home .feature-copy .pub-title { text-wrap:pretty; font-size:1.21rem; line-height:1.28; letter-spacing:-.014em; margin-bottom:5px }
+.home .feature-copy .pub-title a { color:var(--accent) }
+.home .feature-copy .pub-title a:hover { text-decoration:underline; text-underline-offset:.15em }
+.home .feature-copy p.pub-authors { font-size:.97rem; line-height:1.38; margin:0 0 2px; color:var(--ink-2) }
+.home .feature-copy .pub-authors strong { font-weight:570 }
+.home .feature-copy .reading button {
+  background:none; color:var(--accent); border:0; padding:0; cursor:pointer;
+  font:510 .97rem/1.55 var(--font-body);
+}
+.home .feature-copy .reading button:hover { text-decoration:underline }
+.home .feature-copy .bib { margin-top:12px; max-width:100%; background:var(--paper-alt) }
+.home .feature-copy .bib pre { white-space:pre-wrap; overflow-wrap:anywhere }
+.home .mapping-pair { display:flex; gap:6px; align-items:center }
+.home .mapping-pair img { display:block; width:calc(68% - 6px); height:auto }
+.home .mapping-pair img:first-child { width:32% }
+.home .pub-note { margin:0; font-size:.78rem; line-height:1.45; color:var(--muted) }
+.home .news-item { padding-block:10px }
+.home .news-body { font-size:1rem; line-height:1.5 }
+.home .other-links { display:flex; flex-wrap:wrap; gap:6px 22px; margin-bottom:20px }
+.home a#graphics { background:none; --accent:inherit; --pen:inherit; color:var(--accent) }
+.home .section:has(> .wrap > .archive:first-child) { padding-top:0 }
+.home .archive summary, .home .archive summary h2 { font:520 1.14rem/1.35 var(--font-body); letter-spacing:-.01em }
+.home .archive summary { padding:16px 0 }
+.home .archive summary:after { font-size:1.35rem }
+.home .about { grid-template-columns:20% 1fr; gap:4%; margin-top:14px; padding-block:27px }
+.home .about p, .home .about .go { font-size:1.03rem; line-height:1.55; margin:0 0 8px }
+
+/* Projects use a single feature followed by paired figures. */
+.paper .wrap.project-index { max-width:var(--wrap); padding-block:31px 42px }
+.paper .project-index .proj-title { margin-bottom:20px }
+.paper .proj-title, .paper .notebook-head h1 { font-size:clamp(2rem,3.7vw,2.6rem); letter-spacing:-.032em; line-height:1.13 }
+.paper .proj-head { padding-block:32px 25px }
+.paper .proj-head .standfirst, .paper .capture-study .chapter p, .paper .notebook-head>p {
+  font-size:1.12rem; line-height:1.5; max-width:74ch;
+}
+.paper .project-index .showcase { grid-template-columns:minmax(0,41%) minmax(0,1fr); gap:4%; padding:25px 0; border-color:var(--line) }
+.paper .project-index .shelf { gap:0 4% }
+.paper .project-index .shelf article, .paper .project-index .further { padding:25px 0 }
+.paper .project-index .shelf .plate { margin-bottom:14px }
+.paper .project-index h2, .paper .project-index .showcase h2 {
+  font-size:1.4rem; line-height:1.2; font-weight:560; letter-spacing:-.018em; margin:0 0 8px;
+}
+.paper .project-index p:not(.field) { margin-bottom:8px; max-width:none }
+.paper .project-index a.read { display:inline-block; margin:0 }
+.paper .project-index .portraits img { object-fit:cover; object-position:center }
+@media (min-width:721px) and (max-width:900px) {
+  .home .hello { grid-template-columns:1fr 30%; gap:4% }
+  .home .hello .written, .home .hello .face-link { font-size:.76rem }
+  .home .intro .links { gap:6px 14px }
+  .home .feature, .home .feature+.feature { grid-template-columns:35% minmax(0,1fr); gap:4% }
+  body .nav .nav-inner, body .nav .nav-links { gap:13px }
+}
+@media (max-width:720px) {
+  body .nav .nav-inner { height:58px; gap:12px }
+  body .nav .nav-links { gap:0 }
+  body .nav .nav-links a { font-size:1rem }
+  .home .hello { padding-block:22px 26px; gap:14px }
+  .home .intro h1 { margin:0; font-size:2.04rem }
+  .home .intro>p, .home .intro p.position, .home .intro>p:nth-of-type(2) { margin:0; font-size:1rem; line-height:1.47 }
+  .home .intro .availability { font-size:.95rem }
+  .home .hello .faces { max-width:236px; margin:2px auto 26px }
+  .home .intro .links { gap:6px 16px; margin:0 }
+  .home .intro .links a, .home .intro .links li:first-child a { font-size:.95rem }
+  .home .work-index, .home #publications.work-index { padding:18px 0 15px }
+  .home .sec-title { font-size:1.33rem }
+  .home .feature, .home .feature+.feature, .paper .project-index .showcase,
+  .paper .project-index .shelf, .home .about { grid-template-columns:minmax(0,1fr); gap:15px }
+  .paper .project-index .shelf, .home .about { gap:0 }
+  .home .feature>figure { max-width:450px; width:100%; justify-self:center }
+  .home .feature-copy h3, .home .ongoing h3 { font-size:1.26rem }
+  .home .feature-copy .pub-title { font-size:1.17rem }
+  .home .other-links { gap:6px 16px }
+  .paper .project-index .shelf article, .paper .project-index .showcase { padding:20px 0 }
+}
+@media (max-width:385px) {
+  .home .intro .links { gap:4px 9px }
+  .home .intro .links a, .home .intro .links li:first-child a { font-size:.86rem }
+  .home .work-index a { font-size:.88rem }
+  .home .work-index .sec-title { font-size:1.21rem }
+}
+
+.paper .project-index .plate.portraits { aspect-ratio:2.5; gap:3px; background:none }
+.paper .project-index .plate.portraits img { flex:1 1 0; width:0; object-fit:cover }

@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <!-- ============ EDIT: page title and description ============ -->
-<title>Maryam Kameli · Computer graphics, VR and machine learning</title>
-<meta name="description" content="I study how people move through virtual environments and how well 3D reconstructions preserve the people in them. Computer science PhD candidate at the University of Minnesota.">
+<title>Maryam Kameli · Computer graphics, 3D vision and VR</title>
+<meta name="description" content="Computer science PhD candidate at the University of Minnesota studying VR locomotion, avatar realism and 3D human reconstruction.">
 <meta name="author" content="Maryam Kameli">
 
 <!-- Apply a saved light/dark choice before the page paints, so there is no flash. -->
@@ -23,8 +23,8 @@
 
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Maryam Kameli · Computer graphics, VR and machine learning">
-<meta property="og:description" content="I study how people move through virtual environments and how well 3D reconstructions preserve the people in them. Computer science PhD candidate at the University of Minnesota.">
+<meta property="og:title" content="Maryam Kameli · Computer graphics, 3D vision and VR">
+<meta property="og:description" content="Computer science PhD candidate at the University of Minnesota studying VR locomotion, avatar realism and 3D human reconstruction.">
 <meta property="og:url" content="https://maryamkameli.github.io/">
 <meta property="og:image" content="https://maryamkameli.github.io/assets/og-avatars.jpg">
 <meta property="og:image:width" content="1200">
@@ -71,6 +71,7 @@
 <link rel="stylesheet" href="lab/print.css?v=27b">
 <link rel="stylesheet" href="lab/portfolio.css?v=1">
 <link rel="stylesheet" href="assets/type.css?v=1">
+<link rel="stylesheet" href="assets/academic.css?v=20261229">
 </head>
 
 <body class="home">
@@ -82,12 +83,11 @@
     <a class="nav-name" href="#top" aria-label="Maryam Kameli, home"><img class="monogram" src="assets/mk.svg" width="54" height="32" alt="MK"></a>
 
     <nav class="nav-links" id="navLinks" aria-label="Site">
-      <a href="#research">Work</a>
-      <a href="#publications">Publications</a>
+      <a href="#research">Research</a>
       <a href="projects.html">Projects</a>
       <a href="studies.html">Studies</a>
       <a href="#news">News</a>
-      <a href="assets/cv.pdf?v=20261229">CV</a>
+      <a href="assets/cv.pdf?v=20261229b">CV</a>
     </nav>
 
     <div class="nav-actions">
@@ -117,21 +117,21 @@
     <div class="choices" hidden>
       <div class="thumbs" role="group" aria-label="Choose a portrait"><button type="button" aria-pressed="true" aria-label="Photo" data-caption="Photograph" data-alt="Maryam Kameli in a white jacket, smiling outdoors"><img src="assets/photo.jpg" alt="" width="56" height="56"></button>
 <button type="button" aria-pressed="false" aria-label="Meta avatar" data-caption="Meta avatar" data-alt="Maryam’s stylized Meta avatar with curly hair"><img src="assets/img/realism-stylized.jpg" alt="" width="56" height="56"></button>
-<button type="button" aria-pressed="false" aria-label="MetaHuman" data-caption="MetaHuman · Unreal Engine" data-alt="Maryam’s MetaHuman in Unreal Engine"><img src="assets/img/realism-crafted.jpg" alt="" width="56" height="56"></button>
-<button type="button" aria-pressed="false" aria-label="Gaussian avatar" data-caption="3D Gaussian Splatting" data-alt="A Gaussian splat of Maryam in a denim shirt"><img src="assets/img/realism-captured.jpg" alt="" width="56" height="56"></button>
+<button type="button" aria-pressed="false" aria-label="MetaHuman" data-caption="MetaHuman" data-alt="Maryam’s MetaHuman in Unreal Engine"><img src="assets/img/realism-crafted.jpg" alt="" width="56" height="56"></button>
+<button type="button" aria-pressed="false" aria-label="Gaussian avatar" data-caption="3D Gaussian avatar" data-alt="A Gaussian splat of Maryam in a denim shirt"><img src="assets/img/realism-captured.jpg" alt="" width="56" height="56"></button>
 </div>
     </div>
-    <a class="face-link" href="#avatars">About the avatars ↘</a>
+    <a class="face-link" href="#avatars">Avatars ↘</a>
 
   </div>
 
   <div class="intro">
     <h1 id="name">Maryam Kameli</h1>
-    <p class="position">Computer Science PhD candidate<br><a href="https://cse.umn.edu/cs">University of Minnesota</a></p>
-    <p>I study how people find their way in VR. I built a <a href="npr.html">museum that turns into a sketch</a> as you move. I also made <a href="avatars.html">three avatars of myself</a> to study how realism affects social presence.</p>
-    <p>I work with <a href="https://www-users.cse.umn.edu/~interran/">Victoria Interrante</a> in the Graphics and Visualization Lab.</p>
+      <p class="position">I’m a PhD candidate in computer science at the <a href="https://cse.umn.edu/cs">University of Minnesota</a>, where I work with <a href="https://www-users.cse.umn.edu/~interran/">Victoria Interrante</a> in the Graphics and Visualization Lab.</p>
+      <p>I study how rendering affects navigation in virtual reality. I also reconstruct people from multi-view video and build avatars for experiments on social presence.</p>
+      <p class="availability">I’m seeking a summer 2027 research internship. I expect to graduate in December 2027.</p>
     <ul class="links">
-      <li><a href="assets/cv.pdf?v=20261229">CV</a></li>
+      <li><a href="assets/cv.pdf?v=20261229b">CV</a></li>
       <li><a href="mailto:kamel026@umn.edu">Email</a></li>
       <li><a href="https://scholar.google.com/citations?user=oxiSefEAAAAJ">Google Scholar</a></li>
       <li><a href="https://github.com/maryamkameli">GitHub</a></li>
@@ -141,8 +141,9 @@
 </section>
 <section class="section" id="research" aria-labelledby="research-h">
   <div class="wrap">
-    <div class="work-index"><h2 class="sec-title" id="research-h">Selected work</h2>
-    <nav aria-label="Jump to a project"><a href="#npr">VR locomotion</a><a href="#avatars">Avatars</a><a href="#capture">Multi-camera capture</a><a href="#neuroremap">HD-EMG</a></nav></div>
+    <div class="work-index" id="publications">
+      <h2 class="sec-title" id="research-h">Research and publications</h2>
+    </div>
     <article class="feature" id="npr">
       <figure class="wipe" data-wipe>
         <div class="wipe-stage" style="--pos:50%">
@@ -164,169 +165,16 @@
             <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
           </button>
         </div>
-        <figcaption>Drag across the museum to compare both renderings of the same walk.</figcaption>
+        <figcaption>Drag to compare full color and sketch rendering.</figcaption>
       </figure>
 
-      <div class="feature-copy">
+      <div class="feature-copy" id="pub-npr">
+        <h3 class="pub-title"><a href="https://ieeexplore.ieee.org/document/11755551">NPR Locomotion: Improving Spatial Awareness and Cybersickness with Sketch-Like Continuous Transitions</a></h3>
+        <p class="pub-authors"><strong>Maryam Kameli</strong>, Koorosh Vaziri, Victoria Interrante</p>
         <p class="section-kicker">IEEE TVCG · ISMAR 2026</p>
-        <h3><a href="npr.html">Walking through a sketch</a></h3>
-        <p>I wanted to keep the visual cues that help you find your way without making you feel sick. My shader draws only the edges of the museum during travel and restores color at each stop.</p>
-        <p>In our study of 36 people, visitors pointed back to previous stops more accurately than after teleporting. They reported less sickness than after traveling in full color.</p>
-        <div class="result-pair"><div><b>11.59°</b>Sketch</div><div><b>15.10°</b>Teleport</div><span>Mean pointing error<br>34 participants</span></div>
-        <div class="reading"><a href="npr.html#findings">Explore results</a><a href="npr.html#conditions">Compare walks</a><a href="https://ieeexplore.ieee.org/document/11755551">Paper</a></div>
-      </div>
-    </article>
-    <article class="feature" id="avatars">
-      <figure class="ladder-fig">
-        <ul class="ladder">
-          <li>
-            <img src="assets/img/realism-real.jpg" width="440" height="440" loading="lazy" decoding="async"
-                 alt="Video frame of Maryam in a denim shirt, turned slightly to her left.">
-            <p><b>Real</b>video frame</p>
-          </li>
-          <li>
-            <img src="assets/img/realism-captured.jpg" width="440" height="440" loading="lazy" decoding="async"
-                 alt="Her 3D Gaussian Splatting avatar from the same viewpoint, close to the photo but slightly softer.">
-            <p><b>Captured</b>3D Gaussian Splatting</p>
-          </li>
-          <li>
-            <img src="assets/img/realism-crafted.jpg" width="440" height="440" loading="lazy" decoding="async"
-                 alt="A MetaHuman digital double of her in Unreal Engine, facing the camera.">
-            <p><b>Crafted</b>MetaHuman</p>
-          </li>
-          <li>
-            <img src="assets/img/realism-stylized.jpg" width="440" height="440" loading="lazy" decoding="async"
-                 alt="A cartoon-style Meta avatar of her with big curly hair and a denim jacket.">
-            <p><b>Stylized</b>Meta avatar</p>
-          </li>
-        </ul>
-        <figcaption>I used the video frame as a reference for the three avatars.</figcaption>
-      </figure>
-
-      <div class="feature-copy">
-        <p class="section-kicker">3D Gaussian Splatting · Hype-XR at ISMAR 2026</p>
-        <h3><a href="avatars.html">One face, three avatars</a></h3>
-        <p>My first render was blank. Cropping each frame around my head had moved the camera’s principal point. I reprojected the views around a tracked FLAME mesh and corrected lens distortion in the same pass.</p>
-        <p>Face PSNR ranged from 17.6 to 25.5 dB across seven held-out examples. Our workshop paper proposes a separate study of how people perceive the three avatars.</p>
-        <div class="reading"><a href="avatars.html#views">Inspect seven views</a><a href="avatars.html#rig">Camera geometry</a><a href="avatars.html#sequence">Study design</a><a href="assets/papers/kameli2026avatar-photorealism.pdf">PDF</a></div>
-      </div>
-    </article>
-    <article class="feature" id="capture">
-      <figure>
-        <a href="capture.html#rig"><img src="lab/portrait/v00.webp?v=2" width="1440" height="840" loading="lazy" alt="Two renders of the same Gaussian model, showing the full body and the face"></a>
-        <figcaption><a href="capture.html#rig">Rotate the reconstruction</a> or zoom in on the face, hair and hands.</figcaption>
-      </figure>
-      <div class="feature-copy">
-        <p class="section-kicker">3D Gaussian Splatting · Multi-view geometry</p>
-        <h3><a href="capture.html">A portrait from 25 cameras</a></h3>
-        <p>I used 25 views of a single pose to fit a full-body model. My first pass picked up the seams of my shirt but blurred my eyes. I used landmarks from ten views to place smaller Gaussians around my eyes and nose.</p>
-        <div class="reading"><a href="capture.html#rig">Explore in 3D</a><a href="capture.html#calibration">Camera layout</a><a href="capture.html#pairs">Image retrieval</a></div>
-      </div>
-    </article>
-    <article class="feature" id="neuroremap">
-      <figure class="signal">
-        <a href="neuroremap.html"><img src="neuroremap/calf-fit.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustration of the full-size paper pattern held around the calf to check the fit."></a>
-        <figcaption>Illustration of the paper fit check. <a href="neuroremap.html#hardware">See the fabricated circuits</a>.</figcaption>
-      </figure>
-      <div class="feature-copy">
-        <p class="section-kicker">NeuroRemap · Biomedical engineering</p>
-        <h3><a href="neuroremap.html">Recording muscle activity with EMG sleeves</a></h3>
-        <p>Which leg muscles respond when we change a spinal stimulation pattern? I designed two flexible circuits to record electrical activity at 128 points on the thigh and 128 on the calf.</p>
-        <p>I checked the fit with full-size paper templates before the sleeves went into production. Both use the same amplifier board, but each needs its own contact map.</p>
-        <div class="reading"><a href="neuroremap.html#sleeves">Unroll the sleeves</a><a href="neuroremap.html#contacts">Follow a contact</a></div>
-      </div>
-    </article>
-    <section class="sampler"><h2 class="sec-title"><a href="studies.html">Small studies</a></h2>
-    <div class="cuttings"><a href="studies.html#fovea"><img src="assets/video/npr-poster.jpg" alt="Museum" loading="lazy">Rendering in peripheral vision</a>
-    <a href="shelf.html"><img src="vision/shelf-study.webp" width="1360" height="674" alt="Textured reconstruction of a shelf of books" loading="lazy">Three views of a shelf</a>
-    <a href="studies.html#motion"><img src="assets/video/mocap-smoothing-poster.jpg" alt="Pose tracks" loading="lazy">Predicting a dancer’s pose</a></div>
-    <p><a href="studies.html">Explore the studies →</a></p></section>
-    <nav class="reading related" aria-label="Other projects"><a href="#quest-room">Quest Pro experiment</a><a href="demos/raytracer/">Interactive ray tracer</a><a id="confidence" href="vision.html">Computer vision experiments</a><a href="eeg-lab.html">Seizure detection</a><a id="graphics" href="projects.html">All projects</a><a href="#engineering">Robotics &amp; engineering</a></nav>
-    <details class="archive"><summary>Machine learning and EEG</summary>
-    <article class="feature" id="eeg">
-      <figure class="signal">
-        <a href="eeg-lab.html"><img src="lab/chb02-replay.svg" width="700" height="450" loading="lazy" alt="EEG from CHB02 with the BiLSTM alarm three seconds before the annotated seizure"></a>
-        <figcaption>CHB02 · A nine-second seizure from <a href="eeg-lab.html#data">CHB-MIT</a></figcaption>
-      </figure>
-      <div class="feature-copy">
-        <p class="section-kicker">Signal processing · Machine learning</p>
-        <h3><a href="eeg-lab.html">Seizure detection in scalp EEG</a></h3>
-        <p>I compared an LSTM and a bidirectional LSTM on 28.64 hours of scalp EEG. I held out one complete recording per child to measure how often the detectors raised false alarms.</p>
-        <p>The bidirectional LSTM detected 26 of 29 seizures and raised 165 false alarms. Both networks missed the three shortest seizures.</p>
-        <div class="reading"><a href="eeg-lab.html">Inspect the recordings</a><a href="eeg-lab.html#results">Compare the models</a><a href="https://github.com/maryamkameli/chb-mit-eeg">Code</a></div>
-      </div>
-    </article>
-    <article class="feature" id="reasoning">
-      <figure class="flow">
-        <div class="flow-inner">
-          <div class="flow-source"><strong>26,800 problems</strong>Regraded solutions · Token scores</div>
-          <div class="branch"><b>GRPO</b><b>AMPO</b><b>LUFFY</b></div>
-          <div class="flow-dest"><strong>One grader</strong>AIME · AMC · MATH · Minerva · OlympiadBench</div>
-        </div>
-        <figcaption>Matched inputs and evaluation across the three baselines.</figcaption>
-      </figure>
-      <div class="feature-copy">
-        <p class="section-kicker">Reinforcement learning · In progress</p>
-        <h3>RL post-training for math reasoning</h3>
-        <p>What can Qwen3-0.6B learn from a teacher’s incorrect solutions? I regraded the solutions, scored them token by token and reproduced three baselines with the same data, prompts and grader.</p>
-        <p>I set up multi-GPU training at the Minnesota Supercomputing Institute so an interrupted run can resume from its last checkpoint. I’m evaluating the models on five math benchmarks.</p>
-      </div>
-    </article>
-    </details>
-    <details class="archive"><summary>Other work in progress</summary>
-    <div class="rows">
-
-      <article class="row">
-        <div class="row-title">
-          <h4 id="quest-room">VR environment for a neuroscience study</h4>
-          <p class="row-meta">2026 &ndash; present &middot; with Jean-Paul Noel's lab, University of Minnesota</p>
-        </div>
-        <div class="row-body">
-          <p>I built the VR environment for the lab's affordance study in Unreal Engine 5: a 20 by 50 ft room for Meta Quest Pro in three realism levels, from basic to photoreal, with PBR texture sets, area lights and Lumen global illumination. </p>
-          <p class="tags"><span>Unreal Engine 5</span><span>Lumen</span><span>PBR materials</span><span>Virtual reality</span><span>Neuroscience</span></p>
-        </div>
-      </article>
-
-      <article class="row">
-        <div class="row-title">
-          <h4>Collection and coding tools for a qualitative Reddit study</h4>
-          <p class="row-meta">Sept 2026 &ndash; present &middot; University of Minnesota</p>
-        </div>
-        <div class="row-body">
-          <p>Tools for a study of how workers with chronic illness talk about algorithmic management on Reddit. The collector sweeps whole subreddits by date from 2018 on instead of searching keywords, so recall isn't capped by a keyword list. Posts then go through sentence embeddings, zero-shot NLI, and LLM coding (Ollama locally, plus a vLLM batch job for MSI's A100 nodes). The plan is to check the LLM's codes against human coding with Cohen's kappa, ablations, and McNemar's test before relying on them.</p>
-          <p class="tags"><span>LLMs</span><span>Ollama</span><span>vLLM</span><span>Sentence embeddings</span><span>Python</span></p>
-        </div>
-      </article>
-
-    </div>
-    </details>
-  </div>
-</section>
-
-<!-- ============================ PUBLICATIONS ============================
-     TO ADD A PAPER: copy one <li class="pub"> block.
-     "BibTeX" reveals the citation block right below the links.
-======================================================================== -->
-<section class="section" id="publications" aria-labelledby="publications-h">
-  <div class="wrap">
-    <h2 class="sec-title" id="publications-h"><span>Publications</span></h2>
-
-    <ol class="pubs">
-
-      <li class="pub" id="pub-npr">
-        <a class="pub-figure" href="npr.html" aria-label="VR locomotion"><div class="museum-print"><img loading="lazy" src="assets/video/npr-compare-poster.jpg" alt=""></div></a>
-        <div class="pub-year">2026</div>
-        <div class="pub-body">
-          <h3 class="pub-title"><a href="https://ieeexplore.ieee.org/document/11755551">NPR Locomotion: Improving Spatial Awareness and Cybersickness with Sketch-Like Continuous Transitions</a></h3>
-          <p class="pub-authors"><strong>Maryam Kameli</strong>, Koorosh Vaziri, Victoria Interrante</p>
-          <p class="pub-venue">IEEE Transactions on Visualization and Computer Graphics (Proc. IEEE ISMAR), 2026 <span class="badge">TVCG</span></p>
-          <p class="pub-summary">Sketch travel reduced pointing error relative to teleportation and post-exposure sickness relative to full-color travel.</p>
-          <p class="pub-links">
-            <a href="https://ieeexplore.ieee.org/document/11755551">IEEE Xplore</a>
-            <a href="npr.html">Project &amp; results</a><a href="npr.html#video">Video</a>
-            <button class="bib-btn" type="button" aria-expanded="false" aria-controls="bib-npr">BibTeX</button>
-          </p>
-          <div class="bib" id="bib-npr" hidden>
+        <p>My shader turns a scene into a line drawing during motion. In a study with 36 participants, sketch travel caused less cybersickness than full-color travel. Mean pointing error was 11.59° with the sketch and 15.10° with teleportation (34 participants).</p>
+        <div class="reading"><a href="npr.html">Project</a><a href="https://ieeexplore.ieee.org/document/11755551">Paper</a><a href="npr.html#video">Video</a><a href="npr.html#findings">Results</a><button class="bib-btn" type="button" aria-expanded="false" aria-controls="bib-npr">BibTeX</button></div>
+        <div class="bib" id="bib-npr" hidden>
             <button class="bib-copy" type="button">Copy</button>
 <pre>@article{kameli2026npr,
   author  = {Kameli, Maryam and Vaziri, Koorosh and Interrante, Victoria},
@@ -338,23 +186,37 @@
   doi     = {10.1109/TVCG.2026.3747469}
 }</pre>
           </div>
-        </div>
-      </li>
+      </div>
+    </article>
+    <article class="feature" id="avatars">
+      <figure class="ladder-fig">
+        <ul class="ladder">
+          <li>
+            <img src="assets/img/realism-captured.jpg" width="440" height="440" loading="lazy" decoding="async"
+                 alt="Her 3D Gaussian Splatting avatar in a denim shirt.">
+            <p>3D Gaussian</p>
+          </li>
+          <li>
+            <img src="assets/img/realism-crafted.jpg" width="440" height="440" loading="lazy" decoding="async"
+                 alt="A MetaHuman digital double of her in Unreal Engine, facing the camera.">
+            <p>MetaHuman</p>
+          </li>
+          <li>
+            <img src="assets/img/realism-stylized.jpg" width="440" height="440" loading="lazy" decoding="async"
+                 alt="A cartoon-style Meta avatar of her with big curly hair and a denim jacket.">
+            <p>Meta avatar</p>
+          </li>
+        </ul>
 
-      <li class="pub" id="pub-hypexr">
-        <a class="pub-figure" href="avatars.html" aria-label="Avatar study proposal"><div class="face-print"><img loading="lazy" src="assets/img/realism-captured.jpg" alt=""><img loading="lazy" src="assets/img/realism-crafted.jpg" alt=""><img loading="lazy" src="assets/img/realism-stylized.jpg" alt=""></div></a>
-        <div class="pub-year">2026</div>
-        <div class="pub-body">
-          <h3 class="pub-title"><a href="assets/papers/kameli2026avatar-photorealism.pdf">Does Avatar Photorealism Enhance Social Presence? A Proposed Study Comparing Captured, Crafted, and Stylized Models</a></h3>
-          <p class="pub-authors"><strong>Maryam Kameli</strong>, Praneet Bala, Victoria Interrante</p>
-          <p class="pub-venue">Hype-XR: 1st Workshop on Hyperrealism in XR in the Era of Radiance Fields, IEEE ISMAR 2026 <span class="badge">Hype-XR</span></p>
-          <p class="pub-summary">A proposed experiment comparing three avatar styles in three versions of the same room.</p>
-          <p class="pub-links">
-            <a href="assets/papers/kameli2026avatar-photorealism.pdf">PDF</a>
-            <a href="avatars.html">Project page</a>
-            <button class="bib-btn" type="button" aria-expanded="false" aria-controls="bib-avatar">BibTeX</button>
-          </p>
-          <div class="bib" id="bib-avatar" hidden>
+      </figure>
+
+      <div class="feature-copy" id="pub-hypexr">
+        <h3 class="pub-title"><a href="assets/papers/kameli2026avatar-photorealism.pdf">Does Avatar Photorealism Enhance Social Presence? A Proposed Study Comparing Captured, Crafted, and Stylized Models</a></h3>
+        <p class="pub-authors"><strong>Maryam Kameli</strong>, Praneet Bala, Victoria Interrante</p>
+        <p class="section-kicker">Hype-XR Workshop · IEEE ISMAR 2026</p>
+        <p>I built three avatars of myself using 3D Gaussian Splatting, MetaHuman and Meta’s avatar system. Our proposed experiment pairs each avatar with three versions of the same room to isolate the effects of avatar and room realism.</p>
+        <div class="reading"><a href="avatars.html">Project</a><a href="assets/papers/kameli2026avatar-photorealism.pdf">Paper</a><a href="avatars.html#views">Held-out views</a><a href="avatars.html#study">Study design</a><button class="bib-btn" type="button" aria-expanded="false" aria-controls="bib-avatar">BibTeX</button></div>
+        <div class="bib" id="bib-avatar" hidden>
             <button class="bib-copy" type="button">Copy</button>
 <pre>@inproceedings{kameli2026avatar,
   author    = {Kameli, Maryam and Bala, Praneet and Interrante, Victoria},
@@ -364,22 +226,22 @@
   year      = {2026}
 }</pre>
           </div>
-        </div>
-      </li>
-
-      <li class="pub" id="pub-robots">
-        <a class="pub-figure" href="https://doi.org/10.1109/CSCI58124.2022.00309" aria-label="Robot navigation"><div class="robot-print"><img loading="lazy" src="assets/img/pepper-lidar.jpg" alt=""><img loading="lazy" src="assets/robot-slam-map.jpg" alt=""></div></a>
-        <div class="pub-year">2022</div>
-        <div class="pub-body">
-          <h3 class="pub-title"><a href="https://doi.org/10.1109/CSCI58124.2022.00309">Improved Navigation for Social Robots Through Process Offloading</a></h3>
-          <p class="pub-authors"><strong>Maryam Kameli</strong>, Thomas Zurales, Arshia Khan</p>
-          <p class="pub-venue">International Conference on Computational Science and Computational Intelligence, 2022 <span class="badge">CSCI</span></p>
-          <p class="pub-summary">I integrated a 360° LiDAR and moved mapping, localization and path planning to a Jetson Nano.</p>
-          <p class="pub-links">
-            <a href="https://doi.org/10.1109/CSCI58124.2022.00309">IEEE Xplore</a>
-            <button class="bib-btn" type="button" aria-expanded="false" aria-controls="bib-robot">BibTeX</button>
-          </p>
-          <div class="bib" id="bib-robot" hidden>
+      </div>
+    </article>
+    <article class="feature" id="robots">
+      <figure>
+        <a href="#robot-navigation" class="mapping-pair" aria-label="Robot hardware and mapping">
+          <img src="assets/img/pepper-lidar.jpg" width="236" height="341" alt="Pepper with a LiDAR sensor" loading="lazy">
+          <img src="assets/robot-slam-map.jpg" width="580" height="332" alt="Map of the hallways built by the robot" loading="lazy">
+        </a>
+      </figure>
+      <div class="feature-copy" id="pub-robots">
+        <h3 class="pub-title"><a href="https://doi.org/10.1109/CSCI58124.2022.00309">Improved Navigation for Social Robots Through Process Offloading</a></h3>
+        <p class="pub-authors"><strong>Maryam Kameli</strong>, Thomas Zurales, Arshia Khan</p>
+        <p class="section-kicker">CSCI 2022</p>
+        <p>I integrated a 360° LiDAR with a Pepper robot and moved mapping, localization and path planning to a Jetson Nano. The robot could then build a map beyond the field of view of its onboard camera.</p>
+        <div class="reading"><a href="#robot-navigation">Project</a><a href="https://doi.org/10.1109/CSCI58124.2022.00309">Paper</a><a href="https://github.com/maryamkameli/Autonomous-Navigation">Code</a><button class="bib-btn" type="button" aria-expanded="false" aria-controls="bib-robot">BibTeX</button></div>
+        <div class="bib" id="bib-robot" hidden>
             <button class="bib-copy" type="button">Copy</button>
 <pre>@inproceedings{kameli2022navigation,
   author    = {Kameli, Maryam and Zurales, Thomas and Khan, Arshia},
@@ -391,13 +253,35 @@
   doi       = {10.1109/CSCI58124.2022.00309}
 }</pre>
           </div>
-        </div>
-      </li>
-
-    </ol>
-
-    <!-- IEEE requires this notice wherever authors post their own copies. -->
+      </div>
+    </article>
     <p class="pub-note">&copy; 2026 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="current-work">
+  <div class="wrap">
+    <div class="work-index">
+      <h2 class="sec-title" id="current-work">Selected projects</h2>
+      <a href="projects.html">All projects →</a>
+    </div>
+    <article class="feature" id="capture">
+      <figure>
+        <a href="capture.html#rig"><img src="lab/portrait/v00.webp?v=2" width="1440" height="840" loading="lazy" alt="Two renders of the same Gaussian model, showing the full body and the face"></a>
+
+      </figure>
+      <div class="feature-copy">
+        <h3><a href="capture.html">Human reconstruction from 25 cameras</a></h3>
+        <p class="section-kicker">Multi-view geometry · 3D Gaussian Splatting</p>
+        <p>I calibrated 25 cameras with COLMAP and fitted a full-body model to silhouettes. To recover the shape of the nose and eye sockets, I triangulated 468 facial landmarks from ten views.</p>
+        <div class="reading"><a href="capture.html#rig">3D viewer</a><a href="capture.html#calibration">Calibration</a><a href="capture.html#pairs">Image retrieval</a></div>
+      </div>
+    </article>
+    <article class="ongoing" id="quest-room">
+      <h3>Visual cues and doorway choice in VR</h3>
+      <p class="section-kicker">Ongoing work with Jean-Paul Noel’s lab · University of Minnesota</p>
+      <p>In Unreal Engine 5, I built three versions of the same room for Meta Quest Pro. We vary the lighting and materials to study how people judge which doorways they can pass through.</p>
+    </article>
   </div>
 </section>
 
@@ -474,6 +358,66 @@
 </section>
 
 <!-- ============================ TEACHING ============================ -->
+  <section class="section" aria-labelledby="more-work-h">
+    <div class="wrap">
+      <h2 class="sec-title" id="more-work-h">More work</h2>
+      <nav class="other-links" aria-label="More projects">
+        <a href="demos/raytracer/">Interactive ray tracer</a>
+        <a id="confidence" href="vision.html">Computer vision</a>
+        <a id="graphics" href="studies.html">Graphics experiments</a>
+        <a href="neuroremap.html">HD-EMG sleeves</a>
+        <a href="#eeg">EEG seizure prediction</a>
+        <a href="projects.html">All projects →</a>
+      </nav>
+    <details class="archive"><summary>EEG and machine learning</summary>
+    <article class="feature" id="eeg">
+      <figure class="signal">
+        <a href="eeg-lab.html"><img src="lab/chb02-replay.svg" width="700" height="450" loading="lazy" alt="EEG from CHB02 with the BiLSTM alarm three seconds before the annotated seizure"></a>
+        <figcaption>Detection example · CHB-MIT recording CHB02</figcaption>
+      </figure>
+      <div class="feature-copy">
+        <p class="section-kicker">Signal processing · CHB-MIT</p>
+        <h3><a href="eeg-archive.html">Seizure prediction from scalp EEG</a></h3>
+        <p>For my undergraduate thesis, I compared convolutional, LSTM and bidirectional LSTM models for seizure prediction. I later used CHB-MIT recordings to ask how the definition of a warning changes which seizures count as predicted.</p>
+        <p>In a separate detection study, I replayed the same model scores at one- and six-second intervals. I measured how alarm timing and suppression affected detection of 29 seizures in 19 children and false alarms per hour.</p>
+        <div class="reading"><a href="eeg-archive.html#forecast">Forecasting</a><a href="eeg-lab.html">Detection experiment</a><a href="https://github.com/maryamkameli/chb-mit-eeg">Code</a></div>
+      </div>
+    </article>
+    <article class="feature" id="reasoning">
+      <figure class="flow">
+        <div class="flow-inner">
+          <div class="flow-source"><strong>26,800 problems</strong>Regraded solutions · Token scores</div>
+          <div class="branch"><b>GRPO</b><b>AMPO</b><b>LUFFY</b></div>
+          <div class="flow-dest"><strong>One grader</strong>AIME · AMC · MATH · Minerva · OlympiadBench</div>
+        </div>
+        <figcaption>Matched inputs and evaluation across the three baselines.</figcaption>
+      </figure>
+      <div class="feature-copy">
+        <p class="section-kicker">Reinforcement learning · In progress</p>
+        <h3>RL post-training for math reasoning</h3>
+        <p>What can Qwen3-0.6B learn from a teacher’s incorrect solutions? I regraded the solutions, scored them token by token and reproduced three baselines with the same data, prompts and grader.</p>
+        <p>I set up multi-GPU training at the Minnesota Supercomputing Institute so an interrupted run can resume from its last checkpoint. I’m evaluating the models on five math benchmarks.</p>
+      </div>
+    </article>
+    </details>
+    <details class="archive"><summary>Research tools for qualitative analysis</summary>
+    <div class="rows">
+      <article class="row">
+        <div class="row-title">
+          <h4>Collection and coding tools for a qualitative Reddit study</h4>
+          <p class="row-meta">Sept 2026 &ndash; present &middot; University of Minnesota</p>
+        </div>
+        <div class="row-body">
+          <p>Tools for a study of how workers with chronic illness talk about algorithmic management on Reddit. The collector sweeps whole subreddits by date from 2018 on instead of searching keywords, so recall isn't capped by a keyword list. Posts then go through sentence embeddings, zero-shot NLI, and LLM coding (Ollama locally, plus a vLLM batch job for MSI's A100 nodes). The plan is to check the LLM's codes against human coding with Cohen's kappa, ablations, and McNemar's test before relying on them.</p>
+          <p class="tags"><span>LLMs</span><span>Ollama</span><span>vLLM</span><span>Sentence embeddings</span><span>Python</span></p>
+        </div>
+      </article>
+
+    </div>
+    </details>
+    </div>
+  </section>
+
 <!-- ============================ ENGINEERING ============================ -->
 
 
@@ -483,7 +427,7 @@
 
     <div class="rows">
 
-      <article class="row">
+      <article class="row" id="neuroremap">
         <div class="row-title">
           <h3><a href="neuroremap.html">HD-EMG recording</a> and a clinical trial database</h3>
           <p class="row-meta">Jun &ndash; Aug 2026 · Principal Research Assistant, NeuroRemap · Hennepin Healthcare Research Institute</p>
@@ -497,7 +441,7 @@
 
       <article class="row">
         <div class="row-title">
-          <h3>Mapping and navigation for a social robot</h3>
+          <h3 id="robot-navigation">Mapping and navigation for a social robot</h3>
           <p class="row-meta">Jan 2022 &ndash; Jan 2023 &middot; University of Minnesota Duluth</p>
         </div>
         <div class="row-body">
@@ -512,16 +456,7 @@
         </div>
       </article>
 
-      <article class="row">
-        <div class="row-title">
-          <h3>Predicting falls and seizures from body signals</h3>
-          <p class="row-meta">2020 &ndash; 2023 &middot; UMN Duluth and K. N. Toosi University of Technology</p>
-        </div>
-        <div class="row-body">
-          <p>At UMN Duluth I trained an LSTM to predict falls up to 15 minutes ahead from the EDA and heart rate an Empatica wristband records. For my bachelor’s thesis, I compared four neural networks on EEG clips from the CHB-MIT database. I later studied <a href="eeg-lab.html">seizure detection in continuous recordings</a>.</p>
-          <p class="tags"><span>LSTM</span><span>Bi-LSTM</span><span>EEG</span><span>Wearables</span><span>Time series</span></p>
-        </div>
-      </article>
+
 
     </div>
 
@@ -802,10 +737,9 @@
 </section>
 
 <section id="about" class="wrap about" aria-labelledby="about-h">
-  <h2 id="about-h">About me</h2>
-  <div>
-    <p>I’m in the Graphics and Visualization Lab at the <a href="https://cse.umn.edu/cs">University of Minnesota, Twin Cities</a>, where I work with <a href="https://www-users.cse.umn.edu/~interran/">Prof. Victoria Interrante</a>. Lately I’ve been building a <a href="#quest-room">room for the Quest Pro</a>. I also write <a href="arc-pace/">rendering software in C++</a>.</p>
-    <p>I graduate in December 2027 and I’m looking for internships, co-ops and student researcher roles for 2027.</p>
+    <h2 id="about-h">Contact</h2>
+    <div>
+      <p>I’d be happy to talk about VR, 3D reconstruction or my <a href="arc-pace/">rendering work in C++</a>.</p>
     <a class="go" href="mailto:kamel026@umn.edu">kamel026@umn.edu <span>↗</span></a>
   </div>
 </section>

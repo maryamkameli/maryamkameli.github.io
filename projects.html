@@ -48,6 +48,7 @@ function oldShowcase() {
 oldShowcase();
 addEventListener("hashchange",oldShowcase);
 </script>
+<link rel="stylesheet" href="assets/academic.css?v=20261229">
 </head>
 
 <body class="paper">
@@ -58,12 +59,11 @@ addEventListener("hashchange",oldShowcase);
     <a class="nav-name" href="./" aria-label="Maryam Kameli, home"><img class="monogram" src="assets/mk.svg" width="54" height="32" alt="MK"></a>
 
     <nav class="nav-links" id="navLinks" aria-label="Site">
-      <a href="./#research">Work</a>
-      <a href="./#publications">Publications</a>
+      <a href="./#research">Research</a>
       <a href="projects.html" aria-current="page">Projects</a>
       <a href="studies.html">Studies</a>
       <a href="./#news">News</a>
-      <a href="assets/cv.pdf?v=20261229">CV</a>
+      <a href="assets/cv.pdf?v=20261229b">CV</a>
     </nav>
 
     <div class="nav-actions">
@@ -84,68 +84,68 @@ addEventListener("hashchange",oldShowcase);
     <article class="showcase">
       <a class="plate split-museum" href="npr.html"><img fetchpriority="high" src="assets/video/npr-compare-poster.jpg" alt="A view across the museum, with the left half in color and the right half rendered as a sketch"><img src="assets/video/npr-compare-poster.jpg" alt=""></a>
       <div>
-        <p class="field">VR locomotion · IEEE TVCG</p>
-        <h2><a href="npr.html">Walking through a sketch</a></h2>
-        <p>How much detail do you need to keep your bearings as you move? I built a shader that turns a museum into a line drawing during travel. We compared it with teleportation and full-color travel in a study with 36 participants.</p>
-        <a class="read" href="npr.html#findings">Compare pointing error and sickness →</a>
+          <p class="field">IEEE TVCG · ISMAR 2026</p>
+          <h2><a href="npr.html">Sketch rendering for VR locomotion</a></h2>
+          <p>I built a shader that turns a virtual museum into a line drawing during motion. We compared three ways of moving through the museum in a study with 36 participants.</p>
+          <a class="read" href="npr.html#findings">Study results</a> &nbsp; <a class="read" href="npr.html#conditions">Compare transitions</a>
       </div>
     </article>
     <div class="shelf">
       <article id="humans">
         <a class="plate portraits" href="avatars.html"><img src="assets/img/realism-captured.jpg" alt="Gaussian avatar of Maryam"><img src="assets/img/realism-crafted.jpg" alt="MetaHuman"><img src="assets/img/realism-stylized.jpg" alt="Stylized avatar"></a>
-        <p class="field">Digital humans · Hype-XR</p>
-        <h2><a href="avatars.html">One face, three avatars</a></h2>
-        <p>I built three versions of myself for a proposed social presence study. Cropping the input around my face shifted the principal point, which left me with a blank first render.</p>
-        <a class="read" href="avatars.html#rig">How I fixed the projection →</a>
+          <p class="field">Hype-XR Workshop · ISMAR 2026</p>
+          <h2><a href="avatars.html">Avatar realism and social presence</a></h2>
+          <p>I built three versions of the same person for a proposed VR study. For the Gaussian avatar, I combined lens correction and reprojection in one pass to preserve detail around the eyes.</p>
+          <a class="read" href="avatars.html#views">Compare held-out views</a> &nbsp; <a class="read" href="avatars.html#rig">Camera model</a>
       </article>
       <article>
         <a class="plate" href="capture.html#rig"><img loading="lazy" src="lab/portrait/v00.webp?v=2" alt="Full-body and portrait views of the Gaussian reconstruction"></a>
         <p class="field">3D Gaussian Splatting</p>
-        <h2><a href="capture.html">A portrait from 25 cameras</a></h2>
-        <p>I reconstructed a single pose from 25 views and used facial landmarks to recover detail around the eyes and nose.</p>
-        <a class="read" href="capture.html#rig">Explore in 3D →</a>
+        <h2><a href="capture.html">Human reconstruction from 25 cameras</a></h2>
+          <p>I reconstructed one pose from 25 simultaneous views and used facial landmarks from ten cameras to refine the geometry around the eyes and nose.</p>
+          <a class="read" href="capture.html#rig">Rotate the model</a> &nbsp; <a class="read" href="capture.html#calibration">Camera calibration</a>
       </article>
       <article id="rendering">
         <a class="plate" href="demos/raytracer/"><img loading="lazy" src="assets/projects/gpu-raytracer.jpg" alt="A scene rendered in the browser with ray tracing"></a>
         <p class="field">Rendering · WebGL</p>
         <h2><a href="demos/raytracer/">Interactive ray tracer</a></h2>
-        <p>Click to focus on an object, then toggle depth of field and soft shadows. The image refines as long as you keep the camera still.</p>
-        <a class="read" href="demos/raytracer/">Open the renderer →</a>
+          <p>I implemented a WebGL ray tracer with interactive focus, depth of field and soft shadows. Hold the camera still to see successive samples reduce the noise.</p>
+          <a class="read" href="demos/raytracer/">Open the renderer</a>
       </article>
       <article>
         <a class="plate" href="vision.html#motion"><img loading="lazy" src="vision/sunroom.webp" alt="Camera view on the left and tracked corners on the right"></a>
         <p class="field">3D vision · Unreal Engine</p>
-        <h2><a href="vision.html#motion">Tracking a camera through the sunroom</a></h2>
-        <p>Drag across the room to see 586 corners move. In a second experiment I estimated depth from two views and checked the projection in a third.</p>
-        <a class="read" href="vision.html#motion">Explore the tracks →</a> &nbsp; <a class="read" href="studies.html#reconstruction">Check the depth →</a>
+          <h2><a href="vision.html#motion">Feature tracking and camera motion</a></h2>
+          <p>I tracked 586 corners as the camera moved through an Unreal scene. In a separate experiment, I estimated depth from two views and checked the projection in a third.</p>
+          <a class="read" href="vision.html#motion">Feature tracks</a> &nbsp; <a class="read" href="studies.html#reconstruction">Depth estimates</a>
       </article>
       <article id="shelf">
         <a class="plate" href="shelf.html"><img loading="lazy" style="object-fit:contain;background:#f5f7f9" src="vision/shelf-study.webp" alt="Reconstructed upper shelf with 25 books seen at an angle"></a>
-        <p class="field">Computer vision · Stereo reconstruction</p>
-        <h2><a href="shelf.html">Three views of a shelf</a></h2>
-        <p>I used the print on each spine to estimate the depth and tilt of 25 books. Pick one and see where its outline lands in the other two photographs.</p>
-        <a class="read" href="shelf.html">Rotate the reconstruction →</a>
+          <p class="field">Multi-view geometry</p>
+          <h2><a href="shelf.html">Stereo reconstruction of a bookshelf</a></h2>
+          <p>I used the lettering on 25 book spines to estimate depth and tilt from three photographs. Select a book to compare its projected outline with the original images.</p>
+          <a class="read" href="shelf.html">Inspect the reconstruction</a>
       </article>
       <article id="eeg">
-        <a class="plate" href="eeg-lab.html"><img loading="lazy" style="object-fit:contain;background:#fff" src="lab/chb02-replay.svg" alt="A seizure in CHB02 and the early alarm from the bidirectional LSTM"></a>
+        <a class="plate" href="eeg-archive.html"><img loading="lazy" style="object-fit:contain;background:#fff" src="lab/chb02-replay.svg" alt="A seizure in CHB02 and the early alarm from the bidirectional LSTM"></a>
         <p class="field">Signal processing · Machine learning</p>
-        <h2><a href="eeg-lab.html">Seizure detection in scalp EEG</a></h2>
-        <p>I replayed 19 recordings to compare two seizure detectors. The bidirectional LSTM detected 26 of 29 seizures and raised 5.90 false alarms per hour outside seizures.</p>
-        <a class="read" href="eeg-lab.html">Explore the recordings →</a> &nbsp; <a class="read" href="https://github.com/maryamkameli/chb-mit-eeg">Code →</a>
-      </article>
+        <h2><a href="eeg-archive.html">Seizure prediction from scalp EEG</a></h2>
+          <p>I studied how the choice of a warning window changes seizure forecasts. In a separate detection experiment, I examined when alarms fired relative to the annotated onset.</p>
+          <a class="read" href="eeg-archive.html#forecast">Prediction windows</a> &nbsp; <a class="read" href="eeg-lab.html">Detection experiment</a> &nbsp; <a class="read" href="https://github.com/maryamkameli/chb-mit-eeg">Code</a>
+        </article>
     </div>
     <article class="showcase" id="neuroremap">
       <a class="plate" href="neuroremap.html"><img loading="lazy" src="neuroremap/contact-pad.webp" width="1320" height="941" alt="Fabrication photograph of a single gold pad and the copper traces curving around it"></a>
       <div>
         <p class="field">Biomedical engineering · NeuroRemap</p>
-        <h2><a href="neuroremap.html">Flexible EMG sleeves for the legs</a></h2>
-        <p>This is one of 128 pads on the thigh sleeve. I designed a second layout for the calf and an amplifier board that works with both. See the paper fit check, the first circuits and the two layouts side by side.</p>
-        <a class="read" href="neuroremap.html">Explore the sleeves →</a>
+          <h2><a href="neuroremap.html">High-density EMG sleeves</a></h2>
+          <p>I designed flexible electrode arrays for the thigh and calf, each with 128 gold contacts. Both connect to the same amplifier board. The photograph shows the traces around one contact.</p>
+          <a class="read" href="neuroremap.html">Sleeve layouts and hardware</a>
       </div>
     </article>
   </section>
   <section id="more" class="further">
-    <h2>More experiments</h2>
+    <h2><a href="studies.html">More experiments →</a></h2>
     <p><a href="studies.html#motion">Motion prediction</a> · <a href="studies.html#fovea">Peripheral vision</a> · <a href="vision.html#error-map">Handwriting errors</a> · <a href="eeg-lab.html#methods">EEG methods</a> · <a href="./#reasoning">Math reasoning</a></p>
     <p><a id="realtime" href="assets/video/maze-full.mp4">OpenGL maze</a> · <a href="./#quest-room">Quest Pro environment</a> · <a href="studies.html#drive">Robot teleoperation</a> · <a id="coursework" href="graphics-archive.html">Graphics archive</a></p>
   </section>

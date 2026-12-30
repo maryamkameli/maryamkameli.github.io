@@ -5,7 +5,7 @@
 <link rel="preload" href="assets/fonts/plex-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>A portrait from 25 cameras &middot; Maryam Kameli</title>
+<title>Human reconstruction from 25 cameras &middot; Maryam Kameli</title>
 <meta name="description" content="A 3D Gaussian Splatting reconstruction from 25 camera views, with a closer look at facial detail and camera calibration.">
 <meta name="author" content="Maryam Kameli">
 
@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#101820" media="(prefers-color-scheme: dark)">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="A portrait from 25 cameras">
+<meta property="og:title" content="Human reconstruction from 25 cameras">
 <meta property="og:description" content="Rotate a full-body Gaussian reconstruction and see how triangulating facial landmarks changed the portrait.">
 <meta property="og:url" content="https://maryamkameli.github.io/capture.html">
 <meta property="og:image" content="https://maryamkameli.github.io/lab/portrait/v00.webp">
@@ -44,6 +44,7 @@
 <script defer src="lab/portrait/live.js?v=3"></script>
 <script defer src="lab/scene.js?v=2"></script>
 <script defer src="lab/capture.js?v=2"></script>
+<link rel="stylesheet" href="assets/academic.css?v=20261229">
 </head>
 
 <body class="paper">
@@ -54,12 +55,11 @@
     <a class="nav-name" href="./" aria-label="Maryam Kameli, home"><img class="monogram" src="assets/mk.svg" width="54" height="32" alt="MK"></a>
 
     <nav class="nav-links" id="navLinks" aria-label="Site">
-      <a href="./#research">Work</a>
-      <a href="./#publications">Publications</a>
+      <a href="./#research">Research</a>
       <a href="projects.html">Projects</a>
       <a href="studies.html">Studies</a>
       <a href="./#news">News</a>
-      <a href="assets/cv.pdf?v=20261229">CV</a>
+      <a href="assets/cv.pdf?v=20261229b">CV</a>
     </nav>
 
     <div class="nav-actions">
@@ -77,8 +77,8 @@
 <main id="main"><div class="wrap capture-study">
   <header class="chapter">
     <a class="read" href="projects.html">← Projects</a>
-    <h1 class="proj-title">A portrait from 25 cameras</h1>
-    <p>I picked the same frame number from 25 recordings and reconstructed one pose. The seams of my shirt came through before I could make out my eyes. I went back to the original frames to fit the face, hair and hands in more detail.</p>
+    <h1 class="proj-title">Human reconstruction from 25 cameras</h1>
+      <p>I reconstructed a single pose from 25 camera views using 3D Gaussian Splatting. The viewer below shows how much detail I could recover around the eyes, hair and hands.</p>
   </header>
 
   <section id="rig" class="scene-block" aria-label="3D Gaussian Splatting portrait">

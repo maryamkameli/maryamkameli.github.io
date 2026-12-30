@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preload" href="assets/fonts/plex-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>EMG window timing · Maryam Kameli</title>
+<meta name="description" content="A signal processing example comparing timestamp conventions for moving RMS windows in public walking recordings.">
+<meta name="author" content="Maryam Kameli">
+
+<script>
+  try {
+    var t = localStorage.getItem("theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101820" media="(prefers-color-scheme: dark)">
+
+<link rel="canonical" href="https://maryamkameli.github.io/emg-timing.html">
+<link rel="icon" type="image/svg+xml" href="assets/mk-icon.svg">
+
+<!-- EDIT: bump the ?v= number whenever you change style.css or main.js, so browsers load the new file -->
+<link rel="stylesheet" href="style.css?v=20261217blue">
+<link rel="stylesheet" href="maryam.css?v=20261217type">
+<link rel="stylesheet" href="studies/studies.css?v=1">
+<link rel="stylesheet" href="research/site.css?v=26d">
+<link rel="stylesheet" href="lab/print.css?v=27b">
+<link rel="stylesheet" href="lab/portfolio.css?v=1">
+<link rel="stylesheet" href="assets/type.css?v=1">
+<link rel="stylesheet" href="lab/calf.css?v=2">
+<script defer src="lab/calf.js?v=2"></script>
+<link rel="stylesheet" href="assets/academic.css?v=20261229">
+</head>
+
+<body class="paper notebook">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-name" href="./" aria-label="Maryam Kameli, home"><img class="monogram" src="assets/mk.svg" width="54" height="32" alt="MK"></a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Site">
+      <a href="./#research">Research</a>
+      <a href="projects.html">Projects</a>
+      <a href="studies.html">Studies</a>
+      <a href="./#news">News</a>
+      <a href="assets/cv.pdf?v=20261229b">CV</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M4.4 12H2M22 12h-2.4M6.0 6.0 4.3 4.3M19.7 19.7 18 18M18 6.0l1.7-1.7M4.3 19.7 6.0 18"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.2A8.2 8.2 0 0 1 9.8 3.8a8.4 8.4 0 1 0 10.4 10.4z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+<section id="muscle" aria-labelledby="calf-title">
+  <div class="calf-intro">
+    <p class="section-kicker">Signal processing · Methods note</p>
+    <h1 id="calf-title" class="proj-title">How smoothing shifts the measured peak of a muscle signal</h1>
+    <p>I used <a href="https://physionet.org/content/semg/1.0.1/">public walking recordings from PhysioNet</a> to check how two common processing choices affect the timing of a peak in surface electromyography (EMG). The data were collected by Di Nardo, Morbidoni and Fioretti with a Step32 system.</p>
+    <p>In this example the two curves come from the same right calf electrode. A longer averaging window smooths the signal. The timestamp tells us whether we plotted that average at the middle or the end of the window. Neither peak tells us when the muscle first activated.</p>
+  </div>
+  <div class="calf-layout">
+    <figure class="calf-example">
+      <div class="calf-bar">
+        <label>Recording S2
+          <select id="calf-stride" aria-label="Stride in recording S2" disabled>
+            <option value="0">Stride 126</option><option value="1">Stride 127</option>
+            <option value="2">Stride 128</option><option value="3">Stride 129</option><option value="4">Stride 130</option>
+          </select>
+        </label>
+        <label>Compare with 20 ms
+          <select id="calf-width" aria-label="Longer RMS window" disabled>
+            <option value="1">50 ms</option><option value="2">100 ms</option><option value="3" selected>200 ms</option>
+          </select>
+        </label>
+      </div>
+      <div id="calf-traces" aria-label="Calf EMG, RMS envelopes and right knee angle on a shared time axis">
+        <p>In stride 126, the 20 ms and 200 ms trailing RMS peaks occurred 766.5 and 863 ms into the stride.</p>
+      </div>
+      <figcaption id="calf-caption" aria-live="polite">The circles mark the two peaks. The values refer to the same gait cycle.</figcaption>
+    </figure>
+    <div class="calf-result">
+      <fieldset id="calf-stamp" disabled>
+        <legend>Timestamp for each window</legend>
+        <label><input type="radio" name="calf-time" value="end" checked> Last sample</label>
+        <label><input type="radio" name="calf-time" value="center"> Window center</label>
+      </fieldset>
+      <h3>28 recordings, 6,365 gait cycles</h3>
+      <p id="calf-finding" aria-live="polite">With the timestamp at the last sample, the peak came <strong>72 ms later</strong> with a 200 ms window than with a 20 ms window. Centering the windows put it <strong>18 ms earlier</strong>.</p>
+      <figure class="calf-cohort">
+        <div id="calf-dots"></div>
+        <figcaption>Each dot represents one recording. The solid line marks the median shift across 28 recordings. The dashed line marks zero.</figcaption>
+      </figure>
+      <p id="calf-why">The center of a 200 ms window falls 90 ms farther behind its last sample than the center of a 20 ms window does. A centered estimate needs future samples.</p>
+    </div>
+  </div>
+  <details class="calf-method">
+    <summary>How I measured the peaks and checked the recordings</summary>
+    <div>
+      <p>I used the right lateral gastrocnemius and right knee channels sampled at 2,000 Hz. The knee angle came from a goniometer. I smoothed it over 40.5 ms and took the highest point in each excursion above the midpoint of its 5th and 95th percentiles. An excursion had to last at least 100 ms. I kept cycles of 0.7 to 1.6 seconds between successive peaks, with 200 ms of surrounding data.</p>
+      <p>I subtracted the recording median from the EMG, squared the samples, averaged them over a moving window and took the square root. For each stride I compared the first maximum of each root mean square (RMS) trace with the 20 ms reference. I ran the peak search separately for each timestamp convention. For an even number of samples I used the later of the two middle samples.</p>
+      <p>I calculated the paired time differences within strides, then took a median within each recording so a longer walk had the same weight as a shorter one. The timing comparison concerns the peak of the processed signal. The recordings have no independent labels for when a muscle first activates.</p>
+      <p>I checked all 31 files in version 1.0.1. The signal files for S13 and S28 are byte-for-byte identical, so I counted S13 once. I excluded S01 and S21 because their headers label both the knee angle and EMG in millivolts. The five example strides come from the middle of S2, the first eligible recording. The knee and calf were recorded simultaneously. I plotted the EMG range in 2 ms intervals and measured all peaks at the original sampling rate.</p>
+    </div>
+  </details>
+  <p class="calf-links"><a href="lab/calf.py" download>Analysis code</a><a href="lab/calf-records.csv" download>Results by recording</a></p>
+  <p class="calf-credit">Contains information from <a href="https://physionet.org/content/semg/1.0.1/">Di Nardo, Morbidoni and Fioretti’s walking recordings</a> (PhysioNet, 2024), available under the <a href="https://opendatacommons.org/licenses/by/1-0/">ODC Attribution License v1.0</a>. The original team collected these signals with a Step32 system.</p>
+</section>
+<p class="end-link"><a href="studies.html">Back to Studies</a></p>
+
+</div>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p><a href="mailto:kamel026@umn.edu">kamel026@umn.edu</a></p>
+    <p class="footer-links">
+      <a href="./">Home</a>
+      <a href="https://scholar.google.com/citations?user=oxiSefEAAAAJ">Scholar</a>
+      <a href="https://github.com/maryamkameli">GitHub</a>
+    </p>
+    <p class="footer-note">Last updated December 2026</p>
+  </div>
+</footer>
+
+<p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
+<script src="main.js?v=20261216c"></script>
+</body>
+</html>

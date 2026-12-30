@@ -5,8 +5,8 @@
 <link rel="preload" href="assets/fonts/plex-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Interactive experiments · Maryam Kameli</title>
-<meta name="description" content="Interactive graphics, scene reconstruction, motion, rendering, robot control and surface EMG experiments.">
+<title>Studies · Maryam Kameli</title>
+<meta name="description" content="Avatar photorealism and social presence at IEEE ISMAR 2026, with interactive demonstrations of computer graphics, 3D vision and robotics.">
 <meta name="author" content="Maryam Kameli">
 
 <script>
@@ -34,9 +34,9 @@
 <link rel="stylesheet" href="lab/portfolio.css?v=1">
 <link rel="stylesheet" href="assets/type.css?v=1">
 <link rel="stylesheet" href="lab/portrait.css?v=3">
-<link rel="stylesheet" href="lab/calf.css?v=2">
-<script defer src="lab/calf.js?v=2"></script>
+<script>if (location.hash === "#muscle") location.replace("emg-timing.html#muscle");</script>
 <link rel="stylesheet" href="assets/academic.css?v=20261229">
+<link rel="stylesheet" href="assets/ismar.css?v=20261229a">
 </head>
 
 <body class="paper notebook">
@@ -69,17 +69,46 @@
 <main id="main">
 <div class="wrap">
 
-<header class="notebook-head">
- <h1>Interactive experiments</h1>
-      <p>These experiments grew out of my work in rendering, 3D vision and motion tracking. Each one lets you change an input and inspect what happens to the result.</p>
- <nav aria-label="Study index" class="index-links">
- <a href="vision.html">Computer vision experiments ↗</a><a href="shelf.html">Stereo reconstruction of a bookshelf ↗</a><a href="eeg-lab.html">Seizure detection ↗</a><a href="#reconstruction">Sunroom</a><a href="#fovea">Peripheral vision</a><a href="#motion">Motion</a><a href="#character">Portrait</a><a href="#wheel">Path tracing</a><a href="#drive">Teleoperation</a><a href="#muscle">Calf EMG</a>
- </nav>
+<header class="study-heading">
+  <h1>Studies</h1>
+  <a href="#experiments">Graphics and robotics demos ↓</a>
 </header>
+<article class="avatar-study" id="avatars" aria-labelledby="avatar-paper-title">
+  <div class="avatar-citation">
+    <h2 id="avatar-paper-title"><a href="avatar-paper.html">Does Avatar Photorealism Enhance Social Presence? A Proposed Study Comparing Captured, Crafted, and Stylized Models</a></h2>
+    <p><strong>Maryam Kameli</strong>, Praneet Bala, Victoria Interrante</p>
+    <p>Hype-XR Workshop at IEEE ISMAR 2026</p>
+  </div>
+  <nav class="publication-links" aria-label="Avatar paper and materials">
+    <a href="avatar-paper.html">Read paper</a>
+    <a href="assets/papers/kameli2026avatar-photorealism.pdf" download>Download PDF</a>
+    <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=oxiSefEAAAAJ&amp;citation_for_view=oxiSefEAAAAJ:5nxA0vEk-isC">Google Scholar</a>
+    <a href="avatars.html#views">Compare seven views</a>
+    <a href="avatars.html#study">Study design</a>
+    <a href="avatars.html#cite">BibTeX</a>
+  </nav>
+  <figure>
+    <a href="avatars.html" aria-label="Explore the three avatars and their construction">
+      <span><img width="440" height="440" src="assets/img/realism-real.jpg" alt="Video frame of Maryam facing to the right">Video frame</span>
+      <span><img width="440" height="440" src="assets/img/realism-captured.jpg" alt="Maryam’s Gaussian avatar in the same pose">3D Gaussian Splatting</span>
+      <span><img width="440" height="440" src="assets/img/realism-crafted.jpg" alt="MetaHuman made from a scan of Maryam">MetaHuman</span>
+      <span><img width="440" height="440" src="assets/img/realism-stylized.jpg" alt="Stylized Meta avatar with curly hair">Meta avatar</span>
+    </a>
+  </figure>
+  <div class="avatar-brief">
+    <p>The MetaHuman has the shape of my face, but none of the available hairstyles matched my hair. It’s a good example of why we wanted to ask two separate questions. Does this look like a real person? Does it look like me?</p>
+    <p>In our proposed study, participants would meet me in person and then see each avatar in three versions of the same room. We’d ask how strongly they felt we were together in VR.</p>
+  </div>
+</article>
+<nav class="demo-index" id="experiments" aria-label="Graphics and robotics demonstrations">
+  <h2>Graphics and robotics demos</h2>
+  <div class="index-links">
+    <a href="#reconstruction">Camera motion</a><a href="#fovea">Foveated rendering</a><a href="#motion">Pose prediction</a><a href="#character">3D portrait</a><a href="#wheel">Path tracing</a><a href="#drive">Teleoperation</a>
+  </div>
+</nav>
 <section class="entry" id="reconstruction">
  <div class="story-copy">
-  <div class="number">Study 1</div>
-  <h2>Rebuilding the sunroom from a camera move</h2>
+  <h2>Reconstructing a sunroom from two frames</h2>
   <p>Could I recover the room from a walk through my Unreal scene? I matched SIFT features in the first and last frames, then triangulated their positions using the camera path and a 24 mm lens.</p>
 <p>Of 155 matches, 122 passed the depth and reprojection checks. I could match 80 of them in a separate middle frame. The median error there was <strong>0.45 pixels</strong> at 1920 × 1080. The 90th percentile was 1.43 pixels.</p>
   <p class="sources"><a href="automotive/frames/walkthrough.mp4">Walkthrough</a><a href="lab/room.py" download>Python</a><a href="lab/cloud.csv" download>3D points</a><a href="lab/residuals.csv" download>Residuals</a></p>
@@ -92,8 +121,7 @@
 </section>
 <section class="entry" id="fovea">
  <div class="story-copy">
-  <div class="number">Study 2</div>
-  <h2>Where should the network spend its work?</h2>
+  <h2>Neural upsampling around the point of gaze</h2>
   <p>I trained a small network on seven of my renders. It takes a 5 × 5 patch of intensities and predicts four corrections as the image doubles in resolution. I kept this museum frame out of training.</p>
 <p>At the center, a 96-pixel radius used <strong>12.5%</strong> of the neural evaluations. The central 96 × 96 crop reached 34.98 dB PSNR, the same as a full neural pass. The whole frame scored 32.92 dB against 34.38 dB for the full pass.</p>
   <p class="sources"><a href="lab/focus.py" download>Training code</a><a href="lab/network.json" download>Weights</a><a href="lab/focus.csv" download>PSNR</a><a href="npr.html">Museum study</a></p>
@@ -106,8 +134,7 @@
 </section>
 <section class="entry" id="motion">
  <div class="story-copy">
-  <div class="number">Study 3</div>
-  <h2>Where will the dancer be four frames from now?</h2>
+  <h2>Predicting a dancer’s pose four frames ahead</h2>
   <p>For my graphics project with Aaron Glick, we used ViTPose to track a dancer. I came back to that sequence to try two forecasts. One holds the last pose. The other extends each joint’s velocity over the previous four frames.</p>
 <p>At a four-frame lead, holding the pose gave a median error of <strong>51.39 px</strong>. Extrapolation gave <strong>72.20 px</strong>. A turn or a jittery wrist can send a linear forecast in the wrong direction.</p>
   <p class="sources"><a href="assets/video/mocap-smoothing.mp4">Smoothing study</a><a href="lab/motion.py" download>Analysis</a><a href="lab/motion.csv" download>All horizons</a></p>
@@ -120,7 +147,6 @@
 </section>
 <section class="entry" id="character">
  <div class="story-copy">
-  <div class="number">Study 4</div>
   <h2>A self-portrait from 25 cameras</h2>
   <p>In my first reconstruction, the seam on my shoulder was sharper than my eyes. The outlines from 25 cameras gave me the shape of my head, but very little depth around the bridge of my nose.</p>
   <p>I triangulated 468 facial landmarks from ten views and placed smaller Gaussians along that surface. Turn the face into profile, then look at the hair behind the ear. The outline holds up better than the individual curls.</p>
@@ -152,8 +178,7 @@
 </section>
 <section class="entry" id="wheel">
  <div class="story-copy">
-  <div class="number">Study 5</div>
-  <h2>How much noise is left in the spokes?</h2>
+  <h2>Noise and sample count in a path tracer</h2>
   <p>The thin rim of light on the wheel was the first thing I looked at. The grain in the tire and its shadow took longer to settle.</p>
 <p>I brought my 83,088-triangle wheel into Mitsuba 3, rebuilt the materials and lit it with four softboxes. The camera and lights stay fixed. At 32 samples per pixel the linear RGB error was 0.064, down from 0.330 at one sample.</p>
   <p class="sources"><a href="lab/wheel.py" download>Renderer</a><a href="arc-pace/wheel.glb" download>Wheel mesh</a><a href="lab/wheel.csv" download>Errors</a><a href="studio.html#lighting">Unreal renders</a></p>
@@ -166,8 +191,7 @@
 </section>
 <section class="entry" id="drive">
  <div class="story-copy">
-  <div class="number">Study 6</div>
-  <h2>How far does the robot travel after I stop?</h2>
+  <h2>Stopping distance under control delay</h2>
   <p>When I worked on Pepper, I drove it by keyboard while it mapped the room. Here I’m testing what a delay between my command and a simulated robot does to a turn.</p>
 <p>Drive between the three dividers to the green dock. At 0.8 m/s a quarter-second delay adds <strong>20 cm</strong> before a stop takes effect. The simulation runs in 1/60-second steps and assumes instantaneous braking once the command arrives.</p>
   <p class="sources"><a href="lab/robot.js">Simulation</a><a href="index.html#pub-robots">Pepper paper</a></p>
@@ -180,60 +204,8 @@
   <figcaption>Hold the arrows or focus the map and use your keyboard. Changing delay starts a new run. On compatible WebXR browsers a thumbstick can steer in VR. The headset mode is experimental.</figcaption>
  </figure>
 </section>
-<section id="muscle" aria-labelledby="calf-title">
-  <div class="calf-intro">
-    <div class="number">Study 7</div>
-    <h2 id="calf-title">When does the calf EMG peak?</h2>
-    <p>In stride 126, the 20 ms trace has two peaks about 80 ms apart. With a 200 ms window they merge into one broad peak. I wanted to know how much that changes the time I would report.</p>
-  </div>
-  <div class="calf-layout">
-    <figure class="calf-example">
-      <div class="calf-bar">
-        <label>Recording S2
-          <select id="calf-stride" aria-label="Stride in recording S2" disabled>
-            <option value="0">Stride 126</option><option value="1">Stride 127</option>
-            <option value="2">Stride 128</option><option value="3">Stride 129</option><option value="4">Stride 130</option>
-          </select>
-        </label>
-        <label>Compare with 20 ms
-          <select id="calf-width" aria-label="Longer RMS window" disabled>
-            <option value="1">50 ms</option><option value="2">100 ms</option><option value="3" selected>200 ms</option>
-          </select>
-        </label>
-      </div>
-      <div id="calf-traces" aria-label="Calf EMG, RMS envelopes and right knee angle on a shared time axis">
-        <p>In stride 126, the 20 ms and 200 ms trailing RMS peaks occurred 766.5 and 863 ms into the stride.</p>
-      </div>
-      <figcaption id="calf-caption" aria-live="polite">This example comes from the middle of one walking recording. The circles mark the two peaks.</figcaption>
-    </figure>
-    <div class="calf-result">
-      <fieldset id="calf-stamp" disabled>
-        <legend>Timestamp for each window</legend>
-        <label><input type="radio" name="calf-time" value="end" checked> Last sample</label>
-        <label><input type="radio" name="calf-time" value="center"> Window center</label>
-      </fieldset>
-      <h3>Across 6,365 strides</h3>
-      <p id="calf-finding" aria-live="polite">With the timestamp at the last sample, the peak came <strong>72 ms later</strong> with a 200 ms window than with a 20 ms window. Centering the windows put it <strong>18 ms earlier</strong>.</p>
-      <figure class="calf-cohort">
-        <div id="calf-dots"></div>
-        <figcaption>Each dot represents one recording. The solid line marks the median shift across 28 recordings. The dashed line marks zero.</figcaption>
-      </figure>
-      <p id="calf-why">The center of a 200 ms window falls 90 ms farther behind its last sample than the center of a 20 ms window does. A centered estimate needs future samples.</p>
-    </div>
-  </div>
-  <details class="calf-method">
-    <summary>How I measured the peaks and checked the recordings</summary>
-    <div>
-      <p>I used the right lateral gastrocnemius and right knee channels sampled at 2,000 Hz. The knee angle came from a goniometer. I smoothed it over 40.5 ms and took the highest point in each excursion above the midpoint of its 5th and 95th percentiles. An excursion had to last at least 100 ms. I kept cycles of 0.7 to 1.6 seconds between successive peaks, with 200 ms of surrounding data.</p>
-      <p>I subtracted the recording median from the EMG, squared the samples, averaged them over a moving window and took the square root. For each stride I compared the first maximum of each root mean square (RMS) trace with the 20 ms reference. I ran the peak search separately for each timestamp convention. For an even number of samples I used the later of the two middle samples.</p>
-      <p>I calculated the paired time differences within strides, then took a median within each recording so a longer walk had the same weight as a shorter one. The timing comparison concerns the peak of the processed signal. The recordings have no independent labels for when a muscle first activates.</p>
-      <p>I checked all 31 files in version 1.0.1. The signal files for S13 and S28 are byte-for-byte identical, so I counted S13 once. I excluded S01 and S21 because their headers label both the knee angle and EMG in millivolts. The five example strides come from the middle of S2, the first eligible recording. The knee and calf were recorded simultaneously. I plotted the EMG range in 2 ms intervals and measured all peaks at the original sampling rate.</p>
-    </div>
-  </details>
-  <p class="calf-links"><a href="lab/calf.py" download>Analysis code</a><a href="lab/calf-records.csv" download>Results by recording</a><a href="neuroremap.html">My EMG sleeve design</a></p>
-  <p class="calf-credit">Contains information from <a href="https://physionet.org/content/semg/1.0.1/">Di Nardo, Morbidoni and Fioretti’s walking recordings</a> (PhysioNet, 2024), available under the <a href="https://opendatacommons.org/licenses/by/1-0/">ODC Attribution License v1.0</a>. The original team collected these signals with a Step32 system.</p>
-</section>
-<p class="end-link"><a href="eeg-lab.html">Explore the EEG recordings →</a></p>
+<p class="end-link"><a href="vision.html">Computer vision</a> · <a href="shelf.html">Stereo reconstruction</a> · <a href="eeg-lab.html">EEG seizure detection</a></p>
+
 </div>
 </main>
 <footer class="footer">

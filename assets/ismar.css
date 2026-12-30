@@ -1,0 +1,47 @@
+/* Publications on Studies */
+.paper.notebook .study-heading, .paper.notebook .demo-index, .paper.notebook .avatar-study {
+  font-family:var(--font-body); text-align:left; scroll-margin-top:76px
+}
+.paper.notebook .study-heading { display:flex; align-items:baseline; justify-content:space-between; gap:8px 18px; flex-wrap:wrap; padding:26px 0 16px; border-bottom:1px solid var(--line) }
+.study-heading h1, .demo-index h2 { color:var(--ink); font:560 clamp(1.55rem,2.4vw,1.9rem)/1.16 var(--font-body); margin:0; letter-spacing:-.025em }
+.study-heading a, .publication-links a { color:var(--accent); font:510 .99rem/1.4 var(--font-body); text-decoration:none; text-underline-offset:4px }
+.study-heading a:hover, .publication-links a:hover, .avatar-citation h2 a:hover { text-decoration:underline }
+.avatar-study { margin:0; padding:23px 0 32px }
+.avatar-citation h2 { margin:0 0 10px; max-width:55ch; color:var(--ink); font:570 clamp(1.35rem,2.55vw,2rem)/1.19 var(--font-body); letter-spacing:-.025em; text-wrap:pretty }
+.avatar-citation h2 a { color:inherit; border:0; text-decoration:none; text-underline-offset:.15em }
+.avatar-citation h2 a:hover { color:var(--accent) }
+.avatar-citation p { margin:2px 0; font:400 1.04rem/1.38 var(--font-body); color:var(--ink-2) }
+.avatar-citation p:last-child { color:var(--muted); font-size:.97rem }
+.avatar-study figure { margin:20px 0 18px; max-width:100% }
+.avatar-study figure a { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; color:var(--ink-2); border:none; text-decoration:none }
+.avatar-study figure span { font:480 .93rem/1.26 var(--font-body); display:block; text-align:center }
+.avatar-study figure img { display:block; box-sizing:border-box; margin:0 0 7px; width:100%; height:auto; aspect-ratio:1; border:1px solid var(--line) }
+.avatar-study figure a:hover span { color:var(--accent) }
+.avatar-brief { max-width:86ch }
+.avatar-brief p { font:400 1.06rem/1.49 var(--font-body); color:var(--ink-2); margin:0 0 .55em; text-wrap:pretty }
+.publication-links { display:flex; flex-wrap:wrap; gap:7px 20px; margin-top:12px }
+.publication-links a { display:inline-block; border:0; border-bottom:1px solid color-mix(in srgb,var(--accent) 27%,transparent) }
+.publication-links a:hover { border-color:currentColor; text-decoration:none }
+.demo-index { border-top:1px solid var(--line); padding:26px 0 }
+.demo-index .index-links { margin:12px 0 0; gap:8px 19px }
+.demo-index h2 { font-size:1.45rem }
+.paper .entry .story-copy h2 { font:560 clamp(1.35rem,2.2vw,1.72rem)/1.21 var(--font-body); margin-bottom:12px; letter-spacing:-.021em }
+.paper .entry { scroll-margin-top:68px }
+.paper .avatar-head .proj-title { max-width:48ch; line-height:1.17; text-wrap:pretty; font-size:clamp(1.5rem,3.1vw,2.06rem); margin-bottom:10px }
+.paper .avatar-head .proj-authors { font-size:1.04rem }
+.paper .avatar-head .proj-links { margin-top:12px }
+@media(max-width:640px) {
+  .paper.notebook .study-heading { padding:18px 0 12px }
+  .study-heading a { font-size:.89rem }
+  .avatar-study { padding:16px 0 24px }
+  .avatar-citation p { font-size:.98rem }
+  .avatar-citation p:last-child { font-size:.9rem }
+  .avatar-study figure { margin:14px 0 }
+  .avatar-study figure a { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 8px }
+  .avatar-study figure span { font-size:.84rem }
+  .avatar-study figure img { margin-bottom:4px }
+  .avatar-brief p { font-size:1rem }
+  .publication-links { gap:7px 15px }
+  .publication-links a { font-size:.94rem }
+}
+@media(max-width:360px){.study-heading a{display:none} .avatar-study figure span { font-size:.78rem }}

@@ -46,6 +46,7 @@
 <link rel="stylesheet" href="lab/portfolio.css?v=1">
 <link rel="stylesheet" href="assets/type.css?v=1">
 <link rel="stylesheet" href="assets/academic.css?v=20261229">
+<link rel="stylesheet" href="assets/ismar.css?v=20261229a">
 </head>
 
 <body class="paper">
@@ -78,18 +79,19 @@
 <main id="main">
 <div class="wrap">
 
-  <header class="proj-head">
+  <header class="proj-head avatar-head">
     <a class="back" href="./#avatars">&larr; Selected research</a>
-    <p class="eyebrow">Hype-XR: 1st Workshop on Hyperrealism in XR in the Era of Radiance Fields &middot; IEEE ISMAR 2026</p>
-    <h1 class="proj-title">Avatar realism and social presence</h1>
-      <p class="standfirst">Does a realistic avatar make you feel more like you’re sharing a room with someone? We propose a study that pairs three versions of the same person with three levels of room realism.</p>
+    <p class="eyebrow">Hype-XR Workshop &middot; IEEE ISMAR 2026</p>
+    <h1 class="proj-title">Does Avatar Photorealism Enhance Social Presence? A Proposed Study Comparing Captured, Crafted, and Stylized Models</h1>
     <p class="proj-authors"><strong>Maryam Kameli</strong>, Praneet Bala, Victoria Interrante</p>
     <p class="proj-venue">University of Minnesota</p>
     <p class="proj-links">
-      <a href="assets/papers/kameli2026avatar-photorealism.pdf">Paper (PDF)</a>
+      <a href="avatar-paper.html">Read paper</a>
+      <a href="assets/papers/kameli2026avatar-photorealism.pdf" download>Download PDF</a>
+      <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=oxiSefEAAAAJ&amp;citation_for_view=oxiSefEAAAAJ:5nxA0vEk-isC">Google Scholar</a>
       <a href="#rig">Rotate the rig</a>
       <a href="#views">Compare seven views</a>
-      <a href="#study">Study design</a><a href="#sequence">Preview the nine conditions</a><a href="studies.html#character">Portrait study</a>
+      <a href="#study">Study design</a><a href="#sequence">Trial order</a>
       <a href="#cite">BibTeX</a>
     </p>
   </header>
@@ -118,12 +120,12 @@
       </li>
     </ul>
     <div class="ladder-axis" aria-hidden="true"><span>more photographic</span><span>more stylized</span></div>
-    <figcaption>One person, four ways. The three avatars are the conditions of the proposed study. The video frame is the reference they are compared against.</figcaption>
+    <figcaption>I used a video frame as a reference for the three avatars. In our proposed VR study, participants would meet me in person before seeing the avatars.</figcaption>
   </figure>
 
   <section class="proj-section" id="rig">
     <p class="section-kicker" id="captured">GaussianAvatars · Capture geometry</p>
-    <h2>Why was my first render blank?</h2>
+    <h2>Calibrating the 25-camera rig</h2>
     <div class="case-grid">
       <div>
         <figure class="rig">
@@ -206,11 +208,11 @@
 
   <section class="proj-section" id="study" aria-labelledby="study-h">
     <p class="section-kicker" id="question">Proposed study · Hype-XR</p>
-    <h2 id="study-h">Would a more realistic face feel more familiar?</h2>
+    <h2 id="study-h">Recognizing a person in VR</h2>
     <div class="proj-text"><p>My reconstruction scores measure image similarity. Our workshop paper asks a different question. When you know the person the avatar represents, does a closer likeness make you feel more present with them? We proposed the following experiment to separate perceived realism from recognizable identity.</p></div>
     <div class="proj-text">
-      <p>The three avatars are crossed with three versions of the same real environment (captured, photorealistically modeled, and stylized), which makes nine static scenes. Every participant sees all nine in counterbalanced order. The avatar is seated, and participants meet the real person before the session so they can judge resemblance.</p>
-      <p>After each scene, participants rate co-presence, interpersonal trust, eeriness, perceived realism, and identity fidelity, and we measure spatial presence with the IPQ. We plan to recruit 36 people; a power analysis for a medium within-subjects effect (d<sub>z</sub>&nbsp;=&nbsp;0.5, &alpha;&nbsp;=&nbsp;.05, power&nbsp;=&nbsp;.80) called for 34.</p>
+      <p>We proposed pairing each avatar with three versions of the same room, one captured, one modeled and one stylized. Each participant would see the nine static scenes in a counterbalanced order. The avatar would remain seated throughout.</p>
+      <p>After each scene, participants would rate co-presence, interpersonal trust, eeriness, perceived realism and resemblance. We would also measure spatial presence with the IPQ. We proposed recruiting 36 people. Our power analysis for a medium within-subjects effect (d<sub>z</sub>&nbsp;=&nbsp;0.5, &alpha;&nbsp;=&nbsp;.05, power&nbsp;=&nbsp;.80) called for 34.</p>
       <p>Our hypotheses</p>
       <ul>
         <li>Co-presence and trust will differ across the three avatars, but not necessarily in step with realism.</li>

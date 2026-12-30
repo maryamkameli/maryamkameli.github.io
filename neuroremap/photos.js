@@ -2,7 +2,7 @@
   const viewer = document.getElementById('photo-view');
   if (!viewer || !viewer.showModal) return;
 
-  const photos = Array.from(document.querySelectorAll('#hardware .photos a'));
+  const photos = Array.from(document.querySelectorAll('.emg .opening figure a, #hardware .photos a'));
   const enlarged = document.getElementById('large-photo');
   const caption = document.getElementById('photo-caption');
   const counter = document.getElementById('photo-number');

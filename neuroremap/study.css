@@ -111,8 +111,8 @@
 .emg .photo-heading {display:flex;align-items:baseline;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;margin-bottom:22px}
 .emg .photo-heading h2 {font-size:clamp(1.72rem,2.55vw,2.2rem)}
 .emg .photo-heading p {margin:0;font-size:.97rem;color:var(--muted)}
-.emg .photos {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,25px)}
-.emg .photos a {display:block;cursor:zoom-in}
+.emg .photos {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,25px)}
+.emg .opening figure a, .emg .photos a {display:block;cursor:zoom-in}
 .emg .photos img {aspect-ratio:4/3;object-fit:cover}
 .emg .photos figcaption {margin-top:10px}
 .emg #photo-view {
@@ -131,7 +131,7 @@ body:has(#photo-view[open]) {overflow:hidden}
   .emg .shortcuts {gap:6px 16px;margin-top:18px}
   .emg .shortcuts .jump {font-size:.94rem;margin:0}
   .emg .photos {grid-template-columns:1fr 1fr;column-gap:12px;row-gap:20px}
-  .emg .photos figure:first-child {grid-column:1/-1}
+  .emg .photos {grid-template-columns:1fr}
   .emg .photos figcaption {font-size:.925rem}
   .emg .photo-controls {padding:5px;gap:4px}
   .emg #photo-caption {padding:12px 14px 16px;font-size:.95rem}

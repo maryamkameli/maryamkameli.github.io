@@ -43,48 +43,6 @@ async function resource(name,format='text'){
 function fail(id){
   return ()=>$(id).textContent='The data could not load. Reload the page or use the source files below.';
 }
-async function room(){
-  const read=async filename=>(await resource(filename)).trim().split('\n').slice(1).map(l=>l.split(',').map(Number));
-  const [sparse,tracks]=await Promise.all([read('cloud.csv'),read('tracks.csv')]);
-  const c=$('room-view').getContext('2d');
-  const orbit=$('orbit');
-  let mode=0;
-  function draw(){
-    const az=+orbit.value*rad,cs=Math.cos(az),sn=Math.sin(az);
-    const project=([x,y,z])=>{
-      const u=(x+62)*cs-(y+85)*sn,v=(x+62)*sn+(y+85)*cs;
-      return [400+u*.82,221+v*.42-(z-135)*.65];
-    };
-    const path=(p,color,w)=>drawPath(c,p.map(project),color,w);
-    c.fillStyle='#f2eee5';c.fillRect(0,0,800,460);
-    for(let i=-300;i<=200;i+=50){
-      path([[i,-360,0],[i,185,0]],'#d6cdbd',1);
-      path([[-300,i,0],[200,i,0]],'#d6cdbd',1);
-    }
-    let view=mode? sparse : tracks;
-    view.forEach(([x,y,z,r,g,b])=>{
-      dot(c,...project([x,y,z]),mode?3.7:2.6,mode?red:'rgb('+[r*.83,g*.83,b*.83]+')');
-    });
-    const a=[123,300,160], b=[-32,48,160];
-    const mid=a.map((x,k)=>(x+b[k])/2);
-    if(mode){
-      c.globalAlpha=.19;
-      sparse.filter((_,i)=>i%11===0).forEach(p=>path([a,p,b],teal,1));
-      c.globalAlpha=1;
-    }
-    path([a,b],ink,2);
-    [a,mid,b].forEach((v,i)=>{
-      const [x,y]=project(v);
-      dot(c,x,y,7,i===1?red:teal);
-      c.fillStyle=ink;c.font='bold 19px Georgia';
-      c.fillText(['Start','Check','End'][i],Math.min(x+12,724),y+6);
-    });
-    $('room-status').textContent=view.length+' points  ·  '+orbit.value+'° rotation';
-  }
-  group('room-type',i=>{mode=i;draw()});
-  orbit.oninput=draw;
-  scrub(c.canvas,x=>{orbit.value=Math.round(x*360)-180;draw()});draw();
-}
 async function motion(){
   const {start,xy}=await resource('pose.json','json');
   const c=$('motion-view').getContext('2d'), seek=$('pose-time');
@@ -176,7 +134,7 @@ function wheel(){
     $('wheel-status').textContent=n+' samples per pixel  ·  '+['0.330 RMSE','0.117 RMSE','0.064 RMSE','reference render'][i];
   });
 }
-if($('room-view')){
-  room().catch(fail('room-status'));motion().catch(fail('pose-status'));focus().catch(fail('focus-status'));wheel();
+if($('motion-view')){
+  motion().catch(fail('pose-status'));focus().catch(fail('focus-status'));wheel();
 }
 })();

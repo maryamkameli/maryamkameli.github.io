@@ -112,19 +112,12 @@ addEventListener("hashchange",oldShowcase);
           <p>I implemented a WebGL ray tracer with interactive focus, depth of field and soft shadows. Hold the camera still to see successive samples reduce the noise.</p>
           <a class="read" href="demos/raytracer/">Open the renderer</a>
       </article>
-      <article>
-        <a class="plate" href="vision.html#motion"><img loading="lazy" src="vision/sunroom.webp" alt="Camera view on the left and tracked corners on the right"></a>
-        <p class="field">3D vision · Unreal Engine</p>
-          <h2><a href="vision.html#motion">Feature tracking and camera motion</a></h2>
-          <p>I tracked 586 corners as the camera moved through an Unreal scene. In a separate experiment, I estimated depth from two views and checked the projection in a third.</p>
-          <a class="read" href="vision.html#motion">Feature tracks</a> &nbsp; <a class="read" href="studies.html#reconstruction">Depth estimates</a>
-      </article>
       <article id="shelf">
-        <a class="plate" href="shelf.html"><img loading="lazy" style="object-fit:contain;background:#f5f7f9" src="vision/shelf-study.webp" alt="Reconstructed upper shelf with 25 books seen at an angle"></a>
+        <a class="plate" href="studies.html#reconstruction"><img loading="lazy" style="object-fit:cover" src="vision/bay-preview-1.webp" alt="Photograph of books on the upper shelf"></a>
           <p class="field">Multi-view geometry</p>
           <h2><a href="shelf.html">Stereo reconstruction of a bookshelf</a></h2>
           <p>I used the lettering on 25 book spines to estimate depth and tilt from three photographs. Select a book to compare its projected outline with the original images.</p>
-          <a class="read" href="shelf.html">Inspect the reconstruction</a>
+          <a class="read" href="studies.html#reconstruction">Photos and 3D points</a> &nbsp; <a class="read" href="shelf.html">Fitted model</a>
       </article>
       <article id="eeg">
         <a class="plate" href="eeg-archive.html"><img loading="lazy" style="object-fit:contain;background:#fff" src="lab/chb02-replay.svg" alt="A seizure in CHB02 and the early alarm from the bidirectional LSTM"></a>
@@ -165,4 +158,3 @@ addEventListener("hashchange",oldShowcase);
 <script src="main.js?v=20261216c"></script>
 </body>
 </html>
-

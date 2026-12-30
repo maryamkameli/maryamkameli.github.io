@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Computer vision experiments &middot; Maryam Kameli</title>
-<meta name="description" content="Move the ink in a handwritten digit, compare camera angles in an Unreal gallery and measure parallax in a sunroom.">
+<meta name="description" content="Compare three photographs of a bookshelf with the stereo reconstruction, test a handwriting classifier and explore image retrieval.">
 <meta name="author" content="Maryam Kameli">
 
 <script>
@@ -21,10 +21,10 @@
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="Computer vision experiments">
-<meta property="og:description" content="Move the ink in a handwritten digit, compare camera angles in an Unreal gallery and measure parallax in a sunroom.">
+<meta property="og:description" content="Compare three photographs of a bookshelf with the stereo reconstruction, test a handwriting classifier and explore image retrieval.">
 <meta property="og:url" content="https://maryamkameli.github.io/vision.html">
-<meta property="og:image" content="https://maryamkameli.github.io/vision/sunroom.webp">
-<meta property="og:image:alt" content="Tracked corners over a sunroom rendered in Unreal Engine.">
+<meta property="og:image" content="https://maryamkameli.github.io/vision/bay-preview-1.webp">
+<meta property="og:image:alt" content="A photograph of the bookshelf used for stereo matching.">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://maryamkameli.github.io/vision.html">
@@ -40,11 +40,11 @@
 <link rel="stylesheet" href="lab/portfolio.css?v=1">
 <link rel="stylesheet" href="vision/vision.css?v=3">
 <script defer src="vision/digit-model.js?v=1"></script>
-<script defer src="vision/experience.js?v=3"></script>
+<script defer src="vision/experience.js?v=4"></script>
 <link rel="stylesheet" href="assets/type.css?v=1">
-<link rel="stylesheet" href="vision/field.css?v=1">
-<script defer src="vision/field.js?v=1"></script>
 <link rel="stylesheet" href="assets/academic.css?v=20261229">
+<link rel="stylesheet" href="vision/stereo.css?v=1">
+<script defer src="vision/stereo.js?v=1"></script>
 </head>
 
 <body class="paper">
@@ -78,30 +78,38 @@
 <header class="vintro">
 <a class="back" href="./#research">← Selected research</a>
 <h1 class="proj-title">Computer vision experiments</h1>
-<figure class="field" id="motion">
-<div id="screen">
-<img id="camera-negative" width="1920" height="1080" src="vision/frame0.jpg" alt="First frame of the Unreal walkthrough, facing a green sofa and a wall of timber slats.">
-<canvas width="1920" height="1080" id="viewfinder" aria-label="Drag the divider to compare the first video frame with the tracked corners over the next 2.5 seconds."></canvas>
-<span id="lens" aria-hidden="true"><span>‹ &nbsp; ›</span></span>
-<input id="reveal" type="range" min="0" max="100" value="48" aria-label="How much of the original image to reveal">
-</div>
-<div class="strip"><div class="stops" aria-label="Display mode"><button type="button" id="show-photo">Frame</button><button type="button" id="show-both">Split</button><button type="button" id="show-tracks">Tracks</button></div>
-<label>Elapsed <input type="range" min="0" max="6" value="6" id="extent"><output id="frames-out" for="extent">2.50 s</output></label></div>
-<figcaption><strong id="track-label">586 paths through the sunroom.</strong> Drag across the frame to reveal the edges. Each trail ends at a tracked corner. Gold marks a displacement over 20 pixels. Blue marks 20 pixels or less.</figcaption>
-<details class="methods"><summary>How I tracked the camera move</summary><p>I started with corners in the first frame of my Unreal walkthrough. Every ten frames I tracked each corner forward and back with Lucas–Kanade optical flow. I rejected a track if the return trip missed by a pixel or more. Of the 3,645 that survived 2.5 seconds, I display one per occupied 33-pixel grid cell. The edges come from a Sobel filter on the first frame. The longer <a href="#parallax">parallax experiment</a> uses a different set of tracks.</p><p><a href="automotive/frames/walkthrough.mp4">Original walkthrough</a> · <a href="vision/track.py">Tracking code</a> · <a href="vision/paths.json">Coordinates</a></p></details>
-</figure>
-<nav aria-label="Experiments"><a href="#shelf">Stereo reconstruction</a><a href="#position">Digit recognition</a><a href="#error-map">Error map</a><a href="#draw">Draw a digit</a><a href="#ink">Moving the ink</a><a href="#retrieval">Image search</a><a href="#parallax">Parallax</a><a href="capture.html">25-camera capture ↗</a></nav>
+<nav aria-label="Experiments"><a href="#shelf">Stereo reconstruction</a><a href="#position">Digit recognition</a><a href="#error-map">Error map</a><a href="#draw">Draw a digit</a><a href="#ink">Moving the ink</a><a href="#retrieval">Image search</a><a href="capture.html">25-camera capture ↗</a></nav>
 </header>
-<section id="shelf" class="vrow">
-<div>
-<p class="tag">Stereo reconstruction</p>
-<h2><a href="shelf.html">Stereo reconstruction of a bookshelf</a></h2>
-<p>At the right end of the shelf, the widest camera pair gave me too little overlap to measure the last three books. I switched to the closer pair and fitted a separate plane to each spine.</p>
-<p><a href="shelf.html">Rotate the model →</a> &nbsp; <a href="shelf.html#inspect">Check the camera matches →</a></p>
-</div>
-<figure><a href="shelf.html"><img loading="lazy" width="1360" height="674" style="display:block;width:100%;height:auto" src="vision/shelf-study.webp" alt="A model fitted to three photographs of a bookcase"></a>
-<figcaption>The spine textures come from the first view. The hidden page blocks are modeled.</figcaption></figure>
-</section>
+<div id="shelf"><span id="motion"></span><span id="parallax"></span><section class="stereo-study" id="reconstruction" aria-labelledby="stereo-title">
+  <h2 id="stereo-title">Stereo reconstruction of a bookshelf</h2>
+  <p>I matched the lettering on the spines across three photographs. The last two books are easy to see in the first view, but they fall outside the third.</p>
+  <div class="stereo-pair">
+    <figure>
+      <figcaption>Source photograph</figcaption>
+      <div class="stereo-frame"><img id="stereo-image" width="916" height="380" loading="lazy" src="vision/bay-preview-1.webp" alt="First camera view of the shelf with 25 books"></div>
+      <div class="stereo-controls" role="group" aria-label="Photograph and matching camera">
+        <button type="button" data-camera="0" aria-pressed="true">View 1</button>
+        <button type="button" data-camera="1" aria-pressed="false">View 2</button>
+        <button type="button" data-camera="2" aria-pressed="false">View 3</button>
+      </div>
+    </figure>
+    <figure id="stereo-panel">
+      <figcaption>3D points <button id="stereo-expand" type="button" disabled>Expand</button></figcaption>
+      <div class="stereo-frame">
+        <canvas tabindex="0" id="stereo-canvas" aria-describedby="stereo-help" aria-label="Shelf point cloud. Drag or use arrows to rotate, plus and minus to zoom, Home to reset."></canvas>
+        <span id="stereo-status" role="status">Loading stereo points…</span>
+      </div>
+      <div class="stereo-controls">
+        <span id="stereo-help">Drag to rotate · Scroll or pinch to zoom</span>
+        <button type="button" disabled id="stereo-out" aria-label="Zoom out">−</button>
+        <button type="button" disabled id="stereo-in" aria-label="Zoom in">+</button>
+        <button type="button" disabled id="stereo-reset">Reset</button>
+      </div>
+    </figure>
+  </div>
+  <p class="stereo-note">Each view shows the same 99,213 points from a different camera position. I left gaps where I couldn’t reliably estimate depth.</p>
+  <p class="stereo-credit">Photos from CSCI 5561, University of Minnesota. <a href="shelf.html#inspect">Check the matches on each spine</a> · <a href="shelf.html">Explore the fitted model</a></p>
+</section></div>
 <section id="position" class="vrow">
 <div>
 <p class="tag">01 &nbsp; / &nbsp; Handwriting</p>
@@ -197,22 +205,7 @@
 </details>
 </section>
 
-<section class="vrow" id="parallax">
-<div>
-<p class="tag">04 &nbsp; / &nbsp; Camera motion</p>
-<h2>What if the whole sunroom were flat?</h2>
-<p>At the first camera position I can put every point on a single plane and still get exactly the same image coordinates. Once I walk into the room, that shortcut breaks down.</p>
-<p>I placed the plane at the median starting depth of 6.23 m. At the end of the walk the two projections disagree by a median of 12.1 pixels. The largest differences are easier to see along the longer lines.</p>
-<p class="hint">I used 715 estimated 3D points from the <a href="studies.html#reconstruction">Unreal walkthrough</a>. This measures the difference between two geometric models. The separate middle-frame check uses observed image positions.</p>
-</div>
-<figure>
-<div class="map"><canvas id="room" width="1920" height="1080" aria-label="Projected estimates and their displacements when the scene is flattened"></canvas>
-<label class="knob">Walk<input type="range" min="0" max="100" value="100" id="walk"><output id="walkval" for="walk">100%</output></label></div>
-<figcaption id="drift"></figcaption>
-<p class="links"><a href="automotive/frames/walkthrough.mp4">Watch the original</a><a download href="lab/tracks.csv">3D tracks</a><a href="vision/experience.js" download>Interactive figure code</a></p>
-</figure>
-</section>
-<footer class="vnote">These complementary experiments grew out of topics I studied in CSCI 5561 at the University of Minnesota. The examples use public handwriting data and my own rendered scenes.</footer>
+<footer class="vnote">These complementary experiments grew out of topics I studied in CSCI 5561 at the University of Minnesota. I used the course photographs for stereo matching, public handwriting data for classification and my own rendered scenes for image retrieval.</footer>
 </div></main>
 <footer class="footer">
   <div class="wrap footer-inner">
@@ -230,4 +223,3 @@
 <script src="main.js?v=20261216c"></script>
 </body>
 </html>
-

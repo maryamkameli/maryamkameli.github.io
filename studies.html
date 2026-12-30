@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="maryam.css?v=20261217type">
 <link rel="stylesheet" href="studies/studies.css?v=1">
 <link rel="stylesheet" href="research/site.css?v=26d">
-<script defer src="lab/figures.js?v=28c"></script>
+<script defer src="lab/figures.js?v=29d"></script>
 <script defer src="lab/portrait/live.js?v=3"></script>
 <script defer src="lab/robot.js?v=27b"></script>
 <link rel="stylesheet" href="lab/print.css?v=27b">
@@ -37,6 +37,8 @@
 <script>if (location.hash === "#muscle") location.replace("emg-timing.html#muscle");</script>
 <link rel="stylesheet" href="assets/academic.css?v=20261229">
 <link rel="stylesheet" href="assets/ismar.css?v=20261229a">
+<link rel="stylesheet" href="vision/stereo.css?v=1">
+<script defer src="vision/stereo.js?v=1"></script>
 </head>
 
 <body class="paper notebook">
@@ -103,21 +105,38 @@
 <nav class="demo-index" id="experiments" aria-label="Graphics and robotics demonstrations">
   <h2>Graphics and robotics demos</h2>
   <div class="index-links">
-    <a href="#reconstruction">Camera motion</a><a href="#fovea">Foveated rendering</a><a href="#motion">Pose prediction</a><a href="#character">3D portrait</a><a href="#wheel">Path tracing</a><a href="#drive">Teleoperation</a>
+    <a href="#reconstruction">Bookshelf stereo</a><a href="#fovea">Foveated rendering</a><a href="#motion">Pose prediction</a><a href="#character">3D portrait</a><a href="#wheel">Path tracing</a><a href="#drive">Teleoperation</a>
   </div>
 </nav>
-<section class="entry" id="reconstruction">
- <div class="story-copy">
-  <h2>Reconstructing a sunroom from two frames</h2>
-  <p>Could I recover the room from a walk through my Unreal scene? I matched SIFT features in the first and last frames, then triangulated their positions using the camera path and a 24 mm lens.</p>
-<p>Of 155 matches, 122 passed the depth and reprojection checks. I could match 80 of them in a separate middle frame. The median error there was <strong>0.45 pixels</strong> at 1920 × 1080. The 90th percentile was 1.43 pixels.</p>
-  <p class="sources"><a href="automotive/frames/walkthrough.mp4">Walkthrough</a><a href="lab/room.py" download>Python</a><a href="lab/cloud.csv" download>3D points</a><a href="lab/residuals.csv" download>Residuals</a></p>
- </div>
- <figure>
-  <canvas width="800" height="460" id="room-view" aria-label="Reconstructed 3D features and three camera positions"></canvas><div class="options" id="room-type" role="group" aria-label="Reconstruction"><button type="button" value="0" aria-pressed="true">Optical flow</button><button type="button" value="1" aria-pressed="false">Two-view geometry</button></div><label class="adjust">Rotate<input id="orbit" type="range" min="-180" max="180" value="18"></label>
-  <output id="room-status"></output>
-  <figcaption>The 715-point optical flow view uses additional frames for tracking. Only the two-view reconstruction was scored. This is a sparse reconstruction with known camera poses.</figcaption>
- </figure>
+<section class="stereo-study" id="reconstruction" aria-labelledby="stereo-title">
+  <h2 id="stereo-title">Stereo reconstruction of a bookshelf</h2>
+  <p>I matched the lettering on the spines across three photographs. The last two books are easy to see in the first view, but they fall outside the third.</p>
+  <div class="stereo-pair">
+    <figure>
+      <figcaption>Source photograph</figcaption>
+      <div class="stereo-frame"><img id="stereo-image" width="916" height="380" loading="lazy" src="vision/bay-preview-1.webp" alt="First camera view of the shelf with 25 books"></div>
+      <div class="stereo-controls" role="group" aria-label="Photograph and matching camera">
+        <button type="button" data-camera="0" aria-pressed="true">View 1</button>
+        <button type="button" data-camera="1" aria-pressed="false">View 2</button>
+        <button type="button" data-camera="2" aria-pressed="false">View 3</button>
+      </div>
+    </figure>
+    <figure id="stereo-panel">
+      <figcaption>3D points <button id="stereo-expand" type="button" disabled>Expand</button></figcaption>
+      <div class="stereo-frame">
+        <canvas tabindex="0" id="stereo-canvas" aria-describedby="stereo-help" aria-label="Shelf point cloud. Drag or use arrows to rotate, plus and minus to zoom, Home to reset."></canvas>
+        <span id="stereo-status" role="status">Loading stereo points…</span>
+      </div>
+      <div class="stereo-controls">
+        <span id="stereo-help">Drag to rotate · Scroll or pinch to zoom</span>
+        <button type="button" disabled id="stereo-out" aria-label="Zoom out">−</button>
+        <button type="button" disabled id="stereo-in" aria-label="Zoom in">+</button>
+        <button type="button" disabled id="stereo-reset">Reset</button>
+      </div>
+    </figure>
+  </div>
+  <p class="stereo-note">Each view shows the same 99,213 points from a different camera position. I left gaps where I couldn’t reliably estimate depth.</p>
+  <p class="stereo-credit">Photos from CSCI 5561, University of Minnesota. <a href="shelf.html#inspect">Check the matches on each spine</a> · <a href="shelf.html">Explore the fitted model</a></p>
 </section>
 <section class="entry" id="fovea">
  <div class="story-copy">

@@ -69,7 +69,7 @@
           dl.append(dt,dd);
           list.append(dl);
         });
-      });
+      }, 4);
     viewer.hidden=false;
   }
 

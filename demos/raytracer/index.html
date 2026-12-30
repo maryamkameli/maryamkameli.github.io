@@ -19,11 +19,16 @@
   #stats { font-variant-numeric: tabular-nums; }
   #help { position: fixed; left: 12px; bottom: 12px; opacity: .8; }
   #err { position: fixed; inset: 0; display: none; place-items: center; text-align: center; padding: 24px; }
+#hud{top:92px}
+#intro{position:fixed;top:0;left:0;right:0;padding:10px 14px;background:linear-gradient(#071531e8,#07153188);pointer-events:none}
+#intro a{color:#c7ddff;pointer-events:auto} #intro h1{display:inline;font:600 18px/1.4 system-ui;margin:0 14px 0 0} #intro p{margin:5px 0;font-size:14px}
+@media(max-width:540px){#hud{top:119px}#intro p{font-size:13px}#help{max-width:88%;font-size:13px}}
 </style>
 <link rel="stylesheet" href="../../assets/type.css?v=1">
 </head>
 <body>
 <canvas id="c"></canvas>
+<header id="intro"><h1>WebGL ray tracer</h1><a href="../../#rendering">← Projects</a><p>I trace rays in a fragment shader to simulate reflections, soft shadows and depth of field.</p></header>
 <div id="hud">
   <span class="pill" id="stats">starting</span>
   <button class="pill" id="bSoft" aria-pressed="true" title="L">Soft shadows</button>

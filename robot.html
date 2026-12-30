@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preload" href="assets/fonts/plex-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Improved Navigation for Social Robots Through Process Offloading · Maryam Kameli</title>
+<meta name="author" content="Maryam Kameli">
+<meta name="description" content="Mapping and localization with a Pepper robot, a 360° LiDAR and a Jetson Nano at the University of Minnesota Duluth.">
+
+<script>
+  try {
+    var t = localStorage.getItem("theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101820" media="(prefers-color-scheme: dark)">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="canonical" href="https://maryamkameli.github.io/robot.html">
+<link rel="icon" type="image/svg+xml" href="assets/mk-icon.svg">
+
+<!-- EDIT: bump the ?v= number whenever you change style.css or main.js, so browsers load the new file -->
+<link rel="stylesheet" href="style.css?v=20261217blue">
+<link rel="stylesheet" href="maryam.css?v=20261217type">
+<script defer src="maryam.js?v=20261217blue"></script>
+<link rel="stylesheet" href="studies/studies.css?v=1">
+
+<link rel="stylesheet" href="research/site.css?v=26d">
+
+
+<link rel="stylesheet" href="lab/print.css?v=27b">
+<link rel="stylesheet" href="lab/portfolio.css?v=1">
+<link rel="stylesheet" href="assets/type.css?v=1">
+<link rel="stylesheet" href="assets/academic.css?v=29papers">
+<meta property="og:image" content="https://maryamkameli.github.io/assets/robot-slam-map.jpg"></head>
+
+<body class="paper">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-name" href="./" aria-label="Maryam Kameli, home"><img class="monogram" src="assets/mk.svg" width="54" height="32" alt="MK"></a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Site">
+      <a href="./#research">Research</a>
+      <a href="./#projects">Projects</a>
+      <a href="./#experience">Experience</a>
+      <a href="./#news">News</a>
+      <a href="assets/Maryam_Kameli_CV.pdf">CV</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M4.4 12H2M22 12h-2.4M6.0 6.0 4.3 4.3M19.7 19.7 18 18M18 6.0l1.7-1.7M4.3 19.7 6.0 18"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.2A8.2 8.2 0 0 1 9.8 3.8a8.4 8.4 0 1 0 10.4 10.4z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main"><div class="wrap">
+<header class="proj-head">
+<a class="back" href="./#robots">← Publications</a>
+<p class="eyebrow">CSCI 2022 · University of Minnesota Duluth</p>
+<h1 class="proj-title">Improved Navigation for Social Robots Through Process Offloading</h1>
+<p class="proj-authors"><strong>Maryam Kameli</strong>, <a href="https://scholar.google.com/scholar?q=%22Thomas%20Zurales%22%20%22Arshia%20Khan%22">Thomas Zurales</a>, <a href="https://scse.d.umn.edu/faculty-staff/arshia-khan">Arshia Khan</a></p>
+<p class="proj-links"><a href="https://doi.org/10.1109/CSCI58124.2022.00309">Paper</a><a href="https://github.com/maryamkameli/Autonomous-Navigation">Code and SPARC credits</a><a href="https://www.mprnews.org/story/2022/07/07/nursing-home-robots-dance-sing-and-watch-for-signs-of-trouble">MPR News</a><a href="https://www.cbsnews.com/news/robot-dementia-nursing-home-minnesota">CBS News</a></p>
+</header>
+<figure>
+<div class="robot-fig">
+<a href="assets/robot-slam-map.jpg"><img src="assets/robot-slam-map.jpg" width="1070" height="612" alt="Occupancy map of the Multicultural Center at UMN Duluth"></a>
+<a href="assets/img/pepper-lidar.jpg"><img src="assets/img/pepper-lidar.jpg" width="395" height="570" alt="Pepper with the LiDAR unit mounted at the base"></a>
+</div>
+<figcaption>The Multicultural Center at UMN Duluth, mapped with Hector SLAM. The laser scanner sits just above Pepper’s wheels. Both images are from our paper.</figcaption>
+</figure>
+<div class="robot-copy">
+<h2>What could Pepper see?</h2>
+<p>When we drove Pepper around the room, the forward-facing camera could only see part of the space. I mounted a 360° LiDAR near the base. In the map, you can pick out chair legs as well as the walls.</p>
+<p>I moved mapping, localization and path planning to a Jetson Nano. We first drove the robot by keyboard to build the map. On subsequent runs, the robot compared new laser scans with the saved map to estimate its position.</p>
+<h2>What we built on</h2>
+<p>We adapted the <a href="https://github.com/maryamkameli/Autonomous-Navigation#credit-to-sparc">SPARC ROS workspace</a> from University Politehnica of Bucharest. Our deployment included the LiDAR and Jetson integration, maps, launch files and navigation settings. The news stories cover the broader nursing home project.</p>
+</div><p class="pub-note">&copy; 2022 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works.</p>
+</div></main><footer class="footer">
+  <div class="wrap footer-inner">
+    <p><a href="mailto:kamel026@umn.edu">kamel026@umn.edu</a></p>
+    <p class="footer-links">
+      <a href="./">Home</a>
+      <a href="https://scholar.google.com/citations?user=oxiSefEAAAAJ">Scholar</a>
+      <a href="https://github.com/maryamkameli">GitHub</a>
+    </p>
+    <p class="footer-note">Last updated December 2026</p>
+  </div>
+</footer><script src="main.js?v=20261216c"></script></body></html>

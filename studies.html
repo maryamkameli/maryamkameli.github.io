@@ -5,8 +5,8 @@
 <link rel="preload" href="assets/fonts/plex-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Studies · Maryam Kameli</title>
-<meta name="description" content="Avatar photorealism and social presence at IEEE ISMAR 2026, with interactive demonstrations of computer graphics, 3D vision and robotics.">
+<title>Graphics experiments · Maryam Kameli</title>
+<meta name="description" content="Interactive graphics experiments in rendering, motion prediction and robot navigation.">
 <meta name="author" content="Maryam Kameli">
 
 <script>
@@ -28,14 +28,14 @@
 <link rel="stylesheet" href="studies/studies.css?v=1">
 <link rel="stylesheet" href="research/site.css?v=26d">
 <script defer src="lab/figures.js?v=29d"></script>
-<script defer src="lab/portrait/live.js?v=3"></script>
+
 <script defer src="lab/robot.js?v=27b"></script>
 <link rel="stylesheet" href="lab/print.css?v=27b">
 <link rel="stylesheet" href="lab/portfolio.css?v=1">
 <link rel="stylesheet" href="assets/type.css?v=1">
 <link rel="stylesheet" href="lab/portrait.css?v=3">
 <script>if (location.hash === "#muscle") location.replace("emg-timing.html#muscle");</script>
-<link rel="stylesheet" href="assets/academic.css?v=20261229">
+<link rel="stylesheet" href="assets/academic.css?v=29papers">
 <link rel="stylesheet" href="assets/ismar.css?v=20261229a">
 <script>if (location.hash === "#reconstruction") location.replace("shelf.html#reconstruction");</script>
 </head>
@@ -49,10 +49,10 @@
 
     <nav class="nav-links" id="navLinks" aria-label="Site">
       <a href="./#research">Research</a>
-      <a href="projects.html">Projects</a>
-      <a href="studies.html">Studies</a>
+      <a href="./#projects">Projects</a>
+      <a href="./#experience">Experience</a>
       <a href="./#news">News</a>
-      <a href="assets/cv.pdf?v=20261229b">CV</a>
+      <a href="assets/Maryam_Kameli_CV.pdf">CV</a>
     </nav>
 
     <div class="nav-actions">
@@ -70,41 +70,12 @@
 <main id="main">
 <div class="wrap">
 
-<header class="study-heading">
-  <h1>Studies</h1>
-  <a href="#experiments">Graphics and robotics demos ↓</a>
-</header>
-<article class="avatar-study" id="avatars" aria-labelledby="avatar-paper-title">
-  <div class="avatar-citation">
-    <h2 id="avatar-paper-title"><a href="avatar-paper.html">Does Avatar Photorealism Enhance Social Presence? A Proposed Study Comparing Captured, Crafted, and Stylized Models</a></h2>
-    <p><strong>Maryam Kameli</strong>, Praneet Bala, Victoria Interrante</p>
-    <p>Hype-XR Workshop at IEEE ISMAR 2026</p>
-  </div>
-  <nav class="publication-links" aria-label="Avatar paper and materials">
-    <a href="avatar-paper.html">Read paper</a>
-    <a href="assets/papers/kameli2026avatar-photorealism.pdf" download>Download PDF</a>
-    <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=oxiSefEAAAAJ&amp;citation_for_view=oxiSefEAAAAJ:5nxA0vEk-isC">Google Scholar</a>
-    <a href="avatars.html#views">Compare seven views</a>
-    <a href="avatars.html#study">Study design</a>
-    <a href="avatars.html#cite">BibTeX</a>
-  </nav>
-  <figure>
-    <a href="avatars.html" aria-label="Explore the three avatars and their construction">
-      <span><img width="440" height="440" src="assets/img/realism-real.jpg" alt="Video frame of Maryam facing to the right">Video frame</span>
-      <span><img width="440" height="440" src="assets/img/realism-captured.jpg" alt="Maryam’s Gaussian avatar in the same pose">3D Gaussian Splatting</span>
-      <span><img width="440" height="440" src="assets/img/realism-crafted.jpg" alt="MetaHuman made from a scan of Maryam">MetaHuman</span>
-      <span><img width="440" height="440" src="assets/img/realism-stylized.jpg" alt="Stylized Meta avatar with curly hair">Meta avatar</span>
-    </a>
-  </figure>
-  <div class="avatar-brief">
-    <p>The MetaHuman has the shape of my face, but none of the available hairstyles matched my hair. It’s a good example of why we wanted to ask two separate questions. Does this look like a real person? Does it look like me?</p>
-    <p>In our proposed study, participants would meet me in person and then see each avatar in three versions of the same room. We’d ask how strongly they felt we were together in VR.</p>
-  </div>
-</article>
+<header class="study-heading"><h1>Graphics experiments</h1><a href="./#projects">← Projects</a></header>
+
 <nav class="demo-index" id="experiments" aria-label="Graphics and robotics demonstrations">
-  <h2>Graphics and robotics demos</h2>
+
   <div class="index-links">
-    <a href="#fovea">Foveated rendering</a><a href="#motion">Pose prediction</a><a href="#character">3D portrait</a><a href="#wheel">Path tracing</a><a href="#drive">Teleoperation</a>
+    <a href="#fovea">Foveated rendering</a><a href="#motion">Pose prediction</a><a href="#wheel">Path tracing</a><a href="#drive">Teleoperation</a>
   </div>
 </nav>
 <section class="entry" id="fovea">
@@ -133,37 +104,7 @@
   <figcaption>The viewer uses a 90-frame excerpt. Scores use all valid pairs from this sequence, averaging 17 joint distances before taking the median. The targets are estimated 2D poses, so tracker errors count too.</figcaption>
  </figure>
 </section>
-<section class="entry" id="character">
- <div class="story-copy">
-  <h2>A self-portrait from 25 cameras</h2>
-  <p>In my first reconstruction, the seam on my shoulder was sharper than my eyes. The outlines from 25 cameras gave me the shape of my head, but very little depth around the bridge of my nose.</p>
-  <p>I triangulated 468 facial landmarks from ten views and placed smaller Gaussians along that surface. Turn the face into profile, then look at the hair behind the ear. The outline holds up better than the individual curls.</p>
-  <p class="sources"><a href="capture.html#rig">Full reconstruction</a><a href="capture.html#view-check">Two-camera check</a><a href="lab/portrait/live.js">Renderer</a></p>
- </div>
- <figure>
-  <div class="mk-viewer" role="group" aria-label="Interactive 3D portrait">
-      <div class="mk-stage" tabindex="0" role="group" aria-label="3D view. Drag or use arrow keys to rotate. Hold Shift to pan. Use plus and minus to zoom, or Home to reset.">
-        <img class="mk-still" src="lab/portrait/bust.webp" loading="lazy" alt="A three-quarter view of my reconstructed face, with my hair tied back." width="1440" height="900">
-        <canvas aria-hidden="true"></canvas>
-        <span role="status"><noscript>Still view. Enable JavaScript to rotate the model.</noscript></span>
-      </div>
-      <div class="mk-poses" aria-label="Camera positions" role="group">
-        <button type="button" disabled data-pose="body" aria-pressed="false"><img alt="" src="lab/portrait/body.webp" width="210" height="164">Full body</button>
-        <button type="button" disabled data-pose="head" aria-pressed="true"><img alt="" src="lab/portrait/head.webp" width="210" height="164">Face</button>
-        <button type="button" disabled data-pose="hair" aria-pressed="false"><img alt="" src="lab/portrait/hair.webp" width="210" height="164">Hair</button>
-        <button type="button" disabled data-pose="left" aria-pressed="false"><img alt="" src="lab/portrait/left.webp" width="210" height="164">Left hand</button>
-        <button type="button" disabled data-pose="right" aria-pressed="false"><img alt="" src="lab/portrait/right.webp" width="210" height="164">Right hand</button>
-      </div>
-      <div class="mk-tools">
-        <button type="button" disabled data-op="out" aria-label="Zoom out">−</button>
-        <button type="button" disabled data-op="in" aria-label="Zoom in">+</button>
-        <button type="button" disabled data-op="reset">Reset view</button>
-        <button type="button" disabled data-op="expand">Expand</button>
-      </div>
-    </div>
-  <figcaption>One pose from my 25-camera recording. Drag to rotate, scroll or pinch to zoom, and Shift-drag or use two fingers to pan.</figcaption>
- </figure>
-</section>
+
 <section class="entry" id="wheel">
  <div class="story-copy">
   <h2>Noise and sample count in a path tracer</h2>
@@ -192,7 +133,7 @@
   <figcaption>Hold the arrows or focus the map and use your keyboard. Changing delay starts a new run. On compatible WebXR browsers a thumbstick can steer in VR. The headset mode is experimental.</figcaption>
  </figure>
 </section>
-<p class="end-link"><a href="vision.html">Computer vision</a> · <a href="shelf.html">Stereo reconstruction</a> · <a href="eeg-lab.html">EEG seizure detection</a></p>
+<p class="end-link"><a href="./#projects">All projects</a> · <a href="graphics-archive.html">Graphics archive</a></p>
 
 </div>
 </main>
@@ -210,5 +151,5 @@
 
 <p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
 <script src="main.js?v=20261216c"></script>
-</body>
+<script>if(location.hash==='#character')location.replace('capture.html#rig');if(location.hash==='#avatars')location.replace('avatars.html');</script></body>
 </html>

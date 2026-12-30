@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Selective classification &middot; Maryam Kameli</title>
-<meta name="description" content="Explore selective classification on 1,797 handwritten digits, inspect mistakes under noise and see how our medical imaging team accounted for error costs.">
+<meta name="description" content="How confidence scores relate to errors on PathMNIST, ISIC 2019 and CheXpert, with a separate handwritten digit experiment.">
 <meta name="author" content="Maryam Kameli">
 
 <script>
@@ -20,8 +20,8 @@
 <meta name="theme-color" content="#101820" media="(prefers-color-scheme: dark)">
 
 <meta property="og:type" content="article">
-<meta property="og:title" content="When should a classifier pass?">
-<meta property="og:description" content="Explore selective classification on 1,797 handwritten digits, inspect mistakes under noise and see how our medical imaging team accounted for error costs.">
+<meta property="og:title" content="When should a medical image classifier defer?">
+<meta property="og:description" content="How confidence scores relate to errors on PathMNIST, ISIC 2019 and CheXpert, with a separate handwritten digit experiment.">
 <meta property="og:url" content="https://maryamkameli.github.io/confidence.html">
 <meta property="og:image" content="https://maryamkameli.github.io/assets/img/sc-tsne.jpg">
 <meta property="og:image:alt" content="ISIC test embeddings colored by class, confidence and correctness.">
@@ -42,7 +42,7 @@
 <link rel="stylesheet" href="lab/print.css?v=27b">
 <link rel="stylesheet" href="lab/portfolio.css?v=1">
 <link rel="stylesheet" href="assets/type.css?v=1">
-<link rel="stylesheet" href="assets/academic.css?v=20261229">
+<link rel="stylesheet" href="assets/academic.css?v=29papers">
 </head>
 
 <body class="paper">
@@ -54,10 +54,10 @@
 
     <nav class="nav-links" id="navLinks" aria-label="Site">
       <a href="./#research">Research</a>
-      <a href="projects.html">Projects</a>
-      <a href="studies.html">Studies</a>
+      <a href="./#projects">Projects</a>
+      <a href="./#experience">Experience</a>
       <a href="./#news">News</a>
-      <a href="assets/cv.pdf?v=20261229b">CV</a>
+      <a href="assets/Maryam_Kameli_CV.pdf">CV</a>
     </nav>
 
     <div class="nav-actions">
@@ -78,11 +78,56 @@
   <header class="proj-head">
     <a class="back" href="./#confidence">&larr; Selected research</a>
     <p class="eyebrow">Selective classification · Machine learning</p>
-    <h1 class="proj-title">When should a classifier pass?</h1>
-    <p class="standfirst">I asked a classifier to keep the 80% of handwritten digits it was most confident about. It misread three. When I added noise and repeated the test, it misread 206.</p>
-    <p class="proj-links"><a href="vision.html">Try the 28 × 28 MNIST experiment</a><a href="#example">Compare scores</a><a href="#cutoff">Fixed cutoff</a><a href="#reproduce">Data &amp; code</a><a href="#result">Medical imaging project</a><a href="#dropout">PyTorch check</a></p>
+    <h1 class="proj-title">When should a medical image classifier defer?</h1>
+    <p class="standfirst">I built the evaluation pipeline for a team study of medical image classification. We asked whether the cases a network was least confident about were also the cases it was most likely to get wrong.</p>
+    <p class="proj-links"><a href="#result">Image embeddings</a><a href="#cost">Error costs</a><a href="#dropout">Batch normalization</a><a href="#example">Digit comparison</a></p>
   </header>
-  <aside style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:34px"><a href="vision.html#position" style="flex:1 1 340px"><img src="vision/three.svg" width="870" height="426" style="display:block;width:100%;height:auto" alt="A shifted three is misclassified as a two."></a><div style="flex:1 1 310px"><h2>Moving the ink</h2><p>The noise test below uses 8 × 8 digits. In a second experiment I kept the handwriting intact and shifted a three across a 28 × 28 frame.</p><a href="vision.html#position">Move the digit and check the prediction →</a></div></aside>
+    <section class="proj-section inset-split" id="result" aria-labelledby="result-title">
+    <div>
+      <p class="section-kicker">Team project · CSCI 5527 · Spring 2026</p>
+      <h2 id="result-title">Where do medical classifiers make mistakes?</h2>
+      <p>We compared ten confidence scores and Monte Carlo dropout on PathMNIST, ISIC 2019 and CheXpert.</p>
+      <p>Each dot on this plot is a test image. With confidence turned on, look for pale patches in the middle. Switch to mistakes and see how many of those points turn red.</p>
+      <p>We also tried adding blur and noise, changing brightness and contrast, and holding out entire classes during training. The confidence score that worked best depended on the dataset.</p>
+    </div>
+      <figure class="scatter">
+        <div class="lenses" role="group" aria-label="Color test images by" hidden></div>
+        <a class="plot-window" href="assets/img/sc-tsne.jpg" aria-label="Open all three original t-SNE plots"><img src="assets/img/sc-tsne.jpg" loading="lazy" width="1600" height="408" alt="ISIC 2019 test images colored by class, confidence and correctness."></a>
+        <figcaption aria-live="polite">ISIC 2019 test set. Each dot is one image, positioned with t-SNE using features from the network’s penultimate layer.</figcaption>
+      </figure>
+  </section>
+  <section class="proj-section" id="cost">
+    <h2>What counts as a mistake?</h2>
+    <div class="proj-text">
+      <p>We ran the same predictions through two scoring rules. The first counts each error once. The second gives a larger penalty to mistakes the team rated as more severe.</p>
+      <p>On ISIC, the area under the risk–coverage curve went from <strong>0.093 to 0.235</strong>. The predictions hadn’t changed. We’d changed what an error cost. On CheXpert the weighted area was 3.6 times the unweighted one.</p>
+    </div>
+    <figure class="fig">
+      <a href="assets/img/sc-weighted-risk.png"><img src="assets/img/sc-weighted-risk.png" width="1400" height="460" loading="lazy" alt="ISIC results. As coverage approaches 100 percent, the error rate approaches 0.25 and the weighted risk approaches 0.6."></a>
+      <figcaption>Our ISIC 2019 results. Both plots show the same four methods. The vertical scales differ. <a href="assets/img/sc-weighted-risk.png">Open the figure</a></figcaption>
+    </figure>
+  </section>
+  <section class="proj-section" id="dropout">
+    <h2>Why did my accuracy drop to 33%?</h2>
+    <div class="inset-split">
+      <div>
+        <p>I wanted dropout to stay on at test time so I could see how much the predictions varied. Switching the whole network into training mode turned batch normalization back on, too.</p>
+        <p>I put the model in evaluation mode and turned on just the dropout layers. On ISIC, the accuracy for this evaluation went from 33% back to 76%.</p>
+        <div class="reading"><a href="studies/check_dropout.py" download>Download the PyTorch check ↓</a></div>
+      </div>
+      <div>
+        <pre tabindex="0"><code>model.eval()
+for layer in model.modules():
+    if isinstance(layer, (nn.Dropout,
+                          nn.Dropout1d,
+                          nn.Dropout2d,
+                          nn.Dropout3d)):
+        layer.train()</code></pre>
+        <p class="fine">The short test uses random tensors. It catches the original bug, then checks that repeated passes vary while the batch statistics stay fixed.</p>
+      </div>
+    </div>
+  </section>
+<h2>Checking the method on handwritten digits</h2><p>I used a smaller classification problem to inspect individual errors and test how I chose the confidence cutoff.</p>
   <section class="proj-section" id="example">
     <h2>Which mistakes survive the cutoff?</h2>
     <div class="case-grid lab">
@@ -149,51 +194,6 @@
         <p>Download the script and run <code>python digits.py</code> with the package versions listed at the top. It writes both result tables and the data behind the interactive figures.</p>
         <div class="reading"><a href="research/digits.py" download>Python script ↓</a><a href="research/coverage.csv" download>Risk curves ↓</a></div>
         <p class="smallnote">E. Alpaydin and C. Kaynak (1998), <a href="https://doi.org/10.24432/C50P49">Optical Recognition of Handwritten Digits</a>, UCI Machine Learning Repository, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. I rescaled, perturbed and selected examples from <a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html">scikit-learn’s copy</a> for this experiment.</p>
-      </div>
-    </div>
-  </section>
-  <section class="proj-section inset-split" id="result" aria-labelledby="result-title">
-    <div>
-      <p class="section-kicker">Team project · CSCI 5527 · Spring 2026</p>
-      <h2 id="result-title">Where do medical classifiers make mistakes?</h2>
-      <p>In a separate project at the University of Minnesota, I built the evaluation pipeline for our team. We compared ten confidence scores and Monte Carlo dropout on PathMNIST, ISIC 2019 and CheXpert.</p>
-      <p>Each dot on this plot is a test image. With confidence turned on, look for pale patches in the middle. Switch to mistakes and see how many of those points turn red.</p>
-      <p>We also tried adding blur and noise, changing brightness and contrast, and holding out entire classes during training. The confidence score that worked best depended on the dataset.</p>
-    </div>
-      <figure class="scatter">
-        <div class="lenses" role="group" aria-label="Color test images by" hidden></div>
-        <a class="plot-window" href="assets/img/sc-tsne.jpg" aria-label="Open all three original t-SNE plots"><img src="assets/img/sc-tsne.jpg" loading="lazy" width="1600" height="408" alt="ISIC 2019 test images colored by class, confidence and correctness."></a>
-        <figcaption aria-live="polite">ISIC 2019 test set. Each dot is one image, positioned with t-SNE using features from the network’s penultimate layer.</figcaption>
-      </figure>
-  </section>
-  <section class="proj-section" id="cost">
-    <h2>What counts as a mistake?</h2>
-    <div class="proj-text">
-      <p>We ran the same predictions through two scoring rules. The first counts each error once. The second gives a larger penalty to mistakes the team rated as more severe.</p>
-      <p>On ISIC, the area under the risk–coverage curve went from <strong>0.093 to 0.235</strong>. The predictions hadn’t changed. We’d changed what an error cost. On CheXpert the weighted area was 3.6 times the unweighted one.</p>
-    </div>
-    <figure class="fig">
-      <a href="assets/img/sc-weighted-risk.png"><img src="assets/img/sc-weighted-risk.png" width="1400" height="460" loading="lazy" alt="ISIC results. As coverage approaches 100 percent, the error rate approaches 0.25 and the weighted risk approaches 0.6."></a>
-      <figcaption>Our ISIC 2019 results. Both plots show the same four methods. The vertical scales differ. <a href="assets/img/sc-weighted-risk.png">Open the figure</a></figcaption>
-    </figure>
-  </section>
-  <section class="proj-section" id="dropout">
-    <h2>Why did my accuracy drop to 33%?</h2>
-    <div class="inset-split">
-      <div>
-        <p>I wanted dropout to stay on at test time so I could see how much the predictions varied. Switching the whole network into training mode turned batch normalization back on, too.</p>
-        <p>I put the model in evaluation mode and turned on just the dropout layers. On ISIC, the accuracy for this evaluation went from 33% back to 76%.</p>
-        <div class="reading"><a href="studies/check_dropout.py" download>Download the PyTorch check ↓</a></div>
-      </div>
-      <div>
-        <pre tabindex="0"><code>model.eval()
-for layer in model.modules():
-    if isinstance(layer, (nn.Dropout,
-                          nn.Dropout1d,
-                          nn.Dropout2d,
-                          nn.Dropout3d)):
-        layer.train()</code></pre>
-        <p class="fine">The short test uses random tensors. It catches the original bug, then checks that repeated passes vary while the batch statistics stay fixed.</p>
       </div>
     </div>
   </section>

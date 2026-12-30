@@ -45,7 +45,7 @@
 <link rel="stylesheet" href="lab/forecast.css?v=2">
 <script defer src="lab/forecast.js?v=2"></script>
 <script defer src="lab/signals.js?v=2"></script>
-<link rel="stylesheet" href="assets/academic.css?v=20261229">
+<link rel="stylesheet" href="assets/academic.css?v=29papers">
 </head>
 
 <body class="paper thesis">
@@ -57,10 +57,10 @@
 
     <nav class="nav-links" id="navLinks" aria-label="Site">
       <a href="./#research">Research</a>
-      <a href="projects.html">Projects</a>
-      <a href="studies.html">Studies</a>
+      <a href="./#projects">Projects</a>
+      <a href="./#experience">Experience</a>
       <a href="./#news">News</a>
-      <a href="assets/cv.pdf?v=20261229b">CV</a>
+      <a href="assets/Maryam_Kameli_CV.pdf">CV</a>
     </nav>
 
     <div class="nav-actions">
@@ -78,11 +78,12 @@
 <main id="main"><div class="wrap">
 <header class="study-open">
   <div class="study-lead">
-    <p class="dateline"><a href="eeg-lab.html">EEG study</a> &nbsp; · &nbsp; Supplementary analysis</p>
+    <p class="dateline">Undergraduate thesis · Electrical engineering · 2021</p>
     <h1>Seizure prediction from scalp EEG</h1>
-    <p class="study-deck">I tested whether three minutes of EEG could help forecast seizures in 19 children. An alert can look like a success even when the first seizure comes just 15 minutes later.</p>
-    <p class="author-line">Maryam Kameli<br>K. N. Toosi University of Technology<br>Electrical Engineering · Advised by Ali Khadem</p>
-    <nav class="study-links" aria-label="Study resources"><a href="eeg-supplement.html">Interactive EEG study →</a><a href="#forecast">Results</a><a href="#protocol">Methods</a><a href="https://colab.research.google.com/github/maryamkameli/maryamkameli.github.io/blob/main/lab/forecasting.ipynb">Colab notebook ↗</a><a href="#data">Data</a></nav>
+    <p class="study-deck">For my thesis I compared CNN, LSTM and bidirectional LSTM models on EEG recorded before and between seizures. Could a model recognize a later seizure if it had seen only earlier ones?</p>
+    <p class="author-line">Maryam Kameli<br>Thesis advisor: Ali Khadem, K. N. Toosi University of Technology</p>
+    <p>In my follow-up analysis of CHB-MIT, I tested that question by keeping entire seizures out of training. I treated the hour before a seizure as a label for training. A clip from that hour can end seconds before onset, so classifying it correctly tells us little about how much warning a person would have.</p>
+<nav class="study-links" aria-label="Study resources"><a href="#expanded">Shuffled vs. held-out clips</a><a href="eeg-supplement.html">Later seizures</a><a href="#forecast">Forecasting results</a><a href="#protocol">Methods</a><a href="https://colab.research.google.com/github/maryamkameli/maryamkameli.github.io/blob/main/lab/forecasting.ipynb">Colab notebook ↗</a><a href="#data">Data</a></nav>
   </div>
   <figure id="signal">
     <div class="panel-label"><span>CHB01 &nbsp; / &nbsp; Scalp EEG</span><span>8 leads &nbsp; · &nbsp; 256 Hz</span></div>
@@ -91,6 +92,7 @@
     <figcaption><span id="trace-caption" aria-live="polite">chb01_15.edf · 788–790 s. Alert. Onsets after 15 min 42 s and 63 min 52 s.</span> <a href="#examples">About these traces</a></figcaption>
   </figure>
 </header>
+<p class="dateline">Follow-up analysis by Maryam Kameli · CHB-MIT</p>
 <section id="forecast" aria-label="Seizure forecasting results">
 <div class="study-row" id="window-case" data-rule="any">
 <div>

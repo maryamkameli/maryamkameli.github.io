@@ -37,15 +37,15 @@
 <link rel="stylesheet" href="maryam.css?v=20261217type">
 <script defer src="maryam.js?v=20261217blue"></script>
 <link rel="stylesheet" href="studies/studies.css?v=1">
-<script defer src="studies/studies.js?v=26d"></script>
+<script defer src="studies/studies.js?v=29view5"></script>
 <link rel="stylesheet" href="research/site.css?v=26d">
 <script defer src="research/layout.js?v=26d"></script>
 <script defer src="research/rig.js?v=27b"></script>
-<script defer src="lab/orders.js?v=27b"></script>
+
 <link rel="stylesheet" href="lab/print.css?v=27b">
 <link rel="stylesheet" href="lab/portfolio.css?v=1">
 <link rel="stylesheet" href="assets/type.css?v=1">
-<link rel="stylesheet" href="assets/academic.css?v=20261229">
+<link rel="stylesheet" href="assets/academic.css?v=29papers">
 <link rel="stylesheet" href="assets/ismar.css?v=20261229a">
 </head>
 
@@ -58,10 +58,10 @@
 
     <nav class="nav-links" id="navLinks" aria-label="Site">
       <a href="./#research">Research</a>
-      <a href="projects.html">Projects</a>
-      <a href="studies.html">Studies</a>
+      <a href="./#projects">Projects</a>
+      <a href="./#experience">Experience</a>
       <a href="./#news">News</a>
-      <a href="assets/cv.pdf?v=20261229b">CV</a>
+      <a href="assets/Maryam_Kameli_CV.pdf">CV</a>
     </nav>
 
     <div class="nav-actions">
@@ -83,15 +83,15 @@
     <a class="back" href="./#avatars">&larr; Selected research</a>
     <p class="eyebrow">Hype-XR Workshop &middot; IEEE ISMAR 2026</p>
     <h1 class="proj-title">Does Avatar Photorealism Enhance Social Presence? A Proposed Study Comparing Captured, Crafted, and Stylized Models</h1>
-    <p class="proj-authors"><strong>Maryam Kameli</strong>, Praneet Bala, Victoria Interrante</p>
+    <p class="proj-authors"><strong>Maryam Kameli</strong>, <a href="https://balapraneet.com/">Praneet Bala</a>, <a href="https://www-users.cse.umn.edu/~interran/">Victoria Interrante</a></p>
     <p class="proj-venue">University of Minnesota</p>
     <p class="proj-links">
-      <a href="avatar-paper.html">Read paper</a>
+
       <a href="assets/papers/kameli2026avatar-photorealism.pdf" download>Download PDF</a>
       <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=oxiSefEAAAAJ&amp;citation_for_view=oxiSefEAAAAJ:5nxA0vEk-isC">Google Scholar</a>
       <a href="#rig">Rotate the rig</a>
       <a href="#views">Compare seven views</a>
-      <a href="#study">Study design</a><a href="#sequence">Trial order</a>
+      <a href="#study">Study design</a>
       <a href="#cite">BibTeX</a>
     </p>
   </header>
@@ -168,7 +168,7 @@
         <figure><div id="render"></div><figcaption>Gaussian avatar</figcaption></figure>
       </div>
       <div class="angles">
-        <div class="view-label"><strong id="view-number">View 1 of 7</strong><a href="assets/img/avatar-heldout.jpg">Original figure</a></div>
+        <div class="view-label"><strong id="view-number">View 5 of 7</strong><a href="assets/img/avatar-heldout.jpg">Original figure</a></div>
         <div class="frames" role="group" aria-label="Held-out viewpoints"></div>
         <dl class="measurements" aria-live="polite" aria-atomic="true"></dl>
         <p class="fine">Face PSNR measures the face crop. The other three scores use the whole frame. A closer match gives higher PSNR and SSIM, and lower LPIPS.</p>
@@ -223,25 +223,7 @@
     </div>
   </section>
 
-  <section class="proj-section" id="sequence">
-    <h2>In what order should the nine scenes appear?</h2>
-    <div class="case-grid">
-      <figure>
-        <div class="crossed">
-          <img id="identity" src="assets/img/realism-captured.jpg" width="440" height="440" alt="Gaussian avatar of Maryam">
-          <div><small id="trial-count">Trial 1 of 9</small><strong id="trial-avatar">Captured avatar</strong><span id="trial-room">Captured room</span></div>
-        </div>
-        <div id="trial-order" class="options" aria-label="Select a trial" role="group"></div>
-        <div class="trial-controls"><button id="previous">Previous</button><label>Order <select id="order-id"></select></label><button id="next">Next</button></div>
-        <figcaption>Design preview using the three avatar references and room labels. No responses are collected. A VR session would require all nine matched scenes.</figcaption>
-      </figure>
-      <div class="proj-text"><p>I crossed three avatars with three room styles. Showing the captured avatar first every time could make the first impression part of what we measure.</p>
-        <p>I generated 18 orders, including reversed sequences, and assigned each order twice for 36 planned sessions. Across the schedule, each condition appears four times in each position. Each possible ordered pair of different conditions occurs four times in succession.</p>
-        <p>Try moving through one order and then switch to another. This tests the schedule for our proposed experiment. The effect on social presence remains an open question.</p>
-        <p class="sources"><a href="lab/orders.csv" download>36-session schedule</a><a href="lab/orders.py" download>Generate and verify</a></p>
-      </div>
-    </div>
-  </section>
+
   <section class="proj-section" id="cite" aria-labelledby="cite-h">
     <h2 id="cite-h">Cite</h2>
     <div class="proj-bib">
@@ -259,7 +241,7 @@
   </section>
 
 </div>
-</main>
+<div class="wrap"><p class="pub-note">&copy; 2026 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works.</p></div></main>
 
 <footer class="footer">
   <div class="wrap footer-inner">

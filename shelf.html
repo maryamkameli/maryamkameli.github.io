@@ -43,6 +43,7 @@
 
 
 <link rel="stylesheet" href="assets/academic.css?v=20261229">
+<link rel="stylesheet" href="vision/books.css?v=1">
 </head>
 
 <body class="paper">
@@ -76,18 +77,17 @@
   <header class="chapter">
     <a class="read" href="projects.html">← Projects</a>
     <h1 class="proj-title">Stereo reconstruction of a bookshelf</h1>
-      <p>I traced the outlines of 25 book spines in one photograph and matched their lettering across two more views to estimate each book’s depth and tilt.</p>
+      <p>I matched lettering across three photographs to estimate the depth and tilt of 25 books. The last three spines fell outside the third photograph, so I used the two closer views for those books.</p>
   </header>
-  <section class="scene-block" aria-label="Interactive shelf">
+  <section class="scene-block" id="reconstruction" aria-label="Interactive shelf">
     <div class="viewbar">
       <div class="views" role="group" aria-label="Display mode">
         <button data-mode="color" aria-pressed="true">Model</button>
         <button data-mode="points" aria-pressed="false">Stereo points</button>
         <button data-mode="support" aria-pressed="false">Coverage</button>
         <button data-mode="depth" aria-pressed="false">Depth</button>
-        <button data-mode="photos" aria-pressed="false">Photos</button>
       </div>
-      <div class="tools" id="controls"><button id="face">Front</button><button id="topview">Above</button><button id="home">Reset</button>
+      <div class="tools" id="controls"><button type="button" id="compare-photos" aria-pressed="false" aria-controls="src">Compare photos</button><button id="face">Front</button><button id="topview">Above</button><button id="home">Reset</button>
         <button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button>
       </div>
     </div>
@@ -96,14 +96,15 @@
         <canvas tabindex="0" aria-label="Reconstructed books. Use arrow keys to turn, plus and minus to zoom, and Escape to reset."></canvas>
         <img id="still" src="vision/shelf-study.webp" alt="Textured model of the shelf seen from slightly above">
       </div>
-      <div id="src">
+      <div id="src" hidden>
         <img id="photo" alt="Source photograph of the bookcase">
         <div class="photo-tabs"><button data-photo="1">View 1</button><button data-photo="2">View 2</button><button data-photo="3">View 3</button></div>
       </div>
       <div class="fig-tools">
-        <p id="guide">Drag to rotate. Select a book to pull it forward. Shift and drag to pan.</p>
+        <p id="guide">Drag to rotate. Scroll or pinch to zoom. Select a book to pull it forward.</p>
         <label id="spread">Separate books <input type="range" min="0" max="100" value="0" id="pull"></label>
       </div>
+      <p id="cloud-error" role="status" hidden>The dense points could not load. The fitted model and photographs are still available.</p>
       <p id="which" aria-live="polite"></p>
     </div>
   </section>
@@ -151,16 +152,19 @@
   </section>
   <section class="notes">
     <h3>Model and measurements</h3>
-    <p>The shelf contains <span id="num"></span> of the 167,692 stereo points in the full scene. I modeled the hidden parts of the books and cabinet. The downloads separate that model from the measured points.</p>
+    <p>I searched for a depth at each pixel in all three views, using the fitted spine planes as a guide. I kept estimates that agreed in depth and color with a second camera, smoothed the depth differences within each spine and merged nearby points. This left <strong>383,247 points</strong> in the shelf crop.</p>
+    <p>To check coverage, I projected the points back into the first photograph and counted each pixel once. The points landed on 124,139 of the 129,644 pixels inside the traced spines (95.8%). This measures image coverage. I don’t have ground truth for depth.</p>
+    <p>For the interactive model, I used the local depth differences to shape each spine and the first photograph for its texture. I modeled the hidden pages and the cabinet. As you rotate the shelf, the nearest panels move out of view so you can see the books. The strip comparison above evaluates the earlier plane fits, before this denser pass.</p>
     <div class="downloads">
-      <button id="save">Shelf model (GLB) ↓</button><button id="ply">Full point cloud (PLY) ↓</button>
+      <button id="save">Shelf model (GLB) ↓</button><button id="dense-ply" disabled>Dense shelf (PLY) ↓</button><button id="ply">Original full scene (PLY) ↓</button>
+      <a href="https://github.com/maryamkameli/maryamkameli.github.io/blob/main/vision/book_stereo.py">Stereo code</a><a href="https://github.com/maryamkameli/maryamkameli.github.io/blob/main/vision/sgm.cpp">Depth aggregation</a>
       <a href="vision/fit.csv">Fitted planes</a><a href="vision/bands.csv">Strip scores</a><a href="vision/transfer.csv">Feature errors</a>
     </div>
     <p>I used cropped photographs from the shelf translation sequence in the University of Minnesota’s CSCI 5561 lecture materials.</p>
     <p class="sources">Related work &nbsp; <a href="https://arxiv.org/abs/1912.11744">Xu &amp; Tao, planar priors</a> · <a href="https://www.cv-foundation.org/openaccess/content_cvpr_2014/papers/Sinha_Efficient_High-Resolution_Stereo_2014_CVPR_paper.pdf">Sinha et al., local plane sweeps</a> · <a href="https://arxiv.org/abs/2108.08291">Lindenberger et al., image alignment</a>. The implementation uses a custom plane search and does not run these complete pipelines.</p>
   </section>
-  <script src="vision/shelf-data.js?v=1"></script>
-  <script src="vision/shelf.js?v=1"></script>
+  <script src="vision/shelf-data.js?v=2"></script>
+  <script src="vision/shelf.js?v=2"></script>
 </div></main>
 <footer class="footer">
   <div class="wrap footer-inner">

@@ -4,8 +4,8 @@
 function makeModel(data,texture){
  const faces=[],get=(p)=>{let i=(Math.round(p[1])*1000+Math.round(p[0]))*4;return Array.from(texture.subarray(i,i+3))};
  const mul=(c,a)=>c.map(x=>Math.min(255,Math.max(0,Math.round(x*a))));
- let id=0;
- function quad(p,c,t=null){faces.push({p,c,t,id})}
+ let id=0,panel='back';
+ function quad(p,c,t=null){faces.push({p,c,t,id,panel})}
  function cube(l,r,b,t,f,g,c,uv=null,rot=0){
   let a=(l+r)/2,e=(g+f)/2;
   function pt(x,y,z){return [a+(x-a)*Math.cos(rot)+(z-e)*Math.sin(rot),y,e-(x-a)*Math.sin(rot)+(z-e)*Math.cos(rot)]}
@@ -16,6 +16,7 @@ function makeModel(data,texture){
  // Body in five pieces. Slotted steel standards on the two side panels.
  cube(-W,W,0,H,-.675,-.69,[125,116,101])
  for(let s of [-1,1]){
+  panel=s<0?'left':'right'
   let x=s*(W+.026)
   cube(x-.026,x+.026,-.041,H,.009,-.69,cream)
   for(let z of [-.062,-.568]){
@@ -27,10 +28,14 @@ function makeModel(data,texture){
    }
   }
  }
+ panel='top'
  cube(-W-.052,W+.052,H,H+.061,.023,-.69,[234,227,211])
+ panel='bottom'
  cube(-W-.052,W+.052,-.042,0,.009,-.69,[238,231,214])
  cube(-W-.052,W+.052,-.006,0,.010,.008,[251,245,233])
+ panel='top'
  cube(-W,W,H-.022,H,-.035,-.06,[169,157,147])
+ panel=''
  // Rectify slight overlaps at the top and bottom due to independent depth fits.
  let books=data.books.map((b,k)=>{let p=b.xyz;return {left:[p[0][0],p[3][0]],right:[p[1][0],p[2][0]],height:[p[0][1],p[1][1]]}})
  for(let j=0;j<2;j++) for(let i=0;i<books.length-1;i++){
@@ -51,10 +56,18 @@ function makeModel(data,texture){
   }
   function span(s){return [mix(uv[0],uv[1],s),mix(uv[3],uv[2],s)]}
   // Two narrow cover lips, a rounded textured spine and a recessed page block.
+  // Sample a 9 by 25 grid along the fitted spine. A robust stereo residual
+  // displaces each interior vertex. The outer boundary joins the covers.
   const steps=[0,.04,.11,.27,.5,.73,.89,.96,1]
-  for(let i=0;i<8;i++){
-    let s=steps[i],t=steps[i+1],D=u=>z-.004*Math.pow(2*u-1,4),[A,B]=edge(s,D(s)),[C,E]=edge(t,D(t)),[U,V]=span(s),[S,T]=span(t)
-    quad([A,C,E,B],mul([255,255,255],[.72,.9,.98,1,1,.96,.83,.64][i]),[U,S,T,V])
+  const rows=Array.from({length:25},(_,j)=>steps.map((s,i)=>{
+    let t=j/24, [top,bottom]=edge(s,z-.004*Math.pow(2*s-1,4))
+    const p=mix(top,bottom,t), [U,V]=span(s)
+    p[2]+=offsets[k][j][i]*.0001
+    return {p,uv:mix(U,V,t)}
+  }))
+  for(let j=0;j<24;j++)for(let i=0;i<8;i++){
+    const v=[rows[j][i],rows[j][i+1],rows[j+1][i+1],rows[j+1][i]]
+    quad(v.map(q=>q.p),mul([255,255,255],[.80,.93,.99,1,1,.99,.90,.76][i]),v.map(q=>q.uv))
   }
   let lip=Math.min(.17,.003/(a.right[0]-a.left[0]))
   for(let [l,r,color,last] of [[0,lip,c,back],[lip,1-lip,[217,204,176],back+.01],[1-lip,1,c,back]]){
@@ -100,10 +113,16 @@ function viewer(faces,tex,pts){
   return rgb(...stops[a].map((v,i)=>Math.round(v+(stops[a+1][i]-v)*b)))
  }
  let palette=Array.from({length:1025},(_,i)=>depth(i/1024-.7))
- const view=new DataView(pts.buffer,pts.byteOffset,pts.byteLength)
+
  function render(w,h,angle,elev,zoom,mode,pull=0,active=0,dx=0,dy=0){
   let buf=new Uint32Array(w*h),zbuf=new Float32Array(w*h),pick=new Uint8Array(w*h)
   let s=Math.min(w/2.55,h/1.28)*zoom,C=Math.cos(angle),S=Math.sin(angle),V=Math.cos(elev),T=Math.sin(elev)
+  // Keep the shelf in frame at the default zoom, including steep views.
+  for(let x of [-1.045,1.045])for(let y of [-.41,.425])for(let z of [-.35,.37]){
+    const u=x*C-z*S,v=x*S+z*C,r=(4.6-y*T-v*V)/4.6
+    s=Math.min(s,zoom*.44*r*Math.min(w/Math.abs(u),h/Math.abs(V*y-T*v)))
+  }
+  const hide={left:S*V<-.36,right:S*V>.36,top:T>.25,bottom:T<-.22,back:C*V<-.1}
   function project(x,y,z,k){
     z+=.34;y-=.365
     if(k){
@@ -113,9 +132,9 @@ function viewer(faces,tex,pts){
     let r=1/(4.6-z2)
     return [w*(.5+dx)+s*4.6*u*r,h*(.5+dy)-s*4.6*y2*r,r]
   }
-  buf.fill(mode==='points'?rgb(29,36,44):rgb(245,247,249))
+  buf.fill(mode==='points'?rgb(236,236,232):rgb(245,247,249))
   // Contact shadow beneath the cabinet, in the shelf coordinate system.
-  if(mode!=='points'&&!pull)for(let j=0;j<h;j++){
+  if(mode!=='points'&&!pull&&!hide.bottom)for(let j=0;j<h;j++){
     let ry=(h*(.5+dy)-j)/(4.6*s)
     let den=T-V*ry
     if(den<=.0001)continue
@@ -134,14 +153,23 @@ function viewer(faces,tex,pts){
     }
   }
   if(mode==='points'){
-    let n=Math.max(1,Math.floor(s*.0028))
-    for(let k=0;k<pts.length;k+=9){
-      let [x,y,z]=project(view.getInt16(k,true)*.0001,view.getInt16(k+2,true)*.0001,view.getInt16(k+4,true)*.0001,0)
-      x=Math.round(x);y=Math.round(y)
-      if(x<n||x>=w-n||y<n||y>=h-n)continue
-      let color=rgb(pts[k+6],pts[k+7],pts[k+8])
-      for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++){
-        let o=(y+j)*w+x+i;if(z>zbuf[o]){zbuf[o]=z;buf[o]=color}
+    // A depth test keeps the lettering on the frontmost visible surface.
+    // Fit the point footprint to the zoom rather than the canvas size.
+    const {positions,colors}=pts
+    const radius=Math.max(.96,Math.min(6.5,s*.00165))
+    for(let i=0;i<colors.length;i++){
+      const X=positions[3*i]*.0001,Y=positions[3*i+1]*.0001-.365,Z=positions[3*i+2]*.0001+.34
+      const v=X*S+Z*C, iz=1/(4.6-Y*T-v*V)
+      const x=w*(.5+dx)+s*4.6*(X*C-Z*S)*iz, y=h*(.5+dy)-s*4.6*(V*Y-T*v)*iz
+      if(x < -radius || x>=w+radius || y < -radius || y>=h+radius)continue
+      const r=radius*4.6*iz
+      const lo=Math.max(0,Math.ceil(y-r)),hi=Math.min(h-1,Math.floor(y+r))
+      for(let row=lo;row<=hi;row++){
+        const half=Math.sqrt(Math.max(0,r*r-(row-y)*(row-y)))
+        const last=row*w+Math.min(w-1,Math.floor(x+half))
+        for(let j=row*w+Math.max(0,Math.ceil(x-half));j<=last;j++){
+          if(iz>zbuf[j]){zbuf[j]=iz;buf[j]=colors[i]}
+        }
       }
     }
   }else{
@@ -197,7 +225,7 @@ function viewer(faces,tex,pts){
     }
     const texels=tex
     for(let face of faces){
-      if(pull>.01 && !face.id)continue
+      if((pull>.01 && !face.id)||hide[face.panel])continue
       let a=face.p.map(v=>project(...v,face.id))
       tri(face,a[0],a[1],a[2],0,1,2);tri(face,a[0],a[2],a[3],0,2,3)
     }
@@ -258,60 +286,157 @@ if(typeof module!=='undefined')module.exports=exportMesh;
 
 
 const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),cv=$('#wrap canvas'),ctx=cv.getContext('2d'),img=new Image
-let draw,pick,mesh,mode='color',a=-.32,b=.185,z=.98,pull=0,book=0,dx=0,dy=0,down,raf
+// Coordinates are in the shelf frame. Each color comes from a source pixel.
+const cloud={};
+async function loadPoints(){
+ const response=await fetch('vision/book-points.bin')
+ if(!response.ok)throw Error('Cannot load shelf samples')
+ let buf=await response.arrayBuffer()
+ if(new Uint8Array(buf)[0]===31){
+  const stream=new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))
+  buf=await new Response(stream).arrayBuffer()
+ }
+ const n=data.count
+ if(buf.byteLength!==9*n)throw Error('Incomplete shelf data')
+ const xyz=new Int16Array(buf,0,3*n), channels=new Uint8Array(buf,6*n)
+ const positions=new Int16Array(n*3),colors=new Uint32Array(n)
+ let x=0,y=0,z=0,r=0,g=0,b=0
+ for(let i=0;i<n;i++){
+   positions[i*3]=x+=xyz[i];positions[i*3+1]=y+=xyz[i+n];positions[i*3+2]=z+=xyz[i+2*n]
+   r=(r+channels[i])&255;g=(g+channels[i+n])&255;b=(b+channels[i+2*n])&255
+   colors[i]=0xff000000|(b<<16)|(g<<8)|r
+ }
+ cloud.positions=positions;cloud.colors=colors
+ $('#dense-ply').disabled=false
+ if(mode==='points'){$('#guide').textContent=pointGuide;queue()}
+}
+function saveDense(){
+ const n=data.count
+ const header=new TextEncoder().encode('ply\nformat binary_little_endian 1.0\ncomment Shelf frame, y up, z toward viewer. Units in camera 2 to 3 baselines\nelement vertex '+n+'\nproperty float x\nproperty float y\nproperty float z\nproperty uchar red\nproperty uchar green\nproperty uchar blue\nend_header\n')
+ const buf=new Uint8Array(header.length+n*15),d=new DataView(buf.buffer)
+ buf.set(header)
+ for(let i=0;i<n;i++){
+   const j=header.length+15*i
+   for(let k=0;k<3;k++){
+     d.setFloat32(j+4*k,cloud.positions[3*i+k]*.0001,true)
+     buf[j+12+k]=(cloud.colors[i]>>>(8*k))&255
+   }
+ }
+ download('Bookshelf-stereo.ply',buf)
+}
+const pointGuide="Drag to rotate the stereo points. The photographs don’t show the backs of the books."
+let draw,pick,mesh,mode='color',a=-.26,b=.155,z=1.085,pull=0,book=0,dx=0,dy=0,raf
 function paint(moving=false){
- if(!draw||mode==='photos'||!cv.clientWidth||!cv.clientHeight)return
- let scale=Math.min(moving?.85:2.25,(moving?840:2300)/cv.clientWidth)
+ if(!draw||(mode==='points'&&!cloud.positions)||!cv.clientWidth||!cv.clientHeight)return
+ let scale=Math.min(moving?1.3:2.25,(moving?1250:2300)/cv.clientWidth)
  let w=cv.width=Math.round(cv.clientWidth*scale),h=cv.height=Math.round(cv.clientHeight*scale)
  let frame=draw(w,h,a,b,z,mode,pull,book,dx,dy);pick=frame.pick
  ctx.putImageData(new ImageData(frame.rgba,w,h),0,0)
  $('#still').hidden=true
 }
 function queue(fast=false){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>paint(fast))}
-function limits(){b=Math.min(1.48,Math.max(-1.4,b));z=Math.min(3.9,Math.max(.5,z))}
+function limits(){b=Math.min(1.48,Math.max(-1.4,b));z=Math.min(6,Math.max(.5,z))}
 function text(){if(book){selection=book;inspect()}
- $('#which').innerHTML=book?('Book '+book+' sits '+(-data.books[book-1].z).toFixed(3)+' camera baselines behind the front edge. <a href="#inspect">Check its outline ↓</a>'):''
+ $('#which').innerHTML=book?('Book '+book+' · '+data.books[book-1].name+' · '+(-data.books[book-1].z).toFixed(3)+' camera baselines behind the front edge. <a href="#inspect">Check its outline ↓</a>'):''
  $('#pull').value=Math.round(pull*100)
 }
 function toggle(next){
  mode=next;all('[data-mode]').forEach(q=>q.setAttribute('aria-pressed',q.dataset.mode===next))
- $('#src').style.display=mode==='photos'?'block':'none';$('#wrap').hidden=mode==='photos'
- if(mode==='points'||mode==='photos'){pull=0;book=0}
- $('#controls').hidden=mode==='photos'
- $('#spread').hidden=['photos','points'].includes(mode)
+ if(mode==='points'){pull=0;book=0}
+
+ $('#spread').hidden=mode==='points'
  $('#guide').textContent=({
     support:'Dark blue marks books visible across the wide baseline. The last three use only the closer view.',
     depth:'Darker blue is closer to the front of the shelf. The colors show the original depths when you move the books.',
-    color:'Drag to rotate. Select a book to pull it forward. Shift and drag to pan.',
-    points:'These are the stereo matches in this shelf. The gaps show where the two images gave too little evidence.',
-    photos:'I used the first photograph for the book covers and the other two to check their positions.'
+    color:'Drag to rotate. Scroll or pinch to zoom. Select a book to pull it forward.',
+    points:cloud.positions?pointGuide:'Loading stereo points…'
  })[mode]
  text();queue()
 }
-function select(k){if(['photos','points'].includes(mode))toggle('color');book=k===book?0:k;text();queue()}
+function select(k){if(mode==='points')toggle('color');book=k===book?0:k;text();queue()}
 function source(k){$('#photo').src='vision/bay-preview-'+k+'.webp';all('[data-photo]').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.photo)===k))}
 img.onload=()=>{
  let c=document.createElement('canvas');c.width=1000;c.height=750;let cc=c.getContext('2d');cc.drawImage(img,0,0)
- let tex=cc.getImageData(0,0,1000,750).data;mesh=makeModel(data,tex);draw=viewer(mesh,tex,points);$('#save').disabled=false;paint()
+ let tex=cc.getImageData(0,0,1000,750).data;mesh=makeModel(data,tex);draw=viewer(mesh,tex,cloud);$('#save').disabled=false;paint()
 }
 img.src=photos[0];source(1)
-$('#num').textContent=data.count.toLocaleString('en-US');$('#error').textContent=data.fit.toFixed(1)
+$('#error').textContent=data.fit.toFixed(1)
 all('[data-mode]').forEach(btn=>btn.onclick=()=>toggle(btn.dataset.mode))
 all('[data-photo]').forEach(btn=>btn.onclick=()=>source(+btn.dataset.photo))
-$('#home').onclick=()=>{a=-.32;b=.185;z=.98;book=pull=dx=dy=0;toggle('color')}
-$('#face').onclick=()=>{a=b=dx=dy=0;z=1;text();queue()}
-$('#topview').onclick=()=>{a=-.14;b=1.05;dx=dy=0;z=.95;text();queue()}
-$('#plus').onclick=()=>{z*=1.22;limits();queue()};$('#minus').onclick=()=>{z/=1.22;limits();queue()}
-$('#pull').oninput=e=>{let val=e.target.value/100;if(['photos','points'].includes(mode))toggle('color');pull=val;z=.95-.20*val;text();queue(true)}
+$('#home').onclick=()=>{a=-.26;b=.155;z=1.085;book=pull=dx=dy=0;toggle(mode)}
+$('#face').onclick=()=>{a=b=dx=dy=0;z=1.1;text();queue()}
+$('#topview').onclick=()=>{a=-.14;b=.82;dx=dy=0;z=1.085;text();queue()}
+$('#plus').onclick=()=>{zoomAt(1.22);queue()};$('#minus').onclick=()=>{zoomAt(1/1.22);queue()}
+$('#pull').oninput=e=>{let val=e.target.value/100;if(mode==='points')toggle('color');pull=val;z=.95-.20*val;text();queue(true)}
 $('#pull').onchange=()=>queue()
-cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);down=[e.clientX,e.clientY,a,b,dx,dy,e.shiftKey]}
-cv.onpointermove=e=>{if(!down)return;let u=e.clientX-down[0],v=e.clientY-down[1];if(down[6]){dx=down[4]+u/cv.clientWidth;dy=down[5]+v/cv.clientHeight}else{a=down[2]-.006*u;b=down[3]+v*.006}limits();queue(true)}
-cv.onpointerup=e=>{if(down&&pick&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<5&&mode!=='points'){
- let box=cv.getBoundingClientRect(),j=Math.floor((e.clientY-box.top)*cv.height/box.height)*cv.width+Math.floor((e.clientX-box.left)*cv.width/box.width);select(pick[j]||0)}
- down=null;queue()}
-cv.onpointercancel=()=>{down=null;queue()}
-cv.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();z*=Math.exp(-e.deltaY*.001);limits();queue(true);clearTimeout(cv.end);cv.end=setTimeout(()=>queue(),130)},{passive:false})
-cv.onkeydown=e=>{if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','+','-','Escape'].includes(e.key))return;e.preventDefault();if(e.key==='Escape')return $('#home').click();a+=e.key==='ArrowLeft'?.1:e.key==='ArrowRight'?-.1:0;b+=e.key==='ArrowUp'?.1:e.key==='ArrowDown'?-.1:0;z*=e.key==='+'?1.2:e.key==='-'?.83:1;limits();queue()}
+const pointers=new Map()
+let tap=null
+function zoomAt(f,x=.5,y=.5){
+ const before=z
+ z*=f;limits()
+ dx=(dx+.5-x)*(z/before)+x-.5;dy=(dy+.5-y)*(z/before)+y-.5
+}
+cv.onpointerdown=e=>{
+ cv.focus({preventScroll:true});cv.setPointerCapture(e.pointerId)
+ pointers.set(e.pointerId,[e.clientX,e.clientY])
+ tap=pointers.size===1&&!e.shiftKey&&e.button===0?[e.clientX,e.clientY]:null
+}
+cv.onpointermove=e=>{
+ const prev=pointers.get(e.pointerId)
+ if(!prev)return
+ const u=e.clientX-prev[0],v=e.clientY-prev[1]
+ if(tap&&Math.hypot(e.clientX-tap[0],e.clientY-tap[1])>4)tap=null
+ if(pointers.size===2){
+   const other=Array.from(pointers.values()).find(p=>p!==prev)
+   const r=cv.getBoundingClientRect(),d=Math.hypot(other[0]-prev[0],other[1]-prev[1]),d2=Math.hypot(other[0]-e.clientX,other[1]-e.clientY)
+   if(d>5&&d2>5)zoomAt(d2/d,((prev[0]+other[0])*.5-r.left)/r.width,((prev[1]+other[1])*.5-r.top)/r.height)
+   dx+=u/(2*r.width);dy+=v/(2*r.height)
+ }else if(e.shiftKey||e.buttons&6){dx+=u/cv.clientWidth;dy+=v/cv.clientHeight}
+ else{a-=4.2*u/cv.clientWidth;b+=2.7*v/cv.clientHeight}
+ pointers.set(e.pointerId,[e.clientX,e.clientY])
+ limits();queue(true)
+}
+function release(e){
+ if(!pointers.delete(e.pointerId))return
+ if(e.type==='pointerup'&&tap&&pick&&mode!=='points'){
+   const r=cv.getBoundingClientRect()
+   const x=Math.floor((e.clientX-r.left)*cv.width/r.width),y=Math.floor((e.clientY-r.top)*cv.height/r.height)
+   if(x>=0&&x<cv.width&&y>=0&&y<cv.height)select(pick[y*cv.width+x]||0)
+ }
+ tap=null;queue()
+}
+cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=release
+cv.oncontextmenu=e=>e.preventDefault()
+cv.addEventListener('wheel',e=>{
+ e.preventDefault()
+ const amount=Math.max(-.32,Math.min(.32,e.deltaY*(e.deltaMode?16:1)*.0017))
+ zoomAt(Math.exp(-amount),e.offsetX/cv.clientWidth,e.offsetY/cv.clientHeight)
+ queue(true);clearTimeout(cv.end);cv.end=setTimeout(()=>queue(),120)
+},{passive:false})
+cv.onkeydown=e=>{
+ if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','+','=','-','Home','Escape'].includes(e.key))return
+ e.preventDefault()
+ if(e.key==='Escape'||e.key==='Home')return $('#home').click()
+ a+=e.key==='ArrowLeft'?.1:e.key==='ArrowRight'?-.1:0
+ b+=e.key==='ArrowUp'?.1:e.key==='ArrowDown'?-.1:0
+ if(e.key==='+'||e.key==='=')zoomAt(1.2)
+ if(e.key==='-')zoomAt(1/1.2)
+ limits();queue()
+}
+$('#compare-photos').onclick=()=>{
+ const on=$('#scene').classList.toggle('compare')
+ $('#compare-photos').setAttribute('aria-pressed',String(on))
+ $('#compare-photos').textContent=on?'Hide photos':'Compare photos'
+ $('#src').hidden=!on
+ queue()
+}
+$('#dense-ply').onclick=saveDense
+loadPoints().catch(err=>{
+ $('[data-mode="points"]').disabled=true
+ if(mode==='points')toggle('color')
+ $('#cloud-error').hidden=false
+ console.warn(err)
+})
 function download(name,raw){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([raw]));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 $('#save').disabled=true
 $('#save').onclick=async()=>download('Shelf-Fit.glb',exportMesh(mesh,new Uint8Array(await (await fetch(photos[0])).arrayBuffer())))
@@ -415,7 +540,7 @@ function inspect(){
  detail();updateGraph()
 }
 function choose(k){
- selection=k;book=k;if(mode==='points'||mode==='photos')toggle('color')
+ selection=k;if(mode==='points')toggle('color');book=k
  text();queue()
 }
 for(let i=1;i<=25;i++)$('#pickspine').add(new Option('Book '+i,i))

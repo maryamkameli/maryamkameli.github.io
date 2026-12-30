@@ -1,0 +1,31 @@
+/* Comparison keeps the same orbit and the same shelf canvas. */
+.shelf-study .scene-block [hidden] {display:none!important}
+.shelf-study #scene.compare {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;align-items:start}
+.shelf-study #scene.compare #src {display:block;grid-row:1;grid-column:1;min-width:0}
+.shelf-study #scene.compare #wrap {grid-column:2;grid-row:1;min-width:0}
+.shelf-study #scene.compare :is(.fig-tools,#which) {grid-column:1/-1}
+.shelf-study #scene.compare #photo {display:block;aspect-ratio:2.2;width:100%;height:auto;object-fit:contain;background:#f5f7f9}
+.shelf-study .scene-block #guide {color:var(--ink-2);font-size:.94rem}
+.shelf-study .viewbar {gap:5px 15px}
+.shelf-study .scene-block .tools {gap:12px}
+.shelf-study .scene-block button:disabled {opacity:.55;cursor:wait}
+.shelf-study .scene-block #which:empty {display:none}
+.shelf-study .scene-block #which {margin:8px 0;min-height:0}
+.shelf-study .photo-tabs {margin-top:3px}
+.shelf-study .scene-block .photo-tabs button {font-size:.95rem}
+.shelf-study .scene-block .photo-tabs [aria-pressed=true] {text-decoration:underline;text-underline-offset:4px}
+.shelf-study .scene-block #compare-photos {color:var(--accent)}
+.shelf-study #cloud-error {font:400 .92rem/1.5 var(--font-body);margin:.5em 0}
+.shelf-study .tools button {min-height:35px}
+.shelf-study .tools button[aria-label^=Zoom] {min-width:27px}
+@media(max-width:960px) {
+ .shelf-study .scene-block .tools,.shelf-study .scene-block .views {justify-content:space-between;width:100%}
+ .shelf-study .scene-block #scene.compare {display:flex;flex-direction:column}
+ .shelf-study .scene-block #scene.compare #src {order:-1;width:100%}
+ .shelf-study .scene-block #scene.compare #wrap {width:100%}
+ .shelf-study .scene-block #scene.compare .photo-tabs {margin:0 0 6px}
+ .shelf-study .scene-block .tools {gap:2px}
+ .shelf-study .scene-block .tools button {font-size:clamp(.78rem,3.52vw,.95rem)}
+ .shelf-study .scene-block .tools button[aria-label^=Zoom] {font-size:1.3rem;min-width:23px}
+ .shelf-study .scene-block #wrap {aspect-ratio:1.92}
+}

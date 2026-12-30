@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Computer vision experiments &middot; Maryam Kameli</title>
-<meta name="description" content="Compare three photographs of a bookshelf with the stereo reconstruction, test a handwriting classifier and explore image retrieval.">
+<meta name="description" content="Test a handwriting classifier, explore how moving ink changes its predictions and compare image retrieval methods.">
 <meta name="author" content="Maryam Kameli">
 
 <script>
@@ -21,10 +21,10 @@
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="Computer vision experiments">
-<meta property="og:description" content="Compare three photographs of a bookshelf with the stereo reconstruction, test a handwriting classifier and explore image retrieval.">
+<meta property="og:description" content="Test a handwriting classifier, explore how moving ink changes its predictions and compare image retrieval methods.">
 <meta property="og:url" content="https://maryamkameli.github.io/vision.html">
-<meta property="og:image" content="https://maryamkameli.github.io/vision/bay-preview-1.webp">
-<meta property="og:image:alt" content="A photograph of the bookshelf used for stereo matching.">
+<meta property="og:image" content="https://maryamkameli.github.io/vision/digits.png">
+<meta property="og:image:alt" content="Handwritten samples used for digit classification.">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://maryamkameli.github.io/vision.html">
@@ -43,8 +43,7 @@
 <script defer src="vision/experience.js?v=4"></script>
 <link rel="stylesheet" href="assets/type.css?v=1">
 <link rel="stylesheet" href="assets/academic.css?v=20261229">
-<link rel="stylesheet" href="vision/stereo.css?v=1">
-<script defer src="vision/stereo.js?v=1"></script>
+<script>if (["#reconstruction","#shelf","#motion","#parallax"].includes(location.hash)) location.replace("shelf.html#reconstruction");</script>
 </head>
 
 <body class="paper">
@@ -78,38 +77,8 @@
 <header class="vintro">
 <a class="back" href="./#research">← Selected research</a>
 <h1 class="proj-title">Computer vision experiments</h1>
-<nav aria-label="Experiments"><a href="#shelf">Stereo reconstruction</a><a href="#position">Digit recognition</a><a href="#error-map">Error map</a><a href="#draw">Draw a digit</a><a href="#ink">Moving the ink</a><a href="#retrieval">Image search</a><a href="capture.html">25-camera capture ↗</a></nav>
+<nav aria-label="Experiments"><a href="shelf.html">Bookshelf stereo ↗</a><a href="#position">Digit recognition</a><a href="#error-map">Error map</a><a href="#draw">Draw a digit</a><a href="#ink">Moving the ink</a><a href="#retrieval">Image search</a><a href="capture.html">25-camera capture ↗</a></nav>
 </header>
-<div id="shelf"><span id="motion"></span><span id="parallax"></span><section class="stereo-study" id="reconstruction" aria-labelledby="stereo-title">
-  <h2 id="stereo-title">Stereo reconstruction of a bookshelf</h2>
-  <p>I matched the lettering on the spines across three photographs. The last two books are easy to see in the first view, but they fall outside the third.</p>
-  <div class="stereo-pair">
-    <figure>
-      <figcaption>Source photograph</figcaption>
-      <div class="stereo-frame"><img id="stereo-image" width="916" height="380" loading="lazy" src="vision/bay-preview-1.webp" alt="First camera view of the shelf with 25 books"></div>
-      <div class="stereo-controls" role="group" aria-label="Photograph and matching camera">
-        <button type="button" data-camera="0" aria-pressed="true">View 1</button>
-        <button type="button" data-camera="1" aria-pressed="false">View 2</button>
-        <button type="button" data-camera="2" aria-pressed="false">View 3</button>
-      </div>
-    </figure>
-    <figure id="stereo-panel">
-      <figcaption>3D points <button id="stereo-expand" type="button" disabled>Expand</button></figcaption>
-      <div class="stereo-frame">
-        <canvas tabindex="0" id="stereo-canvas" aria-describedby="stereo-help" aria-label="Shelf point cloud. Drag or use arrows to rotate, plus and minus to zoom, Home to reset."></canvas>
-        <span id="stereo-status" role="status">Loading stereo points…</span>
-      </div>
-      <div class="stereo-controls">
-        <span id="stereo-help">Drag to rotate · Scroll or pinch to zoom</span>
-        <button type="button" disabled id="stereo-out" aria-label="Zoom out">−</button>
-        <button type="button" disabled id="stereo-in" aria-label="Zoom in">+</button>
-        <button type="button" disabled id="stereo-reset">Reset</button>
-      </div>
-    </figure>
-  </div>
-  <p class="stereo-note">Each view shows the same 99,213 points from a different camera position. I left gaps where I couldn’t reliably estimate depth.</p>
-  <p class="stereo-credit">Photos from CSCI 5561, University of Minnesota. <a href="shelf.html#inspect">Check the matches on each spine</a> · <a href="shelf.html">Explore the fitted model</a></p>
-</section></div>
 <section id="position" class="vrow">
 <div>
 <p class="tag">01 &nbsp; / &nbsp; Handwriting</p>
@@ -205,7 +174,7 @@
 </details>
 </section>
 
-<footer class="vnote">These complementary experiments grew out of topics I studied in CSCI 5561 at the University of Minnesota. I used the course photographs for stereo matching, public handwriting data for classification and my own rendered scenes for image retrieval.</footer>
+<footer class="vnote">These complementary experiments grew out of topics I studied in CSCI 5561 at the University of Minnesota. I used public handwriting data for classification and my own rendered scenes for image retrieval.</footer>
 </div></main>
 <footer class="footer">
   <div class="wrap footer-inner">
